@@ -1,0 +1,8 @@
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./moth-rig.js'));else root.MothGameAdapter=factory(root.MothRig);})(typeof globalThis!=='undefined'?globalThis:this,function(MothRig){'use strict';
+// Optional adapter for the inspected BIO HUNTER m.kind='moth', m.mo contract.
+// Import explicitly in the game renderer; this file never registers or mutates monsters.
+function skinFor(m){const o=m.mo||{},family=m.mutant||o.mut?'blight':'glimmer',phase=Math.max(1,Math.min(3,Math.floor(o.form||m.phase||1)));return family+'_p'+phase;}
+function clipFor(m){const o=m.mo||{};if(o.mode==='cocoon')return'cocoon';if(m.state==='downed')return'down';if((m.hitFlash||0)>0)return'hit';if(['exhaust','stagger','stun'].includes(m.state))return'rest';if(o.mode==='low')return'rest';if(['dive','swoopgo'].includes(o.mode))return'fly';if(['dust','gust','mote','beam','spore','blight','slam','swoop'].includes(o.mode))return m.state==='stalk'?'windup':'dust';return(o.alt===undefined?1:o.alt)<.2?'rest':'hover';}
+function create(loaded){const clocks=new WeakMap();return{skinFor,clipFor,draw(ctx,m,nowSeconds,options={}){const skin=skinFor(m),clip=clipFor(m),before=clocks.get(m);let clock=before;if(!clock||clock.clip!==clip||nowSeconds<clock.started){clock={clip,started:nowSeconds};clocks.set(m,clock);}const alt=m.mo&&Number.isFinite(m.mo.alt)?m.mo.alt:1;return MothRig.draw(ctx,loaded,skin,clip,nowSeconds-clock.started,{x:m.x,y:m.y-alt*38,angle:(m.face||0)+Math.PI/2,scale:(m.r||35)/110,...options});},forget(m){clocks.delete(m);}};}
+return{create,skinFor,clipFor};
+});

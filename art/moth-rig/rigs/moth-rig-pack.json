@@ -1,0 +1,3681 @@
+{
+  "schema": "bio-hunter-moth-cutout-rig",
+  "version": 2,
+  "canvas": {
+    "width": 700,
+    "height": 700
+  },
+  "anchor": {
+    "x": 350,
+    "y": 350
+  },
+  "facing": "up",
+  "angleUnits": "radians",
+  "positionUnits": "pixels",
+  "anatomy": {
+    "legs": 6,
+    "segmentsPerLeg": 2,
+    "wings": 4,
+    "antennae": 2,
+    "bodyPieces": 3,
+    "drawOrder": "lower legs → upper legs → hindwings → forewings → abdomen → thorax → head → antennae",
+    "legAttachment": "ventral thorax, all leg layers strictly below all wings and body"
+  },
+  "bones": [
+    {
+      "id": "root",
+      "parent": null,
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "group": "root"
+    },
+    {
+      "id": "thorax",
+      "parent": "root",
+      "x": 0,
+      "y": -45,
+      "rotation": 0,
+      "group": "body"
+    },
+    {
+      "id": "abdomen",
+      "parent": "thorax",
+      "x": 0,
+      "y": 36,
+      "rotation": 0,
+      "group": "body"
+    },
+    {
+      "id": "head",
+      "parent": "thorax",
+      "x": 0,
+      "y": -24,
+      "rotation": 0,
+      "group": "body"
+    },
+    {
+      "id": "antenna_left",
+      "parent": "head",
+      "x": -6,
+      "y": -45,
+      "rotation": 0,
+      "group": "antenna",
+      "side": "left"
+    },
+    {
+      "id": "forewing_left",
+      "parent": "thorax",
+      "x": -11,
+      "y": -19,
+      "rotation": -0.14,
+      "group": "forewing",
+      "side": "left"
+    },
+    {
+      "id": "hindwing_left",
+      "parent": "thorax",
+      "x": -11,
+      "y": 12,
+      "rotation": 0,
+      "group": "hindwing",
+      "side": "left"
+    },
+    {
+      "id": "leg_left_front_upper",
+      "parent": "thorax",
+      "x": -9,
+      "y": -13,
+      "rotation": 2.1,
+      "length": 24,
+      "group": "leg_upper",
+      "side": "left",
+      "row": "front",
+      "tripod": 0
+    },
+    {
+      "id": "leg_left_front_lower",
+      "parent": "leg_left_front_upper",
+      "x": 0,
+      "y": 24,
+      "rotation": -1,
+      "length": 35,
+      "group": "leg_lower",
+      "side": "left",
+      "row": "front",
+      "tripod": 0
+    },
+    {
+      "id": "leg_left_middle_upper",
+      "parent": "thorax",
+      "x": -9,
+      "y": 0,
+      "rotation": 1.45,
+      "length": 26,
+      "group": "leg_upper",
+      "side": "left",
+      "row": "middle",
+      "tripod": 1
+    },
+    {
+      "id": "leg_left_middle_lower",
+      "parent": "leg_left_middle_upper",
+      "x": 0,
+      "y": 26,
+      "rotation": -1.1,
+      "length": 38,
+      "group": "leg_lower",
+      "side": "left",
+      "row": "middle",
+      "tripod": 1
+    },
+    {
+      "id": "leg_left_rear_upper",
+      "parent": "thorax",
+      "x": -9,
+      "y": 13,
+      "rotation": 0.85,
+      "length": 28,
+      "group": "leg_upper",
+      "side": "left",
+      "row": "rear",
+      "tripod": 0
+    },
+    {
+      "id": "leg_left_rear_lower",
+      "parent": "leg_left_rear_upper",
+      "x": 0,
+      "y": 28,
+      "rotation": -1,
+      "length": 41,
+      "group": "leg_lower",
+      "side": "left",
+      "row": "rear",
+      "tripod": 0
+    },
+    {
+      "id": "antenna_right",
+      "parent": "head",
+      "x": 6,
+      "y": -45,
+      "rotation": 0,
+      "group": "antenna",
+      "side": "right"
+    },
+    {
+      "id": "forewing_right",
+      "parent": "thorax",
+      "x": 11,
+      "y": -19,
+      "rotation": 0.14,
+      "group": "forewing",
+      "side": "right"
+    },
+    {
+      "id": "hindwing_right",
+      "parent": "thorax",
+      "x": 11,
+      "y": 12,
+      "rotation": 0,
+      "group": "hindwing",
+      "side": "right"
+    },
+    {
+      "id": "leg_right_front_upper",
+      "parent": "thorax",
+      "x": 9,
+      "y": -13,
+      "rotation": -2.1,
+      "length": 24,
+      "group": "leg_upper",
+      "side": "right",
+      "row": "front",
+      "tripod": 1
+    },
+    {
+      "id": "leg_right_front_lower",
+      "parent": "leg_right_front_upper",
+      "x": 0,
+      "y": 24,
+      "rotation": 1,
+      "length": 35,
+      "group": "leg_lower",
+      "side": "right",
+      "row": "front",
+      "tripod": 1
+    },
+    {
+      "id": "leg_right_middle_upper",
+      "parent": "thorax",
+      "x": 9,
+      "y": 0,
+      "rotation": -1.45,
+      "length": 26,
+      "group": "leg_upper",
+      "side": "right",
+      "row": "middle",
+      "tripod": 0
+    },
+    {
+      "id": "leg_right_middle_lower",
+      "parent": "leg_right_middle_upper",
+      "x": 0,
+      "y": 26,
+      "rotation": 1.1,
+      "length": 38,
+      "group": "leg_lower",
+      "side": "right",
+      "row": "middle",
+      "tripod": 0
+    },
+    {
+      "id": "leg_right_rear_upper",
+      "parent": "thorax",
+      "x": 9,
+      "y": 13,
+      "rotation": -0.85,
+      "length": 28,
+      "group": "leg_upper",
+      "side": "right",
+      "row": "rear",
+      "tripod": 1
+    },
+    {
+      "id": "leg_right_rear_lower",
+      "parent": "leg_right_rear_upper",
+      "x": 0,
+      "y": 28,
+      "rotation": 1,
+      "length": 41,
+      "group": "leg_lower",
+      "side": "right",
+      "row": "rear",
+      "tripod": 1
+    }
+  ],
+  "clips": {
+    "spread": {
+      "duration": 1,
+      "loop": true,
+      "fold": 0,
+      "beatHz": 0,
+      "beatAmplitude": 0,
+      "tuck": 0
+    },
+    "hover": {
+      "duration": 2,
+      "loop": true,
+      "fold": 0,
+      "beatHz": 3,
+      "beatAmplitude": 0.2,
+      "bob": 2.5,
+      "tuck": 1
+    },
+    "fly": {
+      "duration": 1,
+      "loop": true,
+      "fold": 0,
+      "beatHz": 6,
+      "beatAmplitude": 0.4,
+      "bob": 2,
+      "tuck": 1
+    },
+    "rest": {
+      "duration": 3,
+      "loop": true,
+      "fold": 1,
+      "beatHz": 0,
+      "beatAmplitude": 0,
+      "breath": 0.012,
+      "tuck": 0
+    },
+    "walk": {
+      "duration": 1,
+      "loop": true,
+      "fold": 1,
+      "beatHz": 0,
+      "beatAmplitude": 0,
+      "gaitHz": 2,
+      "gaitAmplitude": 0.32,
+      "tuck": 0
+    },
+    "land": {
+      "duration": 1.2,
+      "loop": false,
+      "foldFrom": 0,
+      "foldTo": 1,
+      "tuckFrom": 1,
+      "tuckTo": 0,
+      "beatHz": 2,
+      "beatAmplitude": 0.12
+    },
+    "takeoff": {
+      "duration": 1,
+      "loop": false,
+      "foldFrom": 1,
+      "foldTo": 0,
+      "tuckFrom": 0,
+      "tuckTo": 1,
+      "beatHz": 6,
+      "beatAmplitude": 0.4
+    },
+    "windup": {
+      "duration": 1,
+      "loop": false,
+      "fold": 0.3,
+      "beatHz": 2,
+      "beatAmplitude": 0.13,
+      "tuck": 0.7,
+      "breath": 0.02
+    },
+    "dust": {
+      "duration": 1.4,
+      "loop": false,
+      "fold": 0,
+      "beatHz": 9,
+      "beatAmplitude": 0.42,
+      "shake": 0.04,
+      "tuck": 1
+    },
+    "hit": {
+      "duration": 0.45,
+      "loop": false,
+      "fold": 0.12,
+      "beatHz": 3,
+      "beatAmplitude": 0.18,
+      "hit": true,
+      "tuck": 0.5
+    },
+    "down": {
+      "duration": 2,
+      "loop": false,
+      "fold": 0.86,
+      "beatHz": 0,
+      "beatAmplitude": 0,
+      "roll": 0.4,
+      "tuck": 0.7,
+      "opacity": 0.68
+    },
+    "cocoon": {
+      "duration": 2,
+      "loop": true,
+      "cocoon": true
+    },
+    "emerge": {
+      "duration": 1.5,
+      "loop": false,
+      "foldFrom": 1,
+      "foldTo": 0,
+      "tuckFrom": 1,
+      "tuckTo": 1,
+      "beatHz": 4,
+      "beatAmplitude": 0.25,
+      "emerge": true
+    }
+  },
+  "skins": {
+    "glimmer_p1": {
+      "id": "glimmer_p1",
+      "family": "glimmer",
+      "phase": 1,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 66.48764166216947,
+            "y": 30.354945054945077
+          },
+          "pivotNormalized": {
+            "x": 0.6925796006475986,
+            "y": 0.15809867216117227
+          },
+          "scale": 0.2439403628016916,
+          "rotation": -0.36660135672699945,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 46.57037376748451,
+            "y": 27.908196721311462
+          },
+          "pivotNormalized": {
+            "x": 0.48510806007796364,
+            "y": 0.14535519125683052
+          },
+          "scale": 0.27524210997817267,
+          "rotation": 0.05026435509699634,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 29.802338913093326,
+            "y": 32.56263736263738
+          },
+          "pivotNormalized": {
+            "x": 0.31044103034472215,
+            "y": 0.1695970695970697
+          },
+          "scale": 0.29643264542527276,
+          "rotation": 0.3796919443827014,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.03127331711273,
+            "y": 41.01172069825439
+          },
+          "pivotNormalized": {
+            "x": 0.7086590970532577,
+            "y": 0.21360271197007497
+          },
+          "scale": 0.27934773702232674,
+          "rotation": -0.4582769676174565,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 43.881899548286356,
+            "y": 27.68078817733994
+          },
+          "pivotNormalized": {
+            "x": 0.45710312029464956,
+            "y": 0.14417077175697887
+          },
+          "scale": 0.27441382288446803,
+          "rotation": 0.04343176482416622,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.517326732673258,
+            "y": 34.80324189526188
+          },
+          "pivotNormalized": {
+            "x": 0.29705548679867977,
+            "y": 0.1812668848711556
+          },
+          "scale": 0.30119254432381765,
+          "rotation": 0.4082944878755761,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.41131470620378,
+            "y": 38.778625954198475
+          },
+          "pivotNormalized": {
+            "x": 0.7022011948562894,
+            "y": 0.24236641221374047
+          },
+          "scale": 0.25664236469834095,
+          "rotation": -0.4676816102139618,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.319183168316854,
+            "y": 24.95055350553506
+          },
+          "pivotNormalized": {
+            "x": 0.4824914913366339,
+            "y": 0.15594095940959413
+          },
+          "scale": 0.23322433669295783,
+          "rotation": 0.009949706393914237,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.658195845387958,
+            "y": 37.3314606741573
+          },
+          "pivotNormalized": {
+            "x": 0.30893954005612456,
+            "y": 0.23332162921348312
+          },
+          "scale": 0.2889577286385021,
+          "rotation": 0.44611755007340825,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 27.511110273469157,
+            "y": 38.77110266159697
+          },
+          "pivotNormalized": {
+            "x": 0.28657406534863705,
+            "y": 0.24231939163498106
+          },
+          "scale": 0.25486359490024224,
+          "rotation": 0.4808740120425472,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.94232196570177,
+            "y": 24.877419354838704
+          },
+          "pivotNormalized": {
+            "x": 0.4889825204760601,
+            "y": 0.1554838709677419
+          },
+          "scale": 0.23289804300399394,
+          "rotation": 0.01561365346376209,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.1669394435352,
+            "y": 35.74963503649634
+          },
+          "pivotNormalized": {
+            "x": 0.689238952536825,
+            "y": 0.22343521897810215
+          },
+          "scale": 0.28115595996070103,
+          "rotation": -0.4276664777922383,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/glimmer_p1/hindwing_left.webp",
+          "webp": "parts/webp/glimmer_p1/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 353.96043956043957,
+            "y": 57.87621052631577
+          },
+          "pivotNormalized": {
+            "x": 0.9217719780219781,
+            "y": 0.15071929824561398
+          },
+          "scale": 0.6001465559355154,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/glimmer_p1/hindwing_right.webp",
+          "webp": "parts/webp/glimmer_p1/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 30.03956043956047,
+            "y": 58.80265822784813
+          },
+          "pivotNormalized": {
+            "x": 0.07822802197802206,
+            "y": 0.1531319224683545
+          },
+          "scale": 0.6001465559355154,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/glimmer_p1/forewing_left.webp",
+          "webp": "parts/webp/glimmer_p1/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 479.6345123966942,
+            "y": 429.2196569468267
+          },
+          "pivotNormalized": {
+            "x": 0.9367861570247934,
+            "y": 0.8383196424742709
+          },
+          "scale": 0.46075178153728985,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/glimmer_p1/forewing_right.webp",
+          "webp": "parts/webp/glimmer_p1/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 32.35801980198019,
+            "y": 429.2258904109589
+          },
+          "pivotNormalized": {
+            "x": 0.06319925742574256,
+            "y": 0.8383318172089042
+          },
+          "scale": 0.4607363962202672,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/glimmer_p1/abdomen.webp",
+          "webp": "parts/webp/glimmer_p1/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80.5,
+            "y": 29.6289156626506
+          },
+          "pivotNormalized": {
+            "x": 0.503125,
+            "y": 0.1157379518072289
+          },
+          "scale": 0.6404320987654322,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/glimmer_p1/thorax.webp",
+          "webp": "parts/webp/glimmer_p1/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64,
+            "y": 80
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "scale": 0.6220392331415127,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/glimmer_p1/head.webp",
+          "webp": "parts/webp/glimmer_p1/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64,
+            "y": 107.1659574468085
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.8372340425531914
+          },
+          "scale": 0.555993690851735,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/glimmer_p1/antenna_left.webp",
+          "webp": "parts/webp/glimmer_p1/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 171.18446601941747,
+            "y": 167.72485933503836
+          },
+          "pivotNormalized": {
+            "x": 0.8915857605177994,
+            "y": 0.8735669757033248
+          },
+          "scale": 0.5745185091558308,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/glimmer_p1/antenna_right.webp",
+          "webp": "parts/webp/glimmer_p1/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 20.788489208633074,
+            "y": 166.87186700767262
+          },
+          "pivotNormalized": {
+            "x": 0.10827338129496393,
+            "y": 0.8691243073316283
+          },
+          "scale": 0.5814823698728713,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/moth_cocoon.webp"
+    },
+    "glimmer_p2": {
+      "id": "glimmer_p2",
+      "family": "glimmer",
+      "phase": 2,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 66.48764166216947,
+            "y": 30.354945054945077
+          },
+          "pivotNormalized": {
+            "x": 0.6925796006475986,
+            "y": 0.15809867216117227
+          },
+          "scale": 0.2439403628016916,
+          "rotation": -0.36660135672699945,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 46.57037376748451,
+            "y": 27.908196721311462
+          },
+          "pivotNormalized": {
+            "x": 0.48510806007796364,
+            "y": 0.14535519125683052
+          },
+          "scale": 0.27524210997817267,
+          "rotation": 0.05026435509699634,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 29.802338913093326,
+            "y": 32.56263736263738
+          },
+          "pivotNormalized": {
+            "x": 0.31044103034472215,
+            "y": 0.1695970695970697
+          },
+          "scale": 0.29643264542527276,
+          "rotation": 0.3796919443827014,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.03127331711273,
+            "y": 41.01172069825439
+          },
+          "pivotNormalized": {
+            "x": 0.7086590970532577,
+            "y": 0.21360271197007497
+          },
+          "scale": 0.27934773702232674,
+          "rotation": -0.4582769676174565,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 43.881899548286356,
+            "y": 27.68078817733994
+          },
+          "pivotNormalized": {
+            "x": 0.45710312029464956,
+            "y": 0.14417077175697887
+          },
+          "scale": 0.27441382288446803,
+          "rotation": 0.04343176482416622,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.517326732673258,
+            "y": 34.80324189526188
+          },
+          "pivotNormalized": {
+            "x": 0.29705548679867977,
+            "y": 0.1812668848711556
+          },
+          "scale": 0.30119254432381765,
+          "rotation": 0.4082944878755761,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.41131470620378,
+            "y": 38.778625954198475
+          },
+          "pivotNormalized": {
+            "x": 0.7022011948562894,
+            "y": 0.24236641221374047
+          },
+          "scale": 0.25664236469834095,
+          "rotation": -0.4676816102139618,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.319183168316854,
+            "y": 24.95055350553506
+          },
+          "pivotNormalized": {
+            "x": 0.4824914913366339,
+            "y": 0.15594095940959413
+          },
+          "scale": 0.23322433669295783,
+          "rotation": 0.009949706393914237,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.658195845387958,
+            "y": 37.3314606741573
+          },
+          "pivotNormalized": {
+            "x": 0.30893954005612456,
+            "y": 0.23332162921348312
+          },
+          "scale": 0.2889577286385021,
+          "rotation": 0.44611755007340825,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 27.511110273469157,
+            "y": 38.77110266159697
+          },
+          "pivotNormalized": {
+            "x": 0.28657406534863705,
+            "y": 0.24231939163498106
+          },
+          "scale": 0.25486359490024224,
+          "rotation": 0.4808740120425472,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.94232196570177,
+            "y": 24.877419354838704
+          },
+          "pivotNormalized": {
+            "x": 0.4889825204760601,
+            "y": 0.1554838709677419
+          },
+          "scale": 0.23289804300399394,
+          "rotation": 0.01561365346376209,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.1669394435352,
+            "y": 35.74963503649634
+          },
+          "pivotNormalized": {
+            "x": 0.689238952536825,
+            "y": 0.22343521897810215
+          },
+          "scale": 0.28115595996070103,
+          "rotation": -0.4276664777922383,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/glimmer_p2/hindwing_left.webp",
+          "webp": "parts/webp/glimmer_p2/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 353.9470588235294,
+            "y": 57.890909090909076
+          },
+          "pivotNormalized": {
+            "x": 0.9217371323529412,
+            "y": 0.15075757575757573
+          },
+          "scale": 0.6001961425302387,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/glimmer_p2/hindwing_right.webp",
+          "webp": "parts/webp/glimmer_p2/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 30.052941176470604,
+            "y": 57.96443037974686
+          },
+          "pivotNormalized": {
+            "x": 0.07826286764705886,
+            "y": 0.15094903744725743
+          },
+          "scale": 0.6001961425302387,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/glimmer_p2/forewing_left.webp",
+          "webp": "parts/webp/glimmer_p2/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 472.4635024549918,
+            "y": 436.0299207606973
+          },
+          "pivotNormalized": {
+            "x": 0.9227802782324058,
+            "y": 0.8516209389857369
+          },
+          "scale": 0.47601558152476353,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/glimmer_p2/forewing_right.webp",
+          "webp": "parts/webp/glimmer_p2/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 39.57843137254902,
+            "y": 436.0299207606973
+          },
+          "pivotNormalized": {
+            "x": 0.0773016237745098,
+            "y": 0.8516209389857369
+          },
+          "scale": 0.475010395010395,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/glimmer_p2/abdomen.webp",
+          "webp": "parts/webp/glimmer_p2/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80,
+            "y": 29.34849023090586
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.11464253996447601
+          },
+          "scale": 0.6386116152450091,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/glimmer_p2/thorax.webp",
+          "webp": "parts/webp/glimmer_p2/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64.5,
+            "y": 80
+          },
+          "pivotNormalized": {
+            "x": 0.50390625,
+            "y": 0.5
+          },
+          "scale": 0.6131481481481482,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/glimmer_p2/head.webp",
+          "webp": "parts/webp/glimmer_p2/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64,
+            "y": 107.37400530503979
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.8388594164456233
+          },
+          "scale": 0.5533268101761253,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/glimmer_p2/antenna_left.webp",
+          "webp": "parts/webp/glimmer_p2/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 171.34230248306997,
+            "y": 165.17837837837837
+          },
+          "pivotNormalized": {
+            "x": 0.8924078254326561,
+            "y": 0.860304054054054
+          },
+          "scale": 0.5915142991092358,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/glimmer_p2/antenna_right.webp",
+          "webp": "parts/webp/glimmer_p2/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 20.696275862068966,
+            "y": 166.96470588235294
+          },
+          "pivotNormalized": {
+            "x": 0.10779310344827586,
+            "y": 0.8696078431372549
+          },
+          "scale": 0.5807162534435262,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/moth_cocoon.webp"
+    },
+    "glimmer_p3": {
+      "id": "glimmer_p3",
+      "family": "glimmer",
+      "phase": 3,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 66.48764166216947,
+            "y": 30.354945054945077
+          },
+          "pivotNormalized": {
+            "x": 0.6925796006475986,
+            "y": 0.15809867216117227
+          },
+          "scale": 0.2439403628016916,
+          "rotation": -0.36660135672699945,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 46.57037376748451,
+            "y": 27.908196721311462
+          },
+          "pivotNormalized": {
+            "x": 0.48510806007796364,
+            "y": 0.14535519125683052
+          },
+          "scale": 0.27524210997817267,
+          "rotation": 0.05026435509699634,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 29.802338913093326,
+            "y": 32.56263736263738
+          },
+          "pivotNormalized": {
+            "x": 0.31044103034472215,
+            "y": 0.1695970695970697
+          },
+          "scale": 0.29643264542527276,
+          "rotation": 0.3796919443827014,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.03127331711273,
+            "y": 41.01172069825439
+          },
+          "pivotNormalized": {
+            "x": 0.7086590970532577,
+            "y": 0.21360271197007497
+          },
+          "scale": 0.27934773702232674,
+          "rotation": -0.4582769676174565,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 43.881899548286356,
+            "y": 27.68078817733994
+          },
+          "pivotNormalized": {
+            "x": 0.45710312029464956,
+            "y": 0.14417077175697887
+          },
+          "scale": 0.27441382288446803,
+          "rotation": 0.04343176482416622,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.517326732673258,
+            "y": 34.80324189526188
+          },
+          "pivotNormalized": {
+            "x": 0.29705548679867977,
+            "y": 0.1812668848711556
+          },
+          "scale": 0.30119254432381765,
+          "rotation": 0.4082944878755761,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.41131470620378,
+            "y": 38.778625954198475
+          },
+          "pivotNormalized": {
+            "x": 0.7022011948562894,
+            "y": 0.24236641221374047
+          },
+          "scale": 0.25664236469834095,
+          "rotation": -0.4676816102139618,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.319183168316854,
+            "y": 24.95055350553506
+          },
+          "pivotNormalized": {
+            "x": 0.4824914913366339,
+            "y": 0.15594095940959413
+          },
+          "scale": 0.23322433669295783,
+          "rotation": 0.009949706393914237,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.658195845387958,
+            "y": 37.3314606741573
+          },
+          "pivotNormalized": {
+            "x": 0.30893954005612456,
+            "y": 0.23332162921348312
+          },
+          "scale": 0.2889577286385021,
+          "rotation": 0.44611755007340825,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 27.511110273469157,
+            "y": 38.77110266159697
+          },
+          "pivotNormalized": {
+            "x": 0.28657406534863705,
+            "y": 0.24231939163498106
+          },
+          "scale": 0.25486359490024224,
+          "rotation": 0.4808740120425472,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.94232196570177,
+            "y": 24.877419354838704
+          },
+          "pivotNormalized": {
+            "x": 0.4889825204760601,
+            "y": 0.1554838709677419
+          },
+          "scale": 0.23289804300399394,
+          "rotation": 0.01561365346376209,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "webp": "parts/webp/glimmer_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.1669394435352,
+            "y": 35.74963503649634
+          },
+          "pivotNormalized": {
+            "x": 0.689238952536825,
+            "y": 0.22343521897810215
+          },
+          "scale": 0.28115595996070103,
+          "rotation": -0.4276664777922383,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/glimmer_p3/hindwing_left.webp",
+          "webp": "parts/webp/glimmer_p3/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 354.0387096774193,
+            "y": 55.21830303030299
+          },
+          "pivotNormalized": {
+            "x": 0.9219758064516128,
+            "y": 0.14379766414141404
+          },
+          "scale": 0.5998566650740564,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/glimmer_p3/hindwing_right.webp",
+          "webp": "parts/webp/glimmer_p3/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 29.967684021543988,
+            "y": 55.298727272727234
+          },
+          "pivotNormalized": {
+            "x": 0.07804084380610414,
+            "y": 0.14400710227272717
+          },
+          "scale": 0.5998803350618268,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/glimmer_p3/forewing_left.webp",
+          "webp": "parts/webp/glimmer_p3/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 476.9857425742575,
+            "y": 435.93912195121953
+          },
+          "pivotNormalized": {
+            "x": 0.9316127784653466,
+            "y": 0.8514435975609757
+          },
+          "scale": 0.4673318047551176,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/glimmer_p3/forewing_right.webp",
+          "webp": "parts/webp/glimmer_p3/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 36.01425742574257,
+            "y": 435.93912195121953
+          },
+          "pivotNormalized": {
+            "x": 0.07034034653465346,
+            "y": 0.8514435975609757
+          },
+          "scale": 0.4673318047551176,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/glimmer_p3/abdomen.webp",
+          "webp": "parts/webp/glimmer_p3/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80.5,
+            "y": 29.307317073170736
+          },
+          "pivotNormalized": {
+            "x": 0.503125,
+            "y": 0.11448170731707319
+          },
+          "scale": 0.6383451957295374,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/glimmer_p3/thorax.webp",
+          "webp": "parts/webp/glimmer_p3/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64,
+            "y": 80.5
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.503125
+          },
+          "scale": 0.617579729687353,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/glimmer_p3/head.webp",
+          "webp": "parts/webp/glimmer_p3/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64.5,
+            "y": 107.39634464751961
+          },
+          "pivotNormalized": {
+            "x": 0.50390625,
+            "y": 0.839033942558747
+          },
+          "scale": 0.5530419715055833,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/glimmer_p3/antenna_left.webp",
+          "webp": "parts/webp/glimmer_p3/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 171.34702702702702,
+            "y": 168.70280373831773
+          },
+          "pivotNormalized": {
+            "x": 0.8924324324324324,
+            "y": 0.8786604361370715
+          },
+          "scale": 0.5628393665158371,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/glimmer_p3/antenna_right.webp",
+          "webp": "parts/webp/glimmer_p3/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 20.667210884353747,
+            "y": 169.6304672897196
+          },
+          "pivotNormalized": {
+            "x": 0.10764172335600909,
+            "y": 0.8834920171339563
+          },
+          "scale": 0.5595479082321188,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/moth_cocoon.webp"
+    },
+    "blight_p1": {
+      "id": "blight_p1",
+      "family": "blight",
+      "phase": 1,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/blight_shared/lower_left_front.webp",
+          "webp": "parts/webp/blight_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 67.02451101757862,
+            "y": 31.81503957783643
+          },
+          "pivotNormalized": {
+            "x": 0.6981719897664439,
+            "y": 0.16570333113456473
+          },
+          "scale": 0.2484547333472881,
+          "rotation": -0.376822327821948,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_left_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 45.67676767676768,
+            "y": 27.846808510638287
+          },
+          "pivotNormalized": {
+            "x": 0.47579966329966333,
+            "y": 0.14503546099290773
+          },
+          "scale": 0.274857313174412,
+          "rotation": 0.05933994751695426,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_left_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.062811497234936,
+            "y": 35.57572559366756
+          },
+          "pivotNormalized": {
+            "x": 0.29232095309619727,
+            "y": 0.18529023746701856
+          },
+          "scale": 0.3079438190769391,
+          "rotation": 0.40521366611229537,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/blight_shared/lower_right_front.webp",
+          "webp": "parts/webp/blight_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.65448070112491,
+            "y": 40.8871287128713
+          },
+          "pivotNormalized": {
+            "x": 0.7151508406367179,
+            "y": 0.21295379537953804
+          },
+          "scale": 0.28136274490517005,
+          "rotation": -0.4574676321412712,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_right_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 44.68301258327163,
+            "y": 27.722613065326595
+          },
+          "pivotNormalized": {
+            "x": 0.46544804774241283,
+            "y": 0.14438860971524267
+          },
+          "scale": 0.27474452479946304,
+          "rotation": 0.02651054459956348,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_right_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 27.38555473973028,
+            "y": 41.00322580645158
+          },
+          "pivotNormalized": {
+            "x": 0.28526619520552376,
+            "y": 0.21355846774193532
+          },
+          "scale": 0.32806987681187383,
+          "rotation": 0.45276890417735505,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/blight_shared/upper_left_front.webp",
+          "webp": "parts/webp/blight_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.24656689054595,
+            "y": 39.63811320754717
+          },
+          "pivotNormalized": {
+            "x": 0.7004850717765203,
+            "y": 0.24773820754716983
+          },
+          "scale": 0.25798886700678314,
+          "rotation": -0.4746038758494797,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_left_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.60496886091206,
+            "y": 24.851063829787233
+          },
+          "pivotNormalized": {
+            "x": 0.4854684256345006,
+            "y": 0.15531914893617021
+          },
+          "scale": 0.23273076630175607,
+          "rotation": 0.026919914393783495,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_left_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 28.517518482802945,
+            "y": 40.3876404494382
+          },
+          "pivotNormalized": {
+            "x": 0.29705748419586403,
+            "y": 0.25242275280898874
+          },
+          "scale": 0.3028823350328637,
+          "rotation": 0.49775523170901237,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/blight_shared/upper_right_front.webp",
+          "webp": "parts/webp/blight_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.04400288543511,
+            "y": 39.588235294117645
+          },
+          "pivotNormalized": {
+            "x": 0.3025416967232824,
+            "y": 0.24742647058823528
+          },
+          "scale": 0.261873841694248,
+          "rotation": 0.44183110058006037,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_right_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 47.19849340866289,
+            "y": 24.859786476868315
+          },
+          "pivotNormalized": {
+            "x": 0.49165097300690513,
+            "y": 0.15537366548042697
+          },
+          "scale": 0.23281844417556588,
+          "rotation": 0.016964156086381577,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_right_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.07599211933575,
+            "y": 34.049822064056926
+          },
+          "pivotNormalized": {
+            "x": 0.688291584576414,
+            "y": 0.21281138790035578
+          },
+          "scale": 0.27860330919419407,
+          "rotation": -0.38751851052548525,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/blight_p1/hindwing_left.webp",
+          "webp": "parts/webp/blight_p1/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 354.07659574468084,
+            "y": 61.281774530271434
+          },
+          "pivotNormalized": {
+            "x": 0.9220744680851064,
+            "y": 0.1595879545059152
+          },
+          "scale": 0.5997164461247636,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/blight_p1/hindwing_right.webp",
+          "webp": "parts/webp/blight_p1/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 29.917168141592906,
+            "y": 60.3414937759336
+          },
+          "pivotNormalized": {
+            "x": 0.07790929203539819,
+            "y": 0.15713930670816043
+          },
+          "scale": 0.5996933721204497,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/blight_p1/forewing_left.webp",
+          "webp": "parts/webp/blight_p1/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 479.6345123966942,
+            "y": 435.1425870646766
+          },
+          "pivotNormalized": {
+            "x": 0.9367861570247934,
+            "y": 0.8498878653606965
+          },
+          "scale": 0.46075178153728985,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/blight_p1/forewing_right.webp",
+          "webp": "parts/webp/blight_p1/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 32.3804975124378,
+            "y": 435.86786069651737
+          },
+          "pivotNormalized": {
+            "x": 0.06324315920398008,
+            "y": 0.8513044154228855
+          },
+          "scale": 0.46078270836744717,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/blight_p1/abdomen.webp",
+          "webp": "parts/webp/blight_p1/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80,
+            "y": 29.486578449905483
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.1151819470699433
+          },
+          "scale": 0.6395067698259188,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/blight_p1/thorax.webp",
+          "webp": "parts/webp/blight_p1/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64.5,
+            "y": 80
+          },
+          "pivotNormalized": {
+            "x": 0.50390625,
+            "y": 0.5
+          },
+          "scale": 0.613255033557047,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/blight_p1/head.webp",
+          "webp": "parts/webp/blight_p1/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64.5,
+            "y": 107.2856338028169
+          },
+          "pivotNormalized": {
+            "x": 0.50390625,
+            "y": 0.8381690140845071
+          },
+          "scale": 0.5544564764681382,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/blight_p1/antenna_left.webp",
+          "webp": "parts/webp/blight_p1/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 171.26878504672896,
+            "y": 169.57482014388492
+          },
+          "pivotNormalized": {
+            "x": 0.89202492211838,
+            "y": 0.8832021882494007
+          },
+          "scale": 0.559974009096816,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/blight_p1/antenna_right.webp",
+          "webp": "parts/webp/blight_p1/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 20.70614318706697,
+            "y": 168.7201438848921
+          },
+          "pivotNormalized": {
+            "x": 0.10784449576597381,
+            "y": 0.8787507494004797
+          },
+          "scale": 0.5666009204470743,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/mutant_cocoon.webp"
+    },
+    "blight_p2": {
+      "id": "blight_p2",
+      "family": "blight",
+      "phase": 2,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/blight_shared/lower_left_front.webp",
+          "webp": "parts/webp/blight_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 67.02451101757862,
+            "y": 31.81503957783643
+          },
+          "pivotNormalized": {
+            "x": 0.6981719897664439,
+            "y": 0.16570333113456473
+          },
+          "scale": 0.2484547333472881,
+          "rotation": -0.376822327821948,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_left_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 45.67676767676768,
+            "y": 27.846808510638287
+          },
+          "pivotNormalized": {
+            "x": 0.47579966329966333,
+            "y": 0.14503546099290773
+          },
+          "scale": 0.274857313174412,
+          "rotation": 0.05933994751695426,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_left_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.062811497234936,
+            "y": 35.57572559366756
+          },
+          "pivotNormalized": {
+            "x": 0.29232095309619727,
+            "y": 0.18529023746701856
+          },
+          "scale": 0.3079438190769391,
+          "rotation": 0.40521366611229537,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/blight_shared/lower_right_front.webp",
+          "webp": "parts/webp/blight_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.65448070112491,
+            "y": 40.8871287128713
+          },
+          "pivotNormalized": {
+            "x": 0.7151508406367179,
+            "y": 0.21295379537953804
+          },
+          "scale": 0.28136274490517005,
+          "rotation": -0.4574676321412712,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_right_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 44.68301258327163,
+            "y": 27.722613065326595
+          },
+          "pivotNormalized": {
+            "x": 0.46544804774241283,
+            "y": 0.14438860971524267
+          },
+          "scale": 0.27474452479946304,
+          "rotation": 0.02651054459956348,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_right_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 27.38555473973028,
+            "y": 41.00322580645158
+          },
+          "pivotNormalized": {
+            "x": 0.28526619520552376,
+            "y": 0.21355846774193532
+          },
+          "scale": 0.32806987681187383,
+          "rotation": 0.45276890417735505,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/blight_shared/upper_left_front.webp",
+          "webp": "parts/webp/blight_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.24656689054595,
+            "y": 39.63811320754717
+          },
+          "pivotNormalized": {
+            "x": 0.7004850717765203,
+            "y": 0.24773820754716983
+          },
+          "scale": 0.25798886700678314,
+          "rotation": -0.4746038758494797,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_left_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.60496886091206,
+            "y": 24.851063829787233
+          },
+          "pivotNormalized": {
+            "x": 0.4854684256345006,
+            "y": 0.15531914893617021
+          },
+          "scale": 0.23273076630175607,
+          "rotation": 0.026919914393783495,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_left_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 28.517518482802945,
+            "y": 40.3876404494382
+          },
+          "pivotNormalized": {
+            "x": 0.29705748419586403,
+            "y": 0.25242275280898874
+          },
+          "scale": 0.3028823350328637,
+          "rotation": 0.49775523170901237,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/blight_shared/upper_right_front.webp",
+          "webp": "parts/webp/blight_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.04400288543511,
+            "y": 39.588235294117645
+          },
+          "pivotNormalized": {
+            "x": 0.3025416967232824,
+            "y": 0.24742647058823528
+          },
+          "scale": 0.261873841694248,
+          "rotation": 0.44183110058006037,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_right_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 47.19849340866289,
+            "y": 24.859786476868315
+          },
+          "pivotNormalized": {
+            "x": 0.49165097300690513,
+            "y": 0.15537366548042697
+          },
+          "scale": 0.23281844417556588,
+          "rotation": 0.016964156086381577,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_right_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.07599211933575,
+            "y": 34.049822064056926
+          },
+          "pivotNormalized": {
+            "x": 0.688291584576414,
+            "y": 0.21281138790035578
+          },
+          "scale": 0.27860330919419407,
+          "rotation": -0.38751851052548525,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/blight_p2/hindwing_left.webp",
+          "webp": "parts/webp/blight_p2/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 354.08904593639573,
+            "y": 61.193999999999996
+          },
+          "pivotNormalized": {
+            "x": 0.9221068904593639,
+            "y": 0.159359375
+          },
+          "scale": 0.5996703814157903,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/blight_p2/hindwing_right.webp",
+          "webp": "parts/webp/blight_p2/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 29.923404255319166,
+            "y": 61.27475
+          },
+          "pivotNormalized": {
+            "x": 0.07792553191489367,
+            "y": 0.15956966145833332
+          },
+          "scale": 0.5997164461247636,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/blight_p2/forewing_left.webp",
+          "webp": "parts/webp/blight_p2/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 468.9117647058824,
+            "y": 436.1056744186047
+          },
+          "pivotNormalized": {
+            "x": 0.9158432904411765,
+            "y": 0.8517688953488373
+          },
+          "scale": 0.48509554140127387,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/blight_p2/forewing_right.webp",
+          "webp": "parts/webp/blight_p2/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 42.22903225806455,
+            "y": 436.116228748068
+          },
+          "pivotNormalized": {
+            "x": 0.08247857862903232,
+            "y": 0.8517895092735703
+          },
+          "scale": 0.4808864265927978,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/blight_p2/abdomen.webp",
+          "webp": "parts/webp/blight_p2/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80,
+            "y": 29.37945945945946
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.11476351351351352
+          },
+          "scale": 0.6388121546961325,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/blight_p2/thorax.webp",
+          "webp": "parts/webp/blight_p2/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64,
+            "y": 80.5
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.503125
+          },
+          "scale": 0.6174358974358974,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/blight_p2/head.webp",
+          "webp": "parts/webp/blight_p2/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64,
+            "y": 107.43898734177215
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.8393670886075949
+          },
+          "scale": 0.5524990675121223,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/blight_p2/antenna_left.webp",
+          "webp": "parts/webp/blight_p2/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 171.41982608695653,
+            "y": 168.8457336343115
+          },
+          "pivotNormalized": {
+            "x": 0.8928115942028986,
+            "y": 0.8794048626787058
+          },
+          "scale": 0.5656173203915486,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/blight_p2/antenna_right.webp",
+          "webp": "parts/webp/blight_p2/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 20.48796680497927,
+            "y": 164.534495412844
+          },
+          "pivotNormalized": {
+            "x": 0.10670816044260036,
+            "y": 0.8569504969418958
+          },
+          "scale": 0.6014595941616234,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/mutant_cocoon.webp"
+    },
+    "blight_p3": {
+      "id": "blight_p3",
+      "family": "blight",
+      "phase": 3,
+      "parts": [
+        {
+          "id": "lower_left_front",
+          "bone": "leg_left_front_lower",
+          "asset": "parts/webp/blight_shared/lower_left_front.webp",
+          "webp": "parts/webp/blight_shared/lower_left_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 67.02451101757862,
+            "y": 31.81503957783643
+          },
+          "pivotNormalized": {
+            "x": 0.6981719897664439,
+            "y": 0.16570333113456473
+          },
+          "scale": 0.2484547333472881,
+          "rotation": -0.376822327821948,
+          "z": 1
+        },
+        {
+          "id": "lower_left_middle",
+          "bone": "leg_left_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_left_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_left_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 45.67676767676768,
+            "y": 27.846808510638287
+          },
+          "pivotNormalized": {
+            "x": 0.47579966329966333,
+            "y": 0.14503546099290773
+          },
+          "scale": 0.274857313174412,
+          "rotation": 0.05933994751695426,
+          "z": 1
+        },
+        {
+          "id": "lower_left_rear",
+          "bone": "leg_left_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_left_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_left_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 28.062811497234936,
+            "y": 35.57572559366756
+          },
+          "pivotNormalized": {
+            "x": 0.29232095309619727,
+            "y": 0.18529023746701856
+          },
+          "scale": 0.3079438190769391,
+          "rotation": 0.40521366611229537,
+          "z": 1
+        },
+        {
+          "id": "lower_right_front",
+          "bone": "leg_right_front_lower",
+          "asset": "parts/webp/blight_shared/lower_right_front.webp",
+          "webp": "parts/webp/blight_shared/lower_right_front.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 68.65448070112491,
+            "y": 40.8871287128713
+          },
+          "pivotNormalized": {
+            "x": 0.7151508406367179,
+            "y": 0.21295379537953804
+          },
+          "scale": 0.28136274490517005,
+          "rotation": -0.4574676321412712,
+          "z": 1
+        },
+        {
+          "id": "lower_right_middle",
+          "bone": "leg_right_middle_lower",
+          "asset": "parts/webp/blight_shared/lower_right_middle.webp",
+          "webp": "parts/webp/blight_shared/lower_right_middle.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 44.68301258327163,
+            "y": 27.722613065326595
+          },
+          "pivotNormalized": {
+            "x": 0.46544804774241283,
+            "y": 0.14438860971524267
+          },
+          "scale": 0.27474452479946304,
+          "rotation": 0.02651054459956348,
+          "z": 1
+        },
+        {
+          "id": "lower_right_rear",
+          "bone": "leg_right_rear_lower",
+          "asset": "parts/webp/blight_shared/lower_right_rear.webp",
+          "webp": "parts/webp/blight_shared/lower_right_rear.webp",
+          "width": 96,
+          "height": 192,
+          "pivot": {
+            "x": 27.38555473973028,
+            "y": 41.00322580645158
+          },
+          "pivotNormalized": {
+            "x": 0.28526619520552376,
+            "y": 0.21355846774193532
+          },
+          "scale": 0.32806987681187383,
+          "rotation": 0.45276890417735505,
+          "z": 1
+        },
+        {
+          "id": "upper_left_front",
+          "bone": "leg_left_front_upper",
+          "asset": "parts/webp/blight_shared/upper_left_front.webp",
+          "webp": "parts/webp/blight_shared/upper_left_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 67.24656689054595,
+            "y": 39.63811320754717
+          },
+          "pivotNormalized": {
+            "x": 0.7004850717765203,
+            "y": 0.24773820754716983
+          },
+          "scale": 0.25798886700678314,
+          "rotation": -0.4746038758494797,
+          "z": 2
+        },
+        {
+          "id": "upper_left_middle",
+          "bone": "leg_left_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_left_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_left_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 46.60496886091206,
+            "y": 24.851063829787233
+          },
+          "pivotNormalized": {
+            "x": 0.4854684256345006,
+            "y": 0.15531914893617021
+          },
+          "scale": 0.23273076630175607,
+          "rotation": 0.026919914393783495,
+          "z": 2
+        },
+        {
+          "id": "upper_left_rear",
+          "bone": "leg_left_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_left_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_left_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 28.517518482802945,
+            "y": 40.3876404494382
+          },
+          "pivotNormalized": {
+            "x": 0.29705748419586403,
+            "y": 0.25242275280898874
+          },
+          "scale": 0.3028823350328637,
+          "rotation": 0.49775523170901237,
+          "z": 2
+        },
+        {
+          "id": "upper_right_front",
+          "bone": "leg_right_front_upper",
+          "asset": "parts/webp/blight_shared/upper_right_front.webp",
+          "webp": "parts/webp/blight_shared/upper_right_front.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 29.04400288543511,
+            "y": 39.588235294117645
+          },
+          "pivotNormalized": {
+            "x": 0.3025416967232824,
+            "y": 0.24742647058823528
+          },
+          "scale": 0.261873841694248,
+          "rotation": 0.44183110058006037,
+          "z": 2
+        },
+        {
+          "id": "upper_right_middle",
+          "bone": "leg_right_middle_upper",
+          "asset": "parts/webp/blight_shared/upper_right_middle.webp",
+          "webp": "parts/webp/blight_shared/upper_right_middle.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 47.19849340866289,
+            "y": 24.859786476868315
+          },
+          "pivotNormalized": {
+            "x": 0.49165097300690513,
+            "y": 0.15537366548042697
+          },
+          "scale": 0.23281844417556588,
+          "rotation": 0.016964156086381577,
+          "z": 2
+        },
+        {
+          "id": "upper_right_rear",
+          "bone": "leg_right_rear_upper",
+          "asset": "parts/webp/blight_shared/upper_right_rear.webp",
+          "webp": "parts/webp/blight_shared/upper_right_rear.webp",
+          "width": 96,
+          "height": 160,
+          "pivot": {
+            "x": 66.07599211933575,
+            "y": 34.049822064056926
+          },
+          "pivotNormalized": {
+            "x": 0.688291584576414,
+            "y": 0.21281138790035578
+          },
+          "scale": 0.27860330919419407,
+          "rotation": -0.38751851052548525,
+          "z": 2
+        },
+        {
+          "id": "hindwing_left",
+          "bone": "hindwing_left",
+          "asset": "parts/webp/blight_p3/hindwing_left.webp",
+          "webp": "parts/webp/blight_p3/hindwing_left.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 354.2657718120805,
+            "y": 53.28280373831777
+          },
+          "pivotNormalized": {
+            "x": 0.9225671140939596,
+            "y": 0.13875730140186918
+          },
+          "scale": 0.5990172721858249,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "hindwing_right",
+          "bone": "hindwing_right",
+          "asset": "parts/webp/blight_p3/hindwing_right.webp",
+          "webp": "parts/webp/blight_p3/hindwing_right.webp",
+          "width": 384,
+          "height": 384,
+          "pivot": {
+            "x": 29.7286432160804,
+            "y": 55.86445714285712
+          },
+          "pivotNormalized": {
+            "x": 0.07741834170854271,
+            "y": 0.1454803571428571
+          },
+          "scale": 0.5989966555183948,
+          "rotation": 0,
+          "z": 20
+        },
+        {
+          "id": "forewing_left",
+          "bone": "forewing_left",
+          "asset": "parts/webp/blight_p3/forewing_left.webp",
+          "webp": "parts/webp/blight_p3/forewing_left.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 466.1705537459283,
+            "y": 436.1475038284839
+          },
+          "pivotNormalized": {
+            "x": 0.9104893627850162,
+            "y": 0.8518505934150076
+          },
+          "scale": 0.4902684898692484,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "forewing_right",
+          "bone": "forewing_right",
+          "asset": "parts/webp/blight_p3/forewing_right.webp",
+          "webp": "parts/webp/blight_p3/forewing_right.webp",
+          "width": 512,
+          "height": 512,
+          "pivot": {
+            "x": 54.97194029850745,
+            "y": 436.2281614349776
+          },
+          "pivotNormalized": {
+            "x": 0.10736707089552236,
+            "y": 0.8520081278026906
+          },
+          "scale": 0.5112935645419548,
+          "rotation": 0,
+          "z": 22
+        },
+        {
+          "id": "abdomen",
+          "bone": "abdomen",
+          "asset": "parts/webp/blight_p3/abdomen.webp",
+          "webp": "parts/webp/blight_p3/abdomen.webp",
+          "width": 160,
+          "height": 256,
+          "pivot": {
+            "x": 80.5,
+            "y": 29.209302325581397
+          },
+          "pivotNormalized": {
+            "x": 0.503125,
+            "y": 0.11409883720930233
+          },
+          "scale": 0.6377118644067796,
+          "rotation": 0,
+          "z": 30
+        },
+        {
+          "id": "thorax",
+          "bone": "thorax",
+          "asset": "parts/webp/blight_p3/thorax.webp",
+          "webp": "parts/webp/blight_p3/thorax.webp",
+          "width": 128,
+          "height": 160,
+          "pivot": {
+            "x": 64,
+            "y": 80.5
+          },
+          "pivotNormalized": {
+            "x": 0.5,
+            "y": 0.503125
+          },
+          "scale": 0.6444768856447689,
+          "rotation": 0,
+          "z": 40
+        },
+        {
+          "id": "head",
+          "bone": "head",
+          "asset": "parts/webp/blight_p3/head.webp",
+          "webp": "parts/webp/blight_p3/head.webp",
+          "width": 128,
+          "height": 128,
+          "pivot": {
+            "x": 64.5,
+            "y": 107.35483870967742
+          },
+          "pivotNormalized": {
+            "x": 0.50390625,
+            "y": 0.8387096774193549
+          },
+          "scale": 0.5535714285714286,
+          "rotation": 0,
+          "z": 50
+        },
+        {
+          "id": "antenna_left",
+          "bone": "antenna_left",
+          "asset": "parts/webp/blight_p3/antenna_left.webp",
+          "webp": "parts/webp/blight_p3/antenna_left.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 167.02510344827587,
+            "y": 171.42857142857142
+          },
+          "pivotNormalized": {
+            "x": 0.8699224137931035,
+            "y": 0.8928571428571428
+          },
+          "scale": 0.5425000000000001,
+          "rotation": 0,
+          "z": 60
+        },
+        {
+          "id": "antenna_right",
+          "bone": "antenna_right",
+          "asset": "parts/webp/blight_p3/antenna_right.webp",
+          "webp": "parts/webp/blight_p3/antenna_right.webp",
+          "width": 192,
+          "height": 192,
+          "pivot": {
+            "x": 24.095999999999982,
+            "y": 171.42857142857142
+          },
+          "pivotNormalized": {
+            "x": 0.12549999999999992,
+            "y": 0.8928571428571428
+          },
+          "scale": 0.5425000000000001,
+          "rotation": 0,
+          "z": 60
+        }
+      ],
+      "cocoon": "cocoon/mutant_cocoon.webp"
+    }
+  },
+  "assets": [
+    {
+      "id": "glimmer_p1/forewing_left",
+      "file": "parts/png/glimmer_p1/forewing_left.png",
+      "webp": "parts/webp/glimmer_p1/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "172a4b72826288c6eb9c289a3f6e1005da41aded3dd40c993b0ac62b6b2691fe",
+        "webp": "2f354b3fe0b781ad7648e6c96477a08e8d89ae1d15f4433574c45321d67b080b"
+      }
+    },
+    {
+      "id": "glimmer_p1/forewing_right",
+      "file": "parts/png/glimmer_p1/forewing_right.png",
+      "webp": "parts/webp/glimmer_p1/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "5b0578aec90d2c957695b63d0e5198b4f2695702e316abc3d34a19b160f6e872",
+        "webp": "fdf7113d0cb3f9e8215a0dee70a985687f282f323162a4d5397bfcc84330b168"
+      }
+    },
+    {
+      "id": "glimmer_p1/hindwing_left",
+      "file": "parts/png/glimmer_p1/hindwing_left.png",
+      "webp": "parts/webp/glimmer_p1/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "7f3ba663df0220f66dfb3737278a86a5c0268e49c287c1557adb8d3e84ef7b05",
+        "webp": "927de53a013d4750c3c10721fd60294c44babcf30081698f74877a106e135993"
+      }
+    },
+    {
+      "id": "glimmer_p1/hindwing_right",
+      "file": "parts/png/glimmer_p1/hindwing_right.png",
+      "webp": "parts/webp/glimmer_p1/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "86821a31a9582d89d5514936d0aa07628676572850d3916fb33f3c59e3f6de52",
+        "webp": "1850fbf3112dedf6db5b78809bbac52e75f42f67b9bceff66e98d3bd14932712"
+      }
+    },
+    {
+      "id": "glimmer_p1/head",
+      "file": "parts/png/glimmer_p1/head.png",
+      "webp": "parts/webp/glimmer_p1/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "ce50d196d566e6e6a6a48f7294ab2f20722707c393bc1a93c52740746ef7f734",
+        "webp": "2b3be4c34d5d098aa2a4c703070c64366cc034716b8c2e9748b1f56cfbb5636d"
+      }
+    },
+    {
+      "id": "glimmer_p1/abdomen",
+      "file": "parts/png/glimmer_p1/abdomen.png",
+      "webp": "parts/webp/glimmer_p1/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "f09475d69163772e5e2cfc2be2f3929677223d8376895d86b536b0d67a4d487e",
+        "webp": "44e8615406aa81a3a806896f0726d87b358d529316a9089fa7975bf2ed620bb0"
+      }
+    },
+    {
+      "id": "glimmer_p1/antenna_left",
+      "file": "parts/png/glimmer_p1/antenna_left.png",
+      "webp": "parts/webp/glimmer_p1/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "4a3c5d67800ca3a212ea355e42c0b62e7753bf91d85e7632898204e6abeb9c94",
+        "webp": "26f839de3759821b95672710dac9497ee69418758764281b4642793ea6f805e8"
+      }
+    },
+    {
+      "id": "glimmer_p1/antenna_right",
+      "file": "parts/png/glimmer_p1/antenna_right.png",
+      "webp": "parts/webp/glimmer_p1/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "56d258cf5d5a23acfc1b44d54f5bd69484a07cf1c245b45d86fefdd57232691e",
+        "webp": "be5e347a89347303f464eba058d0528adcbadea72fb61de6aec0b6c79cf9f789"
+      }
+    },
+    {
+      "id": "glimmer_p2/forewing_left",
+      "file": "parts/png/glimmer_p2/forewing_left.png",
+      "webp": "parts/webp/glimmer_p2/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "0333791aa81c3a9a27d61835c4317a63553e41a4725028327706794fa0214491",
+        "webp": "a4fa0ed7d855d26b99c51aab339cd654cc8cfdaac55d372d3e284f5283762d2a"
+      }
+    },
+    {
+      "id": "glimmer_p2/forewing_right",
+      "file": "parts/png/glimmer_p2/forewing_right.png",
+      "webp": "parts/webp/glimmer_p2/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "92e1ae2ca2b8469e8436b0b80fc6157407a6bfa3eaae5e1e9afa1f6b5cb5709d",
+        "webp": "208efab82ccb2f8d77e8f91e3ad7111ff11d4234b5d078e18f927f2fd2db71c6"
+      }
+    },
+    {
+      "id": "glimmer_p2/hindwing_left",
+      "file": "parts/png/glimmer_p2/hindwing_left.png",
+      "webp": "parts/webp/glimmer_p2/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "6a2517a83db498e6a3aac14ddb16176b900b229eaa52e78b7b5861ff35e36f9d",
+        "webp": "f89de1d95fc03f14a64df9282598257685b83185195bc14eefce06e21fbf9389"
+      }
+    },
+    {
+      "id": "glimmer_p2/hindwing_right",
+      "file": "parts/png/glimmer_p2/hindwing_right.png",
+      "webp": "parts/webp/glimmer_p2/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "2845fa0fef17dcc6d31528755da6ae674724fcfe066e90e470dcc9777c9b319d",
+        "webp": "8c04797bce97c073789d414c5bea1fe5d7baa4edbe23c27ad631bd37e298c48b"
+      }
+    },
+    {
+      "id": "glimmer_p2/head",
+      "file": "parts/png/glimmer_p2/head.png",
+      "webp": "parts/webp/glimmer_p2/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "5f13fbb55cff86551c44cdd9940a64a48bef987d2127c9dbfb82f84837d2a8de",
+        "webp": "e1345c6dc2f13c0c46a9150d7b44c42a6993cd62d4d2009d3838a7c3726bc8e3"
+      }
+    },
+    {
+      "id": "glimmer_p2/abdomen",
+      "file": "parts/png/glimmer_p2/abdomen.png",
+      "webp": "parts/webp/glimmer_p2/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "cac70f393b1d084edb611bfcb6acf6e6137a2d812ed0e43af5097774532a60ce",
+        "webp": "65c9beb2dcf70e39a252e772cecf65c3089e3200bcd0664f6430b6e78d1fcc9b"
+      }
+    },
+    {
+      "id": "glimmer_p2/antenna_left",
+      "file": "parts/png/glimmer_p2/antenna_left.png",
+      "webp": "parts/webp/glimmer_p2/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "c128ebd8c2e9a9780b5af58ed5183de1fb7029f4da1b396699ef6b52f6cfa69f",
+        "webp": "5435c9aad77bd478d5ed2b3a11a6aa0ef68bb1db630e8ad967c7ad2a0ce44662"
+      }
+    },
+    {
+      "id": "glimmer_p2/antenna_right",
+      "file": "parts/png/glimmer_p2/antenna_right.png",
+      "webp": "parts/webp/glimmer_p2/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "2a23449294added2c8574cecfc7dde0dc6973018b64e4f0175ba72c35737c8ad",
+        "webp": "aff9f1d99455dd5bc51a7fad15a828a022a877e8199a70a7e4b9999d8eec23b1"
+      }
+    },
+    {
+      "id": "glimmer_p3/forewing_left",
+      "file": "parts/png/glimmer_p3/forewing_left.png",
+      "webp": "parts/webp/glimmer_p3/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "db821225c25e0ac93020d29a257d5c02946915983cf3837a003baca2bc194535",
+        "webp": "0f002deb9dc6b6e9046b09757d7b449ae2f643efc91ceb9e1bfc29bfaf69f3f5"
+      }
+    },
+    {
+      "id": "glimmer_p3/forewing_right",
+      "file": "parts/png/glimmer_p3/forewing_right.png",
+      "webp": "parts/webp/glimmer_p3/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "33f2176beab0264f212a8dfbc5f961a7cbbf3ed532c8e115bc7de7cca75f845f",
+        "webp": "5f7b2d0edbe03b67813ca7d823ccfbc22b75c6e5cf848a1c8604cfbaf41ffae2"
+      }
+    },
+    {
+      "id": "glimmer_p3/hindwing_left",
+      "file": "parts/png/glimmer_p3/hindwing_left.png",
+      "webp": "parts/webp/glimmer_p3/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "603a9c608a4f0ae4a71ef23632308dffc90e1479a50a0d7f693aad3f5b5b8db0",
+        "webp": "f1ab5c9cf7971866bae34b19944db2e747798da0ed3e58ad85ea9edcd17495bf"
+      }
+    },
+    {
+      "id": "glimmer_p3/hindwing_right",
+      "file": "parts/png/glimmer_p3/hindwing_right.png",
+      "webp": "parts/webp/glimmer_p3/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "c4c2fd3d194ef74f02a03b3490216fd3d876745fd0dbbb52e4b01039cfc5596f",
+        "webp": "50d522b2855e04eb7f922cc8c9e7287c7025113c6b2aea5987891dae3f959153"
+      }
+    },
+    {
+      "id": "glimmer_p3/head",
+      "file": "parts/png/glimmer_p3/head.png",
+      "webp": "parts/webp/glimmer_p3/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "2067db9cb42f7fb112d05fd31f6de7eb0e85d7340a75d5c9a33105050727f1ae",
+        "webp": "89f42ad102578283cec6a862a14f89a817bc9a54be2e425788a372146e250a24"
+      }
+    },
+    {
+      "id": "glimmer_p3/abdomen",
+      "file": "parts/png/glimmer_p3/abdomen.png",
+      "webp": "parts/webp/glimmer_p3/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "5536e3045cb6625573ecc1cdd12a9a90765e0d783b6af0d22f88991be5558c73",
+        "webp": "8237a04f2fb869f764816ee64e9c68b8d6d39dd9cdd8b23e2e9ad20e73b06ad5"
+      }
+    },
+    {
+      "id": "glimmer_p3/antenna_left",
+      "file": "parts/png/glimmer_p3/antenna_left.png",
+      "webp": "parts/webp/glimmer_p3/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "3a643c3e50bda732c049c1c127c561351351e2b32b1fdb63d0d646ef50483255",
+        "webp": "ec5f042aafd55cbfe39969cdfa72e5b55c7e7de85160a9ed66dca1bd3ea5b9d2"
+      }
+    },
+    {
+      "id": "glimmer_p3/antenna_right",
+      "file": "parts/png/glimmer_p3/antenna_right.png",
+      "webp": "parts/webp/glimmer_p3/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "0b23360236c0c7ce169f3cea03f1013de68dd18da7310ce7d3bbc94b457d38aa",
+        "webp": "5d29fd8d4304e9fe66e2ec1b4c82e02a6abc824a2e78dc085f6640a165d41f97"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_left_front",
+      "file": "parts/png/glimmer_shared/upper_left_front.png",
+      "webp": "parts/webp/glimmer_shared/upper_left_front.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "28bea12a78aab47fa4263fdcae7cc62529996e5c558e8d75ad01cde8672c498c",
+        "webp": "5f420a09940f59ea54c24895ff84fd828fdbc8167fa7a248957c953a55fe0487"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_left_middle",
+      "file": "parts/png/glimmer_shared/upper_left_middle.png",
+      "webp": "parts/webp/glimmer_shared/upper_left_middle.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "72a25fa464a96a7b9debf662b5dcf8f24cc95793e65bed01c0807f714eaa7666",
+        "webp": "49386cbb98567e0c26aaa670aee139e94d8cd98abfe15b5d69f9d6c1a06cec72"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_left_rear",
+      "file": "parts/png/glimmer_shared/upper_left_rear.png",
+      "webp": "parts/webp/glimmer_shared/upper_left_rear.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "87a2ad82a2bc9ed390d3b23aff982bcc44917ccfcc76ac84edb529422741e9cf",
+        "webp": "8bfd1910f3defb2a2128fb758e4d044a16705272066163fa06c5abfe29a0864f"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_right_front",
+      "file": "parts/png/glimmer_shared/upper_right_front.png",
+      "webp": "parts/webp/glimmer_shared/upper_right_front.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "31af24832b22d87bf3394154464c3397e17ceff2e1b19a61801693a219173427",
+        "webp": "2614a5c295de5121f368314a96ce772cd326199bbf8a4d76341bfb319ae73fb2"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_right_middle",
+      "file": "parts/png/glimmer_shared/upper_right_middle.png",
+      "webp": "parts/webp/glimmer_shared/upper_right_middle.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "434e3a1f38d5bb6abf049e19ad6a7e30e5a43a6bfdab460a81244962a8ee0602",
+        "webp": "415fef596b99e77149af0a3c6ec2c37896e77d07ad90fb9ae8c7664332045a9a"
+      }
+    },
+    {
+      "id": "glimmer_shared/upper_right_rear",
+      "file": "parts/png/glimmer_shared/upper_right_rear.png",
+      "webp": "parts/webp/glimmer_shared/upper_right_rear.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "befffe61db553514751e2b3bfc0ea2aa9927100e8a533705795721b319aaa0fa",
+        "webp": "e36ce0c39a2dd6770910aebee511640dd29735a88ad279cd8443ad65f93f06db"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_left_front",
+      "file": "parts/png/glimmer_shared/lower_left_front.png",
+      "webp": "parts/webp/glimmer_shared/lower_left_front.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "7a1e7e2db5ea92200a37984a7ed0d158329034f8fd9d013317b2d629b19da0ce",
+        "webp": "e9af80de5ebc1cb2da788c236c7ef152a5c12487b2555b7547fa0ee0e12f0d8c"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_left_middle",
+      "file": "parts/png/glimmer_shared/lower_left_middle.png",
+      "webp": "parts/webp/glimmer_shared/lower_left_middle.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "e740db7270db4f9a5f71fcb8f1b4a1130b378a2da791ba32d53b6a0afd948b83",
+        "webp": "6fe0c89bf2c1b4d6f181a10e3ec3ec60055e7b435c3a7d98db7c21b37b2fed17"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_left_rear",
+      "file": "parts/png/glimmer_shared/lower_left_rear.png",
+      "webp": "parts/webp/glimmer_shared/lower_left_rear.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "284e591311d432b3db1923ed55ac79ca05d12638e2d02fa6a5508e49343c9f09",
+        "webp": "ecefcb1f1a31ec273743cd4147a508ca4ae83ecb34f30af9a7133a80603bf14f"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_right_front",
+      "file": "parts/png/glimmer_shared/lower_right_front.png",
+      "webp": "parts/webp/glimmer_shared/lower_right_front.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "27bb8262a25a77a421e7ae0ca65eb3f80ab0befcda8fe6c389748540e954751f",
+        "webp": "3df5f6813258deeeacfbff9d8dbf939ebeeb5398dde751e24df6d78d765d1db8"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_right_middle",
+      "file": "parts/png/glimmer_shared/lower_right_middle.png",
+      "webp": "parts/webp/glimmer_shared/lower_right_middle.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "470e365f5e1d71798933cff4edf94f801e649c112721702c690012b21b999de7",
+        "webp": "33868a0cdc7e71486e4f4076b11cfa54a4873451e71a88db815fb6e9ca1ae1db"
+      }
+    },
+    {
+      "id": "glimmer_shared/lower_right_rear",
+      "file": "parts/png/glimmer_shared/lower_right_rear.png",
+      "webp": "parts/webp/glimmer_shared/lower_right_rear.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "330e59f37f0b0705485bda37925cecb1242d06eeef3d0569c26081504e9cf245",
+        "webp": "c1b8c4ae53679cc3a7b89a8a0f65ed35bd81f072046e5f99ddd4262113e55db6"
+      }
+    },
+    {
+      "id": "blight_p1/forewing_left",
+      "file": "parts/png/blight_p1/forewing_left.png",
+      "webp": "parts/webp/blight_p1/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "46d01859337221f2df20d79abb40c8ac771eac81eae07abc4fcb8f6db4caa6a5",
+        "webp": "8247a890340e715dfd69133fea9da940cc39284385a01257e69649ed08360b04"
+      }
+    },
+    {
+      "id": "blight_p1/forewing_right",
+      "file": "parts/png/blight_p1/forewing_right.png",
+      "webp": "parts/webp/blight_p1/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "665cc51764e870ed77b67a11a957ad5533c22edb0b4dbae5e303ef98c63a72b0",
+        "webp": "ef9bc6fe9dea6793cc8b039aa2751ec1e0608e88855695126b581aeb14cd5849"
+      }
+    },
+    {
+      "id": "blight_p1/hindwing_left",
+      "file": "parts/png/blight_p1/hindwing_left.png",
+      "webp": "parts/webp/blight_p1/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "954b6f1a3eecb74307d5b426a32555304b734eb4e9b435d7d58f3846e5f61d0c",
+        "webp": "04008dfbd076d0c0023a9b46964eee2e851bb8b8eda0a450c7cf9a508143497e"
+      }
+    },
+    {
+      "id": "blight_p1/hindwing_right",
+      "file": "parts/png/blight_p1/hindwing_right.png",
+      "webp": "parts/webp/blight_p1/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "255fb2ca3e52f9a281117b2c88cb44277401d7f91d2a129d4f77e6286c266070",
+        "webp": "b2866ca15bae70b73d2790d18f5c36f538053b67266b6a0905162364e1ec218d"
+      }
+    },
+    {
+      "id": "blight_p1/head",
+      "file": "parts/png/blight_p1/head.png",
+      "webp": "parts/webp/blight_p1/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "d186b66ac7323c139d680106ffcb12b228d59f5bf122b91c131fcaf373f0d077",
+        "webp": "29ef516e0f3ecb13ac85818af9c0385b9d79f81a4caafaca40ecefe7dd9e8097"
+      }
+    },
+    {
+      "id": "blight_p1/abdomen",
+      "file": "parts/png/blight_p1/abdomen.png",
+      "webp": "parts/webp/blight_p1/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "f64b4f6142b1cd5fdf46ed4e81c8651a5fc4e0107aa8d8e683c85e9d3299b1d7",
+        "webp": "df5ee34025066a3f98f987db1a6ee5aa1ab44fe30c887526363ddf3d81e4f3cd"
+      }
+    },
+    {
+      "id": "blight_p1/antenna_left",
+      "file": "parts/png/blight_p1/antenna_left.png",
+      "webp": "parts/webp/blight_p1/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "98d9f39afdcbf7edf8dc34c5a312e9956d660305b38f2b6c7297605d42692f41",
+        "webp": "6429ed5ae7175ed8d021cfdc91e34b32b04f1d4bd76f8b848552738f588cc0a4"
+      }
+    },
+    {
+      "id": "blight_p1/antenna_right",
+      "file": "parts/png/blight_p1/antenna_right.png",
+      "webp": "parts/webp/blight_p1/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "084f1bbc32d102d281f0f1702ea64c857931622ade39ab53609df4bba580d01a",
+        "webp": "e9c512b08461d4131f466c8aa10a233487132eb9426c872f53694aa88b3e73f5"
+      }
+    },
+    {
+      "id": "blight_p2/forewing_left",
+      "file": "parts/png/blight_p2/forewing_left.png",
+      "webp": "parts/webp/blight_p2/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "ab5ef146fcee50c2b03b0920f29c7f79ee91d695c9ff68ca2ec294f14c04807f",
+        "webp": "c45a777402b48033a2faec1cc8e8ed5dfd69052a75781a990245dcef7454f6c0"
+      }
+    },
+    {
+      "id": "blight_p2/forewing_right",
+      "file": "parts/png/blight_p2/forewing_right.png",
+      "webp": "parts/webp/blight_p2/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "abd1d2adf1deae3cc3da4df92ef62615b9c866716c6b315133427d6780ee15ed",
+        "webp": "ca199015e768cc4eee9b117db1dcfb63f586ea32e7c9d5983a00c077209cdb59"
+      }
+    },
+    {
+      "id": "blight_p2/hindwing_left",
+      "file": "parts/png/blight_p2/hindwing_left.png",
+      "webp": "parts/webp/blight_p2/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "aaf6a44993e3703f4a56f26417c11fb05e596a0cb251578369762608fd39b751",
+        "webp": "3b5164aac13d805154a6c48ef6d9b77b15cce4cdf29f4a0c5120cd656636114f"
+      }
+    },
+    {
+      "id": "blight_p2/hindwing_right",
+      "file": "parts/png/blight_p2/hindwing_right.png",
+      "webp": "parts/webp/blight_p2/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "d3357adec3b4de8ceb95b588ae582e6d3120ce5593dc9c3322563566f268dd7d",
+        "webp": "302c75fc37afed670d3d310254cdd1f97af4bda46d2fb2d74fe528802d9535ab"
+      }
+    },
+    {
+      "id": "blight_p2/head",
+      "file": "parts/png/blight_p2/head.png",
+      "webp": "parts/webp/blight_p2/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "71768730081d65f2ff9d368d64d993e4a9f0026f410e45de594a9a731ee8e021",
+        "webp": "3716b9390981268e297415d48ff0be83b102d7c9b84e0343b9fbe241034d4556"
+      }
+    },
+    {
+      "id": "blight_p2/abdomen",
+      "file": "parts/png/blight_p2/abdomen.png",
+      "webp": "parts/webp/blight_p2/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "dcd4091c93607ddef276a9533a06807182b7286fa9fbea2c8e07a02e85c631da",
+        "webp": "a6c5f04e34df3eccf58e4709ff8b25756c5f42aace479b9ebe4376ec3450510d"
+      }
+    },
+    {
+      "id": "blight_p2/antenna_left",
+      "file": "parts/png/blight_p2/antenna_left.png",
+      "webp": "parts/webp/blight_p2/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "a1c0ce37a1e44cf1ddbe31f233f4581cad7774dd9c491efe1171e0e8f4c60d6c",
+        "webp": "1e8682c282612419e2cb4e084ebeeec01b6554362979d7ff3b29a02861745084"
+      }
+    },
+    {
+      "id": "blight_p2/antenna_right",
+      "file": "parts/png/blight_p2/antenna_right.png",
+      "webp": "parts/webp/blight_p2/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "59477ef49ec1e71ec8bd0d44b5e8e0378cfffbf91bee7d06543e7c302d739be7",
+        "webp": "26e21c66ec65c0e77c799236640567a6e9f7dfe3c5ee8778412c9d8e509047a0"
+      }
+    },
+    {
+      "id": "blight_p3/forewing_left",
+      "file": "parts/png/blight_p3/forewing_left.png",
+      "webp": "parts/webp/blight_p3/forewing_left.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "6e38a484923e8ed6ea49bfbf99ef97d4aadebec50ad4a9463035a186fbbd4116",
+        "webp": "192bb3b111f2cbd963d6a92d5811dbddf2b38cf3e10ce65a658783c1c1a234fa"
+      }
+    },
+    {
+      "id": "blight_p3/forewing_right",
+      "file": "parts/png/blight_p3/forewing_right.png",
+      "webp": "parts/webp/blight_p3/forewing_right.webp",
+      "width": 512,
+      "height": 512,
+      "sha256": {
+        "png": "fd84c0544e9318abde13d21ea808f7dafbfae49ee735512740afc7f3b121faa4",
+        "webp": "f4c4c3f3e711aec1a7987915f36b4e23e55ef8311eb5bfebfb7d18730664a848"
+      }
+    },
+    {
+      "id": "blight_p3/hindwing_left",
+      "file": "parts/png/blight_p3/hindwing_left.png",
+      "webp": "parts/webp/blight_p3/hindwing_left.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "0f1c7bdeff7fa194c296773cc914a6edbf3da431d84fbb4bb5d56679e406f90b",
+        "webp": "0afb21ef880e9f52c6688c8c0d5a271d3b4bd5267e3d98741b9e87a0f08c83f7"
+      }
+    },
+    {
+      "id": "blight_p3/hindwing_right",
+      "file": "parts/png/blight_p3/hindwing_right.png",
+      "webp": "parts/webp/blight_p3/hindwing_right.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": {
+        "png": "cce6547014aefaed9c4c82255392995c447db2bc6f608bebbe5524bfdbd730b8",
+        "webp": "e557d14924dfe9a13be8fdf96fd053b13deb722021b1b8ad73bb737cdadf0932"
+      }
+    },
+    {
+      "id": "blight_p3/head",
+      "file": "parts/png/blight_p3/head.png",
+      "webp": "parts/webp/blight_p3/head.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": {
+        "png": "70faad4a78700f064e81d0ffb77da890cfc62b5f78b55c94299a13cadf3b4ef5",
+        "webp": "3e057888eadbc5ad928d2724b6e6f5e281efe28b43297342f17ba7a0e3f0a1f6"
+      }
+    },
+    {
+      "id": "blight_p3/abdomen",
+      "file": "parts/png/blight_p3/abdomen.png",
+      "webp": "parts/webp/blight_p3/abdomen.webp",
+      "width": 160,
+      "height": 256,
+      "sha256": {
+        "png": "e0ee9eed4fa6c7ba2bfd3e67189aea46a5bbf57d9e783da0557042c90c7a9d7f",
+        "webp": "478bc94b206cd68defc8dd3c511787a02d49c3d35ebe74391021d5e1d5784299"
+      }
+    },
+    {
+      "id": "blight_p3/antenna_left",
+      "file": "parts/png/blight_p3/antenna_left.png",
+      "webp": "parts/webp/blight_p3/antenna_left.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "48dc0811e55a096970ff0db03cdb25ce58993f74b9d506e411800b180624664a",
+        "webp": "2a330359036830b8cc2cb0264376de301436d439c5802e9e906fe6c6b1bbb86f"
+      }
+    },
+    {
+      "id": "blight_p3/antenna_right",
+      "file": "parts/png/blight_p3/antenna_right.png",
+      "webp": "parts/webp/blight_p3/antenna_right.webp",
+      "width": 192,
+      "height": 192,
+      "sha256": {
+        "png": "a9bf985a0233cc152909300c19f2fdc75449222e175e86f290e2c4d1af34dca5",
+        "webp": "a503b5a45c66d3ab4f9f8d0662132276b27000f4f91b4cc3f9e8ac04c0630d5c"
+      }
+    },
+    {
+      "id": "blight_shared/upper_left_front",
+      "file": "parts/png/blight_shared/upper_left_front.png",
+      "webp": "parts/webp/blight_shared/upper_left_front.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "3b1dd5d416dd361de896e4eecf79ebf3e96df1083fd437242efea30b7decbea3",
+        "webp": "2657b2ba426b3d03010cbae0ae1fe26a4a7c3be1b631999312db1082744570c1"
+      }
+    },
+    {
+      "id": "blight_shared/upper_left_middle",
+      "file": "parts/png/blight_shared/upper_left_middle.png",
+      "webp": "parts/webp/blight_shared/upper_left_middle.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "28159038174e3b3788cf073207bf2fe68891265d5508700d3dcfbee46960121b",
+        "webp": "c406e50c71be097b02514d73004d86ee06df0d810ec2bd3798021b24255a94c0"
+      }
+    },
+    {
+      "id": "blight_shared/upper_left_rear",
+      "file": "parts/png/blight_shared/upper_left_rear.png",
+      "webp": "parts/webp/blight_shared/upper_left_rear.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "e54688dff6b736ac4c8987514168c5283bf00aa67037ac6fc5d0e4b63bc6a368",
+        "webp": "b37d260719862e05e757768c24578e7905551406f923b65bfda6bc2ff76313a5"
+      }
+    },
+    {
+      "id": "blight_shared/upper_right_front",
+      "file": "parts/png/blight_shared/upper_right_front.png",
+      "webp": "parts/webp/blight_shared/upper_right_front.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "6e6b33f45ff26fa0fb0ee670506aeeeea1a32999e18c6e33d956002822bcc0b4",
+        "webp": "71c5443b7381cb2c9fced24490f9091368f34a00a47f48ec2ba4c0bd6c233539"
+      }
+    },
+    {
+      "id": "blight_shared/upper_right_middle",
+      "file": "parts/png/blight_shared/upper_right_middle.png",
+      "webp": "parts/webp/blight_shared/upper_right_middle.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "43cb954fcdfad71b77cb0e7ed263258d2e086c3edeacd8879fc1ceab79404814",
+        "webp": "5a67458bbe377194176a17ab7cccffdd7a943ce0c682bd259a3a0cd8e045e8d2"
+      }
+    },
+    {
+      "id": "blight_shared/upper_right_rear",
+      "file": "parts/png/blight_shared/upper_right_rear.png",
+      "webp": "parts/webp/blight_shared/upper_right_rear.webp",
+      "width": 96,
+      "height": 160,
+      "sha256": {
+        "png": "39166b0374b69b57ed5ad21d475760cfdc93ef051f1a92a443bf8d67a1839495",
+        "webp": "298f558ea79dc591b09588eddead4d6ab70c6d3135f922282614e3ef6ea82c37"
+      }
+    },
+    {
+      "id": "blight_shared/lower_left_front",
+      "file": "parts/png/blight_shared/lower_left_front.png",
+      "webp": "parts/webp/blight_shared/lower_left_front.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "66e232f764c388c9fe825e4346b99c87429915dc1a126fb8d1a722e8baa16078",
+        "webp": "333a99e3bf49dee1c4fffb0b41eda5fa23c5f518eb5ae63faf060ff120027584"
+      }
+    },
+    {
+      "id": "blight_shared/lower_left_middle",
+      "file": "parts/png/blight_shared/lower_left_middle.png",
+      "webp": "parts/webp/blight_shared/lower_left_middle.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "4f2a95f6b075b2181421b5afca4ff3975cf376d0189d0852390ed6e4fe658f41",
+        "webp": "ee980a4055d74881ef6b708ac6b310c4e85f6a2c1ea94bec91e0dbbfb800b5d3"
+      }
+    },
+    {
+      "id": "blight_shared/lower_left_rear",
+      "file": "parts/png/blight_shared/lower_left_rear.png",
+      "webp": "parts/webp/blight_shared/lower_left_rear.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "fc4894c8446a5a2787934238864a2a91f01306feb1efcfc04aefb943cf46e47c",
+        "webp": "0a26955f8740804587feab56271f18b3116262ec26a254bd67dd4d6acd069406"
+      }
+    },
+    {
+      "id": "blight_shared/lower_right_front",
+      "file": "parts/png/blight_shared/lower_right_front.png",
+      "webp": "parts/webp/blight_shared/lower_right_front.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "2e0bc322d239cb8bba688425d86e6fb76c0fc08d2b25b5be67776edaec8fc57a",
+        "webp": "9fb20a8a890300dbf883798969e179d67881373eb4c04f261a624733933e19af"
+      }
+    },
+    {
+      "id": "blight_shared/lower_right_middle",
+      "file": "parts/png/blight_shared/lower_right_middle.png",
+      "webp": "parts/webp/blight_shared/lower_right_middle.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "c3e9c1114ef65e63d6d95a373240977875521e808b4108d0061846eee3066092",
+        "webp": "cc1a95fb6d69ac6bdc25cc654b041d3248c8361efdcb0f78cbc35da13395995f"
+      }
+    },
+    {
+      "id": "blight_shared/lower_right_rear",
+      "file": "parts/png/blight_shared/lower_right_rear.png",
+      "webp": "parts/webp/blight_shared/lower_right_rear.webp",
+      "width": 96,
+      "height": 192,
+      "sha256": {
+        "png": "629ef5974629d86f73be2412357ff057e3c1a3668ed6b03dfce2a11db5af8091",
+        "webp": "1dc466276f8acc72a7faa1d255c56c1023b59ab16eb2baf2316b353ea5e646ab"
+      }
+    },
+    {
+      "id": "glimmer_p1/thorax",
+      "file": "parts/png/glimmer_p1/thorax.png",
+      "webp": "parts/webp/glimmer_p1/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "5a13f287ff06002cfb6fccb1d5e029178b4eefdd5cac3220c66dbdaffaf3c512",
+        "webp": "785cee9f0a4f2fa0962c124d27f39371a884627a5a239d6dc25b8506d5204110"
+      }
+    },
+    {
+      "id": "glimmer_p2/thorax",
+      "file": "parts/png/glimmer_p2/thorax.png",
+      "webp": "parts/webp/glimmer_p2/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "033059815790044ab71b0bdd50a820c8134c52cdbd6a0f7788c52be6637b7fd4",
+        "webp": "662ef4345cc148ba427ccf280fbb8db1edf72687382599ad410e47a1e1a53a97"
+      }
+    },
+    {
+      "id": "glimmer_p3/thorax",
+      "file": "parts/png/glimmer_p3/thorax.png",
+      "webp": "parts/webp/glimmer_p3/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "e38896cb8b1be11e7d13eef3dd3fd51ade94ef78a0da277613c111ef2033cdd7",
+        "webp": "8a61d01236f284e1822d9f0a90b4d3fef9164c014a35e95adb2673a99b989af4"
+      }
+    },
+    {
+      "id": "blight_p1/thorax",
+      "file": "parts/png/blight_p1/thorax.png",
+      "webp": "parts/webp/blight_p1/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "ae383bd09794909d2dd06e822b93854266d189c605f21b5b45bef2754c7264f6",
+        "webp": "1c507f9d7d658e0bf447c8c45261dbfa1bbca2bb639831428ea2c8515409b2ee"
+      }
+    },
+    {
+      "id": "blight_p2/thorax",
+      "file": "parts/png/blight_p2/thorax.png",
+      "webp": "parts/webp/blight_p2/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "772f999211e687fe24a872d5c7005db0b86ac33c86b53a9e2db41d958758f6ad",
+        "webp": "9ce6a062bb0a53c75bb6e61e61abe9958597f2a7aa1b3ba370747c0d318e305a"
+      }
+    },
+    {
+      "id": "blight_p3/thorax",
+      "file": "parts/png/blight_p3/thorax.png",
+      "webp": "parts/webp/blight_p3/thorax.webp",
+      "width": 128,
+      "height": 160,
+      "sha256": {
+        "png": "1fd1223f6ccc7714de46a52328752c08443e5f67f8b544da7090a3f00152350a",
+        "webp": "dafc82d002082c292fe0c155801f0ffbb249386e9e5bca85c2d1dcbda807f738"
+      }
+    }
+  ],
+  "integrationStatus": "standalone_art_and_renderer; game files untouched"
+}

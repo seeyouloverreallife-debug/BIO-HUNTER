@@ -1,0 +1,128 @@
+[
+  {
+    "output": "hunter_gun__shot__01",
+    "source": "A_42P.wav",
+    "time_s": 0.945,
+    "duration_s": 1.26,
+    "post_processing": "shot"
+  },
+  {
+    "output": "hunter_gun__shot__02",
+    "source": "X_31P.wav",
+    "time_s": 1.085,
+    "duration_s": 1.25,
+    "post_processing": "shot"
+  },
+  {
+    "output": "hunter_gun__shot__03",
+    "source": "D_24P.wav",
+    "time_s": 0.545,
+    "duration_s": 1.26,
+    "post_processing": "shot"
+  },
+  {
+    "output": "hunter_gun__shot_piercing__01",
+    "source": "T_17P.wav",
+    "time_s": 0.86,
+    "duration_s": 1.6,
+    "post_processing": "shot_piercing"
+  },
+  {
+    "output": "hunter_gun__shot_piercing__02",
+    "source": "T_17P.wav",
+    "time_s": 4.255,
+    "duration_s": 1.6,
+    "post_processing": "shot_piercing"
+  },
+  {
+    "output": "hunter_gun__shot_piercing__03",
+    "source": "D_24P.wav",
+    "time_s": 3.91,
+    "duration_s": 1.4,
+    "post_processing": "shot_piercing"
+  },
+  {
+    "output": "hunter_gun__shot_scatter__01",
+    "source": "N_26P.wav",
+    "time_s": 0.785,
+    "duration_s": 1.55,
+    "post_processing": "shot_scatter"
+  },
+  {
+    "output": "hunter_gun__shot_scatter__02",
+    "source": "N_26P.wav",
+    "time_s": 4.57,
+    "duration_s": 1.55,
+    "post_processing": "shot_scatter"
+  },
+  {
+    "output": "hunter_gun__shot_scatter__03",
+    "source": "N_26P.wav",
+    "time_s": 8.145,
+    "duration_s": 1.55,
+    "post_processing": "shot_scatter"
+  },
+  {
+    "output": "hunter_gun__shot_rapid__01",
+    "source": "P_16P.wav",
+    "time_s": 0.295,
+    "duration_s": 1.07,
+    "post_processing": "shot_rapid"
+  },
+  {
+    "output": "hunter_gun__shot_rapid__02",
+    "source": "P_16P.wav",
+    "time_s": 5.37,
+    "duration_s": 1.07,
+    "post_processing": "shot_rapid"
+  },
+  {
+    "output": "hunter_gun__shot_rapid__03",
+    "source": "P_16P.wav",
+    "time_s": 9.15,
+    "duration_s": 1.07,
+    "post_processing": "shot_rapid"
+  },
+  {
+    "output": "hunter_gun__shot_ember__01",
+    "source": "A_42P.wav",
+    "time_s": 5.005,
+    "duration_s": 1.4,
+    "post_processing": "shot_ember"
+  },
+  {
+    "output": "hunter_gun__shot_ember__02",
+    "source": "R_30P.wav",
+    "time_s": 0.455,
+    "duration_s": 1.22,
+    "post_processing": "shot_ember"
+  },
+  {
+    "output": "hunter_gun__shot_ember__03",
+    "source": "R_30P.wav",
+    "time_s": 3.875,
+    "duration_s": 1.22,
+    "post_processing": "shot_ember"
+  },
+  {
+    "output": "hunter_gun__shot_distant__01",
+    "source": "X_31P.wav",
+    "time_s": 5.24,
+    "duration_s": 1.35,
+    "post_processing": "shot_distant"
+  },
+  {
+    "output": "hunter_gun__shot_distant__02",
+    "source": "D_24P.wav",
+    "time_s": 3.91,
+    "duration_s": 1.3,
+    "post_processing": "shot_distant"
+  },
+  {
+    "output": "hunter_gun__shot_distant__03",
+    "source": "T_17P.wav",
+    "time_s": 4.255,
+    "duration_s": 1.5,
+    "post_processing": "shot_distant"
+  }
+]

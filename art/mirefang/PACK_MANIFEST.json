@@ -1,0 +1,979 @@
+{
+  "monster": "Mirefang",
+  "thai": "จระเข้เขี้ยวหนองเน่า",
+  "version": "1.7.2",
+  "element": "water",
+  "rank": 3,
+  "phase_count": 3,
+  "move_count": 14,
+  "main_game_integrated": false,
+  "packaged_pwa_apk": false,
+  "summary": "qa/summary.json",
+  "files": [
+    {
+      "path": "HANDOFF_MIREFANG_TH.md",
+      "bytes": 27906,
+      "sha256": "212c3790b44f24affa01a2f9f9b699ae69dd1daca9957eecbcaa497cbb343fcf"
+    },
+    {
+      "path": "INTEGRATION_TH.md",
+      "bytes": 34566,
+      "sha256": "0dc5bfe2b2c15f6c7368219f5cfd6c42b3246e65db796e829c64f95b8912905f"
+    },
+    {
+      "path": "Mirefang_Demo.html",
+      "bytes": 6245100,
+      "sha256": "18645ee45cd5782fcfb37f8ede0e2cf552d9e273bac7109faaea007fc9d622b6"
+    },
+    {
+      "path": "Mirefang_Rig_Studio.html",
+      "bytes": 6245134,
+      "sha256": "4724375ab95f1d5f5cb3c7230f89fdcef74a7291f965e474882d9beaeb493b9a"
+    },
+    {
+      "path": "README_TH.md",
+      "bytes": 10775,
+      "sha256": "e83e0332b0b071e5bd3775fb5d986e06471663949870e8ae4be26164789c320b"
+    },
+    {
+      "path": "assets/ART_PROMPT.md",
+      "bytes": 2362,
+      "sha256": "e7858b91ddd389cc9149a24edf751c1ab2cba0f11cb87202a775c6d85b551765"
+    },
+    {
+      "path": "assets/JAW_ART_PROMPT.md",
+      "bytes": 2127,
+      "sha256": "9e2439f791c256bed6aefb26f7904c4a000374e00ddd85809072442eae2d9948"
+    },
+    {
+      "path": "assets/LOWER_JAW_ART_PROMPT.md",
+      "bytes": 4508,
+      "sha256": "4bd2589ca6b54b926c9da9d3a9acf759ef24b7e3a266316eb1994f7571bd5ce7"
+    },
+    {
+      "path": "assets/mirefang_jaw_atlas-v1.png",
+      "bytes": 1895002,
+      "sha256": "0a74fa9e6a6ec633e11b66b87a61de002f9989389b22302d3d9ad7e354df68c5"
+    },
+    {
+      "path": "assets/mirefang_lower_jaw-v2.png",
+      "bytes": 2383226,
+      "sha256": "eee7aa46671ab0da2f412061ac8f00feaa59fb78b73092b0c3c2779d9f66bb3d"
+    },
+    {
+      "path": "assets/mirefang_lower_jaw-v3.png",
+      "bytes": 2811228,
+      "sha256": "82629b02bf1fe62f0002e5e7066d727843b078ed4e53ce647be610e52edc9c2f"
+    },
+    {
+      "path": "assets/mirefang_topdown.png",
+      "bytes": 1787938,
+      "sha256": "ee0d181e15c87ccbb47e3b80574b479c68815a4a4fe9c346a5bae2dd7e741f43"
+    },
+    {
+      "path": "build.cjs",
+      "bytes": 2381,
+      "sha256": "b9780f46c719a4fc8c4a49b8d7f4ff5e40dcd2de4ada9a0f8e5de8550fe45961"
+    },
+    {
+      "path": "demo.js",
+      "bytes": 20406,
+      "sha256": "1e260e2155efe213b1de5a49b1ac0d01891d5d30834aa14c9241ca7475148eae"
+    },
+    {
+      "path": "demo.template.html",
+      "bytes": 5593,
+      "sha256": "18e8f4ba6032ebeb37104b1793b3a07b2cd7e866f8dcc1a035f0b877d33bb3ed"
+    },
+    {
+      "path": "docs/ADAPTIVE_HUNT_TH.md",
+      "bytes": 5323,
+      "sha256": "88c0de3cab6e5122b73d275eb505e61e90c47abbf424cbf668dca31a725ef8aa"
+    },
+    {
+      "path": "docs/APPROVED_DESIGN_TH.md",
+      "bytes": 27016,
+      "sha256": "1692c2261a0ea3ce87febe3f77137061501e431a594df3e48a18b130fab90f3a"
+    },
+    {
+      "path": "docs/CROCODILE_BEHAVIOR_TH.md",
+      "bytes": 8771,
+      "sha256": "d14bdde984f3aac9c4bf61229228446985de96f22282c8f4b62320ababb23f9f"
+    },
+    {
+      "path": "docs/DARK_MARSH_TH.md",
+      "bytes": 9024,
+      "sha256": "3b4f48c812a8b628843ea6aa5bbebcb49b2d4ea5d326e91d578629291b022fc8"
+    },
+    {
+      "path": "docs/JAW_CORRECTION_TH.md",
+      "bytes": 4035,
+      "sha256": "3437e5a5b71c9e3fccee2fbed28c72b85c9ed43ad8ab288e7bcb324fbeed9da8"
+    },
+    {
+      "path": "docs/JAW_VOLUME_TH.md",
+      "bytes": 4494,
+      "sha256": "cc2054df27331485f9acedf3445878a9208db5906893ac88ca2c9ae613acf462"
+    },
+    {
+      "path": "docs/NIGHT_HUNT_TH.md",
+      "bytes": 11272,
+      "sha256": "0cb01fe106ac0e05422bc66a14d3387693ad34d553f1ac57317e2786cc07853c"
+    },
+    {
+      "path": "docs/PREDATOR_REFINEMENT_TH.md",
+      "bytes": 5403,
+      "sha256": "790f91ff6c079bbfdf3fbd816cc7ecc52ce2f02a913d70af0954f1af89c7b05c"
+    },
+    {
+      "path": "docs/PROPOSED_MOVES_ULTIMATE_TH.md",
+      "bytes": 12062,
+      "sha256": "332644ff0c203fb357d1803ce816e1c28cfa9cb2ac05ab29df419cc19965b17b"
+    },
+    {
+      "path": "docs/STALKING_AUDIO_TH.md",
+      "bytes": 9528,
+      "sha256": "b8a402c66810d593f6be6628c6c175679b9f27f98369c38b6a26b9630ba1e396"
+    },
+    {
+      "path": "host_adapter.js",
+      "bytes": 1744,
+      "sha256": "cef8bd0410b4538cc72441beeb11a3e1ca072f3f238333f15d59c67d8ab54164"
+    },
+    {
+      "path": "mirefang.bundle.js",
+      "bytes": 82871,
+      "sha256": "e2faea7fe56c46c9403d83b0875ec093b199fb63374f9425a0fa2f749f8e73ae"
+    },
+    {
+      "path": "mirefang.config.json",
+      "bytes": 4988,
+      "sha256": "36ad02afea01923ef143738e8f5fd2cfd1991f10db5c8c90d5346db5d1c607dc"
+    },
+    {
+      "path": "mirefang.js",
+      "bytes": 54301,
+      "sha256": "dc31ee092ae14cdf98e52ccf88642df6208a63a52e363af734e57ee7373ea8d9"
+    },
+    {
+      "path": "mirefang.rig.json",
+      "bytes": 8861,
+      "sha256": "a1e57ca5639bd15ef278474b06000d8a714c4832a2594f64379866ff87d0eed2"
+    },
+    {
+      "path": "mirefang_audio.js",
+      "bytes": 6522,
+      "sha256": "8fa562233b927cfe3006f537f9927ade2c47ed8b8c7959dd00965f39459ddd7e"
+    },
+    {
+      "path": "mirefang_skin.js",
+      "bytes": 20301,
+      "sha256": "fcab0288a7bb3ac1b78dd76d1d65c0b0d4cf29f3e1cf3d655adc1525d14b0d6d"
+    },
+    {
+      "path": "package.json",
+      "bytes": 832,
+      "sha256": "4bf913efe62da232eecced9721461d765e71b4cea4266e932f6c8414989948f0"
+    },
+    {
+      "path": "qa/ambush-desktop.png",
+      "bytes": 176444,
+      "sha256": "85f91ac36b9fda369e63f30064f5ba28b164cefa94c4084ea6c93dde3818614c"
+    },
+    {
+      "path": "qa/ambush-phone.png",
+      "bytes": 60737,
+      "sha256": "d02d66cf49343c64b07d56044dd7137b40333db1fe44735ef209b952b0fd3e23"
+    },
+    {
+      "path": "qa/ambush-small.png",
+      "bytes": 52704,
+      "sha256": "b50ea5b6ed35f224cfdced22a756e4707acedc05cf457876a350fa3f72045748"
+    },
+    {
+      "path": "qa/art-report.json",
+      "bytes": 72,
+      "sha256": "c4e96f9dfad71c616d7cc77dc02dd4d9458aad80ced375eac1ad58681183410f"
+    },
+    {
+      "path": "qa/bite-sequence-v1.7.1.png",
+      "bytes": 340957,
+      "sha256": "c034254e2fce667e3deaed8fac408edac1e7831e8fd4196b16d6e70841b2ddd1"
+    },
+    {
+      "path": "qa/bite-sequence-v1.7.2.png",
+      "bytes": 351460,
+      "sha256": "bbd0dee15d4b9a56ff854f3f71f7fa019f7ec3a24ba7d9e40411ee8c17716f16"
+    },
+    {
+      "path": "qa/bite-sequence-v1.7.png",
+      "bytes": 365171,
+      "sha256": "7d938eb34b2aa957ad5a0ee3a2e40b684ac34db04c29f53694b52c6a66eeea73"
+    },
+    {
+      "path": "qa/browser-report.json",
+      "bytes": 661,
+      "sha256": "07c8ea5a451ced7fa37b8c3092895c2f5c5b77775a22c59edc9ee8c3c19c7545"
+    },
+    {
+      "path": "qa/contracts-report.json",
+      "bytes": 58,
+      "sha256": "3a7449d3dd640bbf9aef5bdf91c49376df40d701b8c70398153eb47556b922fc"
+    },
+    {
+      "path": "qa/core-report.json",
+      "bytes": 22674,
+      "sha256": "3c5540fd88d832362d017b89bc2f0234a7a0a5f00965f79f1ca78e32f00febcd"
+    },
+    {
+      "path": "qa/crocodile-report.json",
+      "bytes": 4016,
+      "sha256": "d8e1f2a276d1b09947b41f6298ec7c8d39febb6958ac5859e35d3b896e904fa6"
+    },
+    {
+      "path": "qa/darkness-report.json",
+      "bytes": 3044,
+      "sha256": "c8af9db72fe8619fe88a6b84f5a4216cff9d1b09430502d5049d2c2f87c6321f"
+    },
+    {
+      "path": "qa/deathRoll-desktop.png",
+      "bytes": 268814,
+      "sha256": "2854eda50992120a9c41f3a2d972398fd93d7c7142c095a37108e80ae4858c40"
+    },
+    {
+      "path": "qa/deathRoll-phone.png",
+      "bytes": 73357,
+      "sha256": "ca2746a1bb499b990b7129a216e0d05b0af76b3c3088f89991659f9aba622dcf"
+    },
+    {
+      "path": "qa/deathRoll-small.png",
+      "bytes": 61629,
+      "sha256": "e812dd05f62299bd111245894f233b5626c9b4c4d2fb62581009ff838cd52bfe"
+    },
+    {
+      "path": "qa/dodge-bot-report-quick.json",
+      "bytes": 14657,
+      "sha256": "af5126f76d882c49a7ddceef771532840acc1ec2e81bee053455ede12262affb"
+    },
+    {
+      "path": "qa/dodge-bot-report.json",
+      "bytes": 14873,
+      "sha256": "74694e32f8815222854c99a6f30a55170d31f2b2d0513d6d82cc7fd51c057356"
+    },
+    {
+      "path": "qa/doubleSnap-desktop.png",
+      "bytes": 151842,
+      "sha256": "d4f2e339438217d020cf9f8169386b9f5ab34a9f12f692d01fe1c89912d770b5"
+    },
+    {
+      "path": "qa/doubleSnap-phone.png",
+      "bytes": 49942,
+      "sha256": "4f445571b3bcd5f62d2ec59241fd2d6ac118e0a2729c523fc881742f77faa58f"
+    },
+    {
+      "path": "qa/doubleSnap-small.png",
+      "bytes": 43669,
+      "sha256": "3ac20e60c9c0331328ae9c92b6a1ba5e5c6d1dde619d1e7b06d58f76da1fdd5d"
+    },
+    {
+      "path": "qa/grab-roll-desktop.png",
+      "bytes": 266670,
+      "sha256": "8a2578549d9a6b34a1e74f285a7383f7d1c8a5e80b919456967d08328e7f36a9"
+    },
+    {
+      "path": "qa/grab-roll-phone.png",
+      "bytes": 73840,
+      "sha256": "cdffb69abfd7fccc0ff988b34054f7b50a721ea3811011e24a18f9a72004ec40"
+    },
+    {
+      "path": "qa/grab-roll-small.png",
+      "bytes": 61870,
+      "sha256": "ede3f4b32da7362aeace0f36099b1ef3f9334bf3d76413d1a986b48b30c416cf"
+    },
+    {
+      "path": "qa/hunt-tactics-report.json",
+      "bytes": 2327,
+      "sha256": "8456aae6aafe9a0ae07f96ce587ce678203cb5e3de5431d3d78c68df4f00078e"
+    },
+    {
+      "path": "qa/initial-preview.png",
+      "bytes": 72561,
+      "sha256": "ae2760923f3113cdfa649d43fcf3cae0620d75924feddf065493df35bcffe6d3"
+    },
+    {
+      "path": "qa/interrupt-report.json",
+      "bytes": 78,
+      "sha256": "25face42d68ee28d6b01a72b23d3e4a2f3505c72be337d317cc8def36c54e721"
+    },
+    {
+      "path": "qa/intro-desktop.png",
+      "bytes": 304645,
+      "sha256": "4f27f7abcd0165e62e8277f0cac03aea895277ba5612f4e44d04c1bc7003cc4b"
+    },
+    {
+      "path": "qa/intro-phone.png",
+      "bytes": 67366,
+      "sha256": "f96564a8ae8bec2e0bf5ccc8d95eed5e1a70c6568f618855baa184fbdf9e1344"
+    },
+    {
+      "path": "qa/intro-small.png",
+      "bytes": 55465,
+      "sha256": "e8160d601bc891819edeae5ac87324dbc341f07dd5a380b9f45b3a9e755935b9"
+    },
+    {
+      "path": "qa/jaw-direction-v1.7.1.png",
+      "bytes": 405489,
+      "sha256": "b81118a6735ad990b6acbe05318c282a4a0a971f7b8bd12cdb478dd1e03d7031"
+    },
+    {
+      "path": "qa/jaw-direction-v1.7.2.png",
+      "bytes": 321377,
+      "sha256": "29a7c19337bf896b832fe2e0e37524a308bbb33a712a9f729e69c3d2f4039dbd"
+    },
+    {
+      "path": "qa/jaw-full-open-v1.7.2.png",
+      "bytes": 269576,
+      "sha256": "c4a2382d3a57f74a498169c4e7fb9e5674666c0f21034c7e118f963080a83085"
+    },
+    {
+      "path": "qa/jaw-motion-report.json",
+      "bytes": 51412,
+      "sha256": "83008468858d96018e35a0288211b5a1dce180cceea094f5479c907ca04c68a0"
+    },
+    {
+      "path": "qa/jaw-motion-v1.7.2.gif",
+      "bytes": 2068297,
+      "sha256": "fcb5274bf6aed55fe3c0d2f4ec1fd09fdf3047e956644995fb82f0aa4d23d1d8"
+    },
+    {
+      "path": "qa/jaw-report.json",
+      "bytes": 1291,
+      "sha256": "def1b3cd163bda5cfd0f2e68426665b8f242430d9f3935a6d124a771680760f0"
+    },
+    {
+      "path": "qa/mudSpit-desktop.png",
+      "bytes": 150536,
+      "sha256": "422514de6e3f27f61f1a6c55b19e7ce1e49cb3c0faf6c50b17f9b029af1690c0"
+    },
+    {
+      "path": "qa/mudSpit-phone.png",
+      "bytes": 49652,
+      "sha256": "99d8124082ba400ea223c7a9d7bcca38e57e330016528cd38262b518bebe7b93"
+    },
+    {
+      "path": "qa/mudSpit-small.png",
+      "bytes": 44212,
+      "sha256": "73d880c74b0257a4c3e738abf1511c4afd45a4d9b41ffce6914b6004a3236617"
+    },
+    {
+      "path": "qa/new-bankBreacher-desktop.png",
+      "bytes": 163101,
+      "sha256": "c96f7d078a9b4791bd99fc69d220fedf51cb19d1101a6989c295d30584cba481"
+    },
+    {
+      "path": "qa/new-bankBreacher-phone.png",
+      "bytes": 53192,
+      "sha256": "3454baeb8c73432371fb5b4f92115796b980aa3e3b18c24045deb84f2eb35dbc"
+    },
+    {
+      "path": "qa/new-bankBreacher-small.png",
+      "bytes": 46506,
+      "sha256": "d58b4444e232b0b6e985357b3c38e3a2dcec2f4bca9f2505660c1046a0c1ebdb"
+    },
+    {
+      "path": "qa/new-jawRake-desktop.png",
+      "bytes": 153575,
+      "sha256": "98d32a600d684274904d62f5fbdcf9e150da53ba724c0528241ab68f65e252e8"
+    },
+    {
+      "path": "qa/new-jawRake-phone.png",
+      "bytes": 50025,
+      "sha256": "893d71f61120cbbd461e82567cc1e7ad68431c1c7ec572fd688b0ea92c9edbde"
+    },
+    {
+      "path": "qa/new-jawRake-small.png",
+      "bytes": 43551,
+      "sha256": "b2e27929dff714184fb86f61e670b0c93ea7a199f032385440860567eeae8fe8"
+    },
+    {
+      "path": "qa/new-moonlessMaw-desktop.png",
+      "bytes": 194142,
+      "sha256": "3b3d1ab268da8b1c8cb6d9d0b737d6356ff7cdf0a6fa53742fda594136efdcec"
+    },
+    {
+      "path": "qa/new-moonlessMaw-phone.png",
+      "bytes": 61735,
+      "sha256": "c5579630c99dd6d5169bbebbecbe9c3db841688dfed8b8dafc567e7ff8eb5d69"
+    },
+    {
+      "path": "qa/new-moonlessMaw-small.png",
+      "bytes": 55252,
+      "sha256": "2a70eb3fba500f245a908f186fb0afa7b848fc9200579c30c29875003e8e9c7f"
+    },
+    {
+      "path": "qa/new-moves-browser-report.json",
+      "bytes": 1155,
+      "sha256": "a3e8e75fe26c98542bf163ca96265ad3c77b24160963cffeacf08f29284566ce"
+    },
+    {
+      "path": "qa/new-moves-report.json",
+      "bytes": 8234,
+      "sha256": "399abec3b888d2a0ff300d0ee60afbcdd563fd091ec8f362fc0c3f2889ad8004"
+    },
+    {
+      "path": "qa/new-ruptureWake-desktop.png",
+      "bytes": 165354,
+      "sha256": "ec8369e51d6868bf0215c22607ac764cc992261cca012c034f048863df6106d4"
+    },
+    {
+      "path": "qa/new-ruptureWake-phone.png",
+      "bytes": 53917,
+      "sha256": "9c24c532b30fea45050d4c39e5721d573e6abecb3f211cefe2c662425ad77517"
+    },
+    {
+      "path": "qa/new-ruptureWake-small.png",
+      "bytes": 47563,
+      "sha256": "c2049d98bb473b12f8de0375d9a399b1d13971d172aace5538af07c48db041b9"
+    },
+    {
+      "path": "qa/new-undertowDrag-desktop.png",
+      "bytes": 162310,
+      "sha256": "33a650584ff6b1c2dd359cd049753364f26fb69f6c76a3ec5419bb09501cc953"
+    },
+    {
+      "path": "qa/new-undertowDrag-phone.png",
+      "bytes": 52855,
+      "sha256": "e64b518533f3c93fb52759b1edd03fabab76400cdb62573ead3289e3a6831114"
+    },
+    {
+      "path": "qa/new-undertowDrag-small.png",
+      "bytes": 45857,
+      "sha256": "4d2e5a7427867d9ba2cabd43c65e2cb8e72acb1d706322f5afe402957323ae7c"
+    },
+    {
+      "path": "qa/night-browser-report.json",
+      "bytes": 2032,
+      "sha256": "c8d7ce1a7145abc2256bc51236799fd7e91191f67b999fb135ac0525ca28257f"
+    },
+    {
+      "path": "qa/night-daybreak-desktop.png",
+      "bytes": 112383,
+      "sha256": "fc6ecb280aa547b0292c5fde5c22ee0b32e8fd8ef7b1b863689a609bedea0fa1"
+    },
+    {
+      "path": "qa/night-daybreak-phone.png",
+      "bytes": 38636,
+      "sha256": "b58f7ef1c87528725f192d20888b647a23b73f8e6bcfd6128e2f908c9ae73e95"
+    },
+    {
+      "path": "qa/night-daybreak-small.png",
+      "bytes": 33465,
+      "sha256": "b3eae0af11a078221fa4aa4be97a109c54150751d0f806a018f88c79897d5868"
+    },
+    {
+      "path": "qa/night-emerged-desktop.png",
+      "bytes": 255943,
+      "sha256": "485b759637d3ff01be3d711c4d227ea1eb3fc80e95bb36043b9cc8ec75e2ba39"
+    },
+    {
+      "path": "qa/night-emerged-phone.png",
+      "bytes": 71580,
+      "sha256": "638df4c47bc4a071208f78c1a6e8e10eb8d2f70e49318dd3ca483e0741156644"
+    },
+    {
+      "path": "qa/night-emerged-small.png",
+      "bytes": 60322,
+      "sha256": "1db2b848de711b27a53095792289fe7dd7d55db81e38658a3f6a6cdaf2c51555"
+    },
+    {
+      "path": "qa/night-eyes-desktop.png",
+      "bytes": 231877,
+      "sha256": "fda337b90cfd2d69131567ead3b8ef9706776aad2a84009560a98a25f6d50b84"
+    },
+    {
+      "path": "qa/night-eyes-phone.png",
+      "bytes": 67724,
+      "sha256": "bd1bc343e1253d44f9b93d2b0283caed76f7b4064a5f845553a62f686c6bc5fc"
+    },
+    {
+      "path": "qa/night-eyes-small.png",
+      "bytes": 57452,
+      "sha256": "2d78a68ab2bc7c77ff70093d274d850cb7eed808744bab4b7d832c55c242d440"
+    },
+    {
+      "path": "qa/night-hunt-browser-report.json",
+      "bytes": 1855,
+      "sha256": "41509e51aea66038a15cf9e56ced08020c24c01a315907007f32969047d33768"
+    },
+    {
+      "path": "qa/night-hunt-dive-desktop.png",
+      "bytes": 232093,
+      "sha256": "0fde61e1057fa81ceabd52baa1e153c61fee3f241ef1ff1f950d09026bcd5f1a"
+    },
+    {
+      "path": "qa/night-hunt-dive-phone.png",
+      "bytes": 68090,
+      "sha256": "6e14ce5c5ddacec084c3c75b87d2278e5f1d488bf12073c3ad0b5cd88d327c4b"
+    },
+    {
+      "path": "qa/night-hunt-dive-small.png",
+      "bytes": 57321,
+      "sha256": "0dce9e083f48f0109cfae93e66f31e9ae6f886ea910fff74525a2e84dd0c25ae"
+    },
+    {
+      "path": "qa/night-hunt-emerged-desktop.png",
+      "bytes": 262040,
+      "sha256": "0b182917f5b63ba8a995ff5c6c6e4236d80c000bf17ac4556ae9de8f42d430a8"
+    },
+    {
+      "path": "qa/night-hunt-emerged-phone.png",
+      "bytes": 73028,
+      "sha256": "2f17d159bb0790d14a3e393698598470b2ef01f81889fb88ff2d23c741bc1958"
+    },
+    {
+      "path": "qa/night-hunt-emerged-small.png",
+      "bytes": 61580,
+      "sha256": "7c5d19ef74b5618ef88b786ba6c63b3267431f0068b2b284c74d14d39e8400fa"
+    },
+    {
+      "path": "qa/night-hunt-eyes-desktop.png",
+      "bytes": 232897,
+      "sha256": "eb73047c4820dea94e8a9a30caf9d760afdbf4a3c32b3f09ff734a7a3741b532"
+    },
+    {
+      "path": "qa/night-hunt-eyes-phone.png",
+      "bytes": 68039,
+      "sha256": "1ef2f47dc5fcd786ab35263d9800fc84f078da51976a9c2481bfd5c17c26b21e"
+    },
+    {
+      "path": "qa/night-hunt-eyes-small.png",
+      "bytes": 57534,
+      "sha256": "b3003f847d2719220cb216a3bf69378e58917e8f77ad55d64524e37da71874bc"
+    },
+    {
+      "path": "qa/night-hunt-report.json",
+      "bytes": 2735,
+      "sha256": "662110d7edb0e15c161b7ff8f6d2a60bc62f979ce81089fbe94443da3c379acd"
+    },
+    {
+      "path": "qa/night-hunt-warning-desktop.png",
+      "bytes": 238943,
+      "sha256": "d7fff52fc21c90f70ad42bf47596d3555b9ffcbf05c6d9a71ab0af0c46ce6ae1"
+    },
+    {
+      "path": "qa/night-hunt-warning-phone.png",
+      "bytes": 70310,
+      "sha256": "0299cc4d8f505beb5339965038fb21eee41f2148372fb17f320cb5191d637d91"
+    },
+    {
+      "path": "qa/night-hunt-warning-small.png",
+      "bytes": 59412,
+      "sha256": "27e66383b6690c3c2188897e1b54d66bf64fefd7640930fd9abf68f93969326d"
+    },
+    {
+      "path": "qa/night-submerged-desktop.png",
+      "bytes": 228898,
+      "sha256": "fb8f27a504707544ad70ede4678389f2a36ff03c35f5e7760ca82a6716ac03a9"
+    },
+    {
+      "path": "qa/night-submerged-phone.png",
+      "bytes": 67215,
+      "sha256": "d693198d90e29a1c1e2be4e4afc7162b54c5c2129b781d0cc9e3d24dcf60811f"
+    },
+    {
+      "path": "qa/night-submerged-small.png",
+      "bytes": 56878,
+      "sha256": "b1a3380af79858ffd66b6bf4e37a47c1ccee847c93ab5f8dd4d573faa7c0f433"
+    },
+    {
+      "path": "qa/night-warning-desktop.png",
+      "bytes": 238586,
+      "sha256": "5a89d4648546e8df63373b8e42058925d3a21c56eefb6944889baaf08e1d8103"
+    },
+    {
+      "path": "qa/night-warning-phone.png",
+      "bytes": 69844,
+      "sha256": "c95cdabbfc1b04d6da102499dc5f04b2aa396c5720e09e210bae71388390b0b0"
+    },
+    {
+      "path": "qa/night-warning-small.png",
+      "bytes": 59715,
+      "sha256": "85e33841b820b9e7da78f4bedf97b76d9aba8017a5577d29b700b84ffcc4ffee"
+    },
+    {
+      "path": "qa/parts-broken-desktop.png",
+      "bytes": 148652,
+      "sha256": "a5b41cca141b7aba79ce0d9eb23b4a086b04015610521069ee093837ff39482f"
+    },
+    {
+      "path": "qa/parts-broken-phone.png",
+      "bytes": 49074,
+      "sha256": "68df98ead98b072298a6979729de63835a3d7cf59d08871b6b9e320e792c1c8a"
+    },
+    {
+      "path": "qa/parts-broken-small.png",
+      "bytes": 42845,
+      "sha256": "809214f2540f3f0379ed546ff69dc91d19f80182dd30492052bbc50f53ceb7bb"
+    },
+    {
+      "path": "qa/pose-sheet.png",
+      "bytes": 727762,
+      "sha256": "8094a0c45b7381a9450902a778e2c5bad371f05a79e17faa5112a1221b588b58"
+    },
+    {
+      "path": "qa/predator-browser-report.json",
+      "bytes": 1672,
+      "sha256": "450e4979421b048778300c6da6a8eca94f423d53101b4f17f365cfcc5606825a"
+    },
+    {
+      "path": "qa/predator-counter-desktop.png",
+      "bytes": 250201,
+      "sha256": "66ef3b008a3c1f9869061654092fc09d4d8cd9c0d3bff69149fd19a33ec20f74"
+    },
+    {
+      "path": "qa/predator-counter-phone.png",
+      "bytes": 68690,
+      "sha256": "154ca93271857431a19bcf9899db2ded6a87180d9041ff02154bd2301eb9bcc9"
+    },
+    {
+      "path": "qa/predator-counter-small.png",
+      "bytes": 57862,
+      "sha256": "686457ca3ba5e5b5631cae9903cff628b4314ca02bf24ed848f5a43c13e2f427"
+    },
+    {
+      "path": "qa/predator-report.json",
+      "bytes": 2418,
+      "sha256": "7da555e0b599ca8c19328a0b53860c09f88b2c763e40b03b37372128eb890773"
+    },
+    {
+      "path": "qa/rearCounter-desktop.png",
+      "bytes": 292264,
+      "sha256": "42fe90d97d759919ad7ad8f343982857bb8b524c7173030f96deac2dd717907e"
+    },
+    {
+      "path": "qa/rearCounter-phone.png",
+      "bytes": 79990,
+      "sha256": "6b526138833de4967e2b398e05d8a223aa2bbac92fb5adac0d16a1ff8a3a7118"
+    },
+    {
+      "path": "qa/rearCounter-small.png",
+      "bytes": 67823,
+      "sha256": "ed8e93cb91c0ae74122069531abe032cfc22a0548484df913f77363352241d4b"
+    },
+    {
+      "path": "qa/rig-studio.png",
+      "bytes": 61956,
+      "sha256": "19eabe3f9a415735f58959f421aee7328db536b615ac0d87ec505256755f2c74"
+    },
+    {
+      "path": "qa/rupture-broken-tail-desktop.png",
+      "bytes": 251095,
+      "sha256": "cd625cb9d3c21b60eefd7af6e69faf8128c35b5ba1e9bc9127c9b50ac5309d77"
+    },
+    {
+      "path": "qa/rupture-broken-tail-phone.png",
+      "bytes": 71898,
+      "sha256": "da0488274fea0ca88384a7ac20e80c8e443ed609c2874364065519d0135b228e"
+    },
+    {
+      "path": "qa/rupture-broken-tail-small.png",
+      "bytes": 61025,
+      "sha256": "3c7eb3fb2326f24c89caca8cbac9688a11526e3c8ca646908b4415b8d515591a"
+    },
+    {
+      "path": "qa/shoreCrash-desktop.png",
+      "bytes": 274071,
+      "sha256": "32289e23986e1c8748631de1c26b19768e8fec773d6bc6a3c606a95c0301b744"
+    },
+    {
+      "path": "qa/shoreCrash-phone.png",
+      "bytes": 76014,
+      "sha256": "685bc39f9a18bbb183910fd51f28c94b498f0fcbfa73e7fc09c4eb0eb3e9fcba"
+    },
+    {
+      "path": "qa/shoreCrash-small.png",
+      "bytes": 64546,
+      "sha256": "de5ad12bb0bdec236c59955a99575ba138acbb230e5ed0d2cf134d5bc11fbddd"
+    },
+    {
+      "path": "qa/snapLunge-desktop.png",
+      "bytes": 152137,
+      "sha256": "47e967379c6d1b1ae0140382039448c40c3a9060d206ae255f2f65ec68b4f704"
+    },
+    {
+      "path": "qa/snapLunge-phone.png",
+      "bytes": 50283,
+      "sha256": "5ea518327bbbd157feb226eb6861e5c0db41d91a0ad89626a1d86c0ef6879566"
+    },
+    {
+      "path": "qa/snapLunge-small.png",
+      "bytes": 43852,
+      "sha256": "f922de3050912290ec0f20ac2f84115df137b4474083c662449fee1b1cd74025"
+    },
+    {
+      "path": "qa/stalking-browser-report.json",
+      "bytes": 1902,
+      "sha256": "31a7cef8945e848c817f23dfb2671e1e465e0ccfb851f7072c9285a42862c514"
+    },
+    {
+      "path": "qa/stalking-desktop.png",
+      "bytes": 229434,
+      "sha256": "ca71ecaca230bb4f2ad03b4eb76b0e3638f9162d89dda4c7acbf2690444aad34"
+    },
+    {
+      "path": "qa/stalking-phone.png",
+      "bytes": 66986,
+      "sha256": "9b095a5c8baa24179e074eab122200a71ca44299cf50f9a12a0f4a5d884b9625"
+    },
+    {
+      "path": "qa/stalking-report.json",
+      "bytes": 2077,
+      "sha256": "df849437014a45260d6ead163cdd92b022e7b28fd00217207dca41e433686f70"
+    },
+    {
+      "path": "qa/stalking-small.png",
+      "bytes": 56845,
+      "sha256": "28321ed0558290dff51c205dfc75ad44c4ceb1b3abe682ad8932b0fd743d0194"
+    },
+    {
+      "path": "qa/submergeBite-desktop.png",
+      "bytes": 250822,
+      "sha256": "163447c418ec870a4c8a9eca7d24e7b159e3f207ac6608c4fbe29eb621f6a1bc"
+    },
+    {
+      "path": "qa/submergeBite-phone.png",
+      "bytes": 75158,
+      "sha256": "8c2e77c32e84670ea065a2c6bcaca2d9918c86813204d2e5e08f1ae034c09459"
+    },
+    {
+      "path": "qa/submergeBite-small.png",
+      "bytes": 64284,
+      "sha256": "517ca2954aa68f595b7e2d70e8e027cc4119760288ab25d06e9bcaf5467477cc"
+    },
+    {
+      "path": "qa/summary.json",
+      "bytes": 1202,
+      "sha256": "e7dbd25990e2e15fad10de76cfc3611a5a3ad4293e8e67f20388882c05c1f069"
+    },
+    {
+      "path": "qa/tail-preview.png",
+      "bytes": 99068,
+      "sha256": "019530acf3084895c1a0048931bd6d32578c24058909fcb8c6a941624466a693"
+    },
+    {
+      "path": "qa/tailSweep-desktop.png",
+      "bytes": 149926,
+      "sha256": "736cadec3f396c4f6de27193b11c72f36c7b80c6c47e00705c0371ea8db18ad7"
+    },
+    {
+      "path": "qa/tailSweep-phone.png",
+      "bytes": 49744,
+      "sha256": "f38861a2fc6782bf57cdc14174e1e974cf78ee73d52a5cad43f621766b15d7e2"
+    },
+    {
+      "path": "qa/tailSweep-small.png",
+      "bytes": 43335,
+      "sha256": "cc7b21d3122512f0a6b98c74a5eb08dbf4a251a97943f5184ae2959464a63f29"
+    },
+    {
+      "path": "qa/ultimate-bite-warning-desktop.png",
+      "bytes": 234631,
+      "sha256": "164fee8605b4cc40998f6f18b217cb8f085bf2e5b0e402102e4fd56f93b4b87a"
+    },
+    {
+      "path": "qa/ultimate-bite-warning-phone.png",
+      "bytes": 69222,
+      "sha256": "5273fa52ba12bd964cee02a7b51f8faedd88487aec825f711ff40479acc6422b"
+    },
+    {
+      "path": "qa/ultimate-bite-warning-small.png",
+      "bytes": 59205,
+      "sha256": "615e44844aa72b8b8fb7dd88a3493dabaf659d75258889f5bc54eb64405f9e8d"
+    },
+    {
+      "path": "qa/ultimate-burst-desktop.png",
+      "bytes": 251746,
+      "sha256": "18e16e8430a5a94b8e6e863e38ba0ad156cc435a7eeacc23cbc04ceeaa8bea5b"
+    },
+    {
+      "path": "qa/ultimate-burst-phone.png",
+      "bytes": 71306,
+      "sha256": "c3ac60b3d0100d063725a2217a677d28466352322121a2a6322b209c6e50854c"
+    },
+    {
+      "path": "qa/ultimate-burst-small.png",
+      "bytes": 60674,
+      "sha256": "391526915f7e528483361af6abb445e8528d8e807961446d7f45a736fdf1ed87"
+    },
+    {
+      "path": "qa/ultimate-interrupted-desktop.png",
+      "bytes": 231776,
+      "sha256": "5a307122ec1d2d7188f4c6bedd3ef4dd8c329dc430ab7f9c5f6f099f2ec2b8ec"
+    },
+    {
+      "path": "qa/ultimate-interrupted-phone.png",
+      "bytes": 67839,
+      "sha256": "676a1c9b29741938e2db82970afc77d91839f4a7832296cfe8a3aef0593ec0e6"
+    },
+    {
+      "path": "qa/ultimate-interrupted-small.png",
+      "bytes": 56227,
+      "sha256": "50c93ec6d8eade2d93ad7ec447fb789e2487f215c0d8c4e9cbd0ba6dced3b3c3"
+    },
+    {
+      "path": "qa/ultimate-submerged-desktop.png",
+      "bytes": 227057,
+      "sha256": "0cbca3d6402466ece9587e844bd879e9ba47134937fc4a95af861309b4091486"
+    },
+    {
+      "path": "qa/ultimate-submerged-phone.png",
+      "bytes": 67589,
+      "sha256": "365628a6c2b8caa7ec7bad765db9ca307487562697461dcbadde512f577b711c"
+    },
+    {
+      "path": "qa/ultimate-submerged-small.png",
+      "bytes": 57268,
+      "sha256": "85b6e064757acfb6b4e2041cb6502f80cde35567acd1b56257f909209b86764d"
+    },
+    {
+      "path": "qa/ultimate-wave-desktop.png",
+      "bytes": 264528,
+      "sha256": "028cbd8d1b48b0c7cb98308cb7db52e5bd1d9136abc21b8aa05bc09ccb5eb881"
+    },
+    {
+      "path": "qa/ultimate-wave-phone.png",
+      "bytes": 77016,
+      "sha256": "27be7eda7397afd34c5e83e5d0e55ac22b6b1d11d278ca95fb071dc0758cfb12"
+    },
+    {
+      "path": "qa/ultimate-wave-small.png",
+      "bytes": 66050,
+      "sha256": "b03df11aca602f4a49b3359946ee8ec8447e67a12e15b385c8e9a3f3f5ed5581"
+    },
+    {
+      "path": "qa/waveSweep-desktop.png",
+      "bytes": 246180,
+      "sha256": "b15f5af568c55cc695786a530f22d2ae092e9b0eecbe4a943a6cf0dcb4bd48e6"
+    },
+    {
+      "path": "qa/waveSweep-phone.png",
+      "bytes": 69242,
+      "sha256": "2b28fbd1358b11599b64549a26a9dc9ed7ebc80687969d096090d7a11aec93a5"
+    },
+    {
+      "path": "qa/waveSweep-small.png",
+      "bytes": 59340,
+      "sha256": "21c6e65b51d0e2c72156dd59f2421eadc8ab32360a8ccbffcb438385120cf5f3"
+    },
+    {
+      "path": "style.css",
+      "bytes": 5783,
+      "sha256": "0fa85ecd656bacbfc4b7956a5507abe7c2dfd1cd98e9e33ec99dcf8e4ecf9cdb"
+    },
+    {
+      "path": "tests/browser.cjs",
+      "bytes": 9404,
+      "sha256": "f7095e6d7e75370cebb77de9fc24d08648c63eec5e493f3b75613e72fa70fa68"
+    },
+    {
+      "path": "tests/contracts.cjs",
+      "bytes": 5170,
+      "sha256": "314e5dc2c7128a6312d3faa71cca1585b9e388e1d5fe43a10db8b7735d2e3431"
+    },
+    {
+      "path": "tests/core.cjs",
+      "bytes": 9249,
+      "sha256": "2bd4cdc60147b68a8def5f555fa8160cd49eebb13e955476da72b0280ec9a641"
+    },
+    {
+      "path": "tests/crocodile.cjs",
+      "bytes": 8011,
+      "sha256": "9654369953779b190dae72e14defc9c6b4a213e4c96e9b44b01dea3154ac0f67"
+    },
+    {
+      "path": "tests/darkness.cjs",
+      "bytes": 6735,
+      "sha256": "e01955b8669aba93fb69f22b2e6b7ba80913c9acffa5da3b1a386a612499e040"
+    },
+    {
+      "path": "tests/dodge-bot.cjs",
+      "bytes": 8722,
+      "sha256": "cc11705def88b8ed1bfc9adc417dfe0cc513224b366832070b485bd11c1ff17b"
+    },
+    {
+      "path": "tests/hunt-tactics.cjs",
+      "bytes": 7021,
+      "sha256": "55978dd7dfed42cb36857d2e71ada2e7ab21e3475a100cfcdf1f3b92c9b4363e"
+    },
+    {
+      "path": "tests/interrupt-grid.cjs",
+      "bytes": 2601,
+      "sha256": "536cfd4362c4e78b258a3ee81db43863cb3e915ae1415b862e8b294ed25fb0bc"
+    },
+    {
+      "path": "tests/jaw-motion.cjs",
+      "bytes": 3998,
+      "sha256": "6c253e504547e660233f4c92c8eb487a5ff29f81b71aa588bc762847296080f9"
+    },
+    {
+      "path": "tests/jaw.cjs",
+      "bytes": 4247,
+      "sha256": "57f5f193fc06d0020abad6749d3ba64fafade9e9b3f12527fcc7e4f67e7494bb"
+    },
+    {
+      "path": "tests/new-moves-browser.cjs",
+      "bytes": 6139,
+      "sha256": "8bd30c054909b7c9155159dac8315563fb6026e5a2eb2dd5ca36f28f3f7352a3"
+    },
+    {
+      "path": "tests/new-moves.cjs",
+      "bytes": 10652,
+      "sha256": "1ce999a02f19c8ce28eb3947ce73a0e631b1c4e57f921c642c9fcd60c6375a3e"
+    },
+    {
+      "path": "tests/night-browser.cjs",
+      "bytes": 5737,
+      "sha256": "57699afad30a8e37a7e8ff7ada3e28964ea16e424bbedfd02fd916d2bc966952"
+    },
+    {
+      "path": "tests/night-hunt-browser.cjs",
+      "bytes": 7125,
+      "sha256": "b5642612ff49dd360fe858ce6d200b748b395ed85a2d8c31330ebaed84db0579"
+    },
+    {
+      "path": "tests/night-hunt.cjs",
+      "bytes": 8978,
+      "sha256": "8a13c9a6153efa4706b5a1a5f4a0ea94c29b7624e280979d394f4a67ef21fc00"
+    },
+    {
+      "path": "tests/poses.cjs",
+      "bytes": 2709,
+      "sha256": "544ba3cd489eb4f3de1b5fe15d8eea7b3ff90791f343319fc456ec6f72508689"
+    },
+    {
+      "path": "tests/predator-browser.cjs",
+      "bytes": 6427,
+      "sha256": "5c5c1eca5e28f79fa5fac4156f1fbec88e547dab7deab1c7095bc1f547821f0d"
+    },
+    {
+      "path": "tests/predator.cjs",
+      "bytes": 6364,
+      "sha256": "e9dc63c805dd595259194001efb01ea44cefc21fc588c258ec32f82bbfac126f"
+    },
+    {
+      "path": "tests/stalking-browser.cjs",
+      "bytes": 7432,
+      "sha256": "9974f9d732cc85b9791d45fb57bd202b1200216ef01438150be7dcbf6a743642"
+    },
+    {
+      "path": "tests/stalking.cjs",
+      "bytes": 5192,
+      "sha256": "7b8912016b743ce2bed90ce0e93f0a9bf99f94e1e06a5bb783b94689ec05d34f"
+    },
+    {
+      "path": "tests/summarize.cjs",
+      "bytes": 5542,
+      "sha256": "a0fa3f4dc7acf31608f1b2d5c5a1724274d340a58985d005a2e737636d61a10a"
+    }
+  ]
+}

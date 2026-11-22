@@ -1,0 +1,20 @@
+{
+  "rb_khor_full": {
+    "sourceTorsoCenter": [755, 653],
+    "sourceTorsoLength": 550,
+    "targetTorsoLength": 250,
+    "measurement": "Visual torso span approximately x480..1030, tail root to base of neck; alpha mid-column supports y653. Excludes head/tail."
+  },
+  "rb_sira_full": {
+    "sourceTorsoCenter": [730, 623],
+    "sourceTorsoLength": 540,
+    "targetTorsoLength": 190,
+    "measurement": "Visual torso span approximately x460..1000, tail root to base of neck; alpha mid-column y622.5 rounded623. Excludes head/tail."
+  },
+  "rb_vey_full": {
+    "sourceTorsoCenter": [750, 657],
+    "sourceTorsoLength": 510,
+    "targetTorsoLength": 160,
+    "measurement": "Visual torso span approximately x495..1005, tail root to base of neck; alpha mid-column supports y657. Excludes head/tail."
+  }
+}

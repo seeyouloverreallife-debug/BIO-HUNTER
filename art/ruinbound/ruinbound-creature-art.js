@@ -1,0 +1,28 @@
+/* Code-drawn motion adapter. State and contact remain owned by the encounter. */
+(function(root){'use strict';const R=root.SiraCodeRig,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function create(){const tracks=new WeakMap();function pose(b,now,angle=0){let tr=tracks.get(b);if(!tr){tr={x:b.x,y:b.y,last:now,state:b.state,entered:now,duration:Math.max(.1,b.t||.7),gait:0,motion:0,lean:0,head:0,tail:0,legOffsets:[0,0,0,0],legSpread:[0,0,0,0],plant:root.TrioFootPlant.create(),plantActive:false,exitOffsets:null,plantedWorld:null};tracks.set(b,tr)}const dt=clamp(now-tr.last,0,.05),distance=Math.hypot(b.x-tr.x,b.y-tr.y),velocity=dt?distance/dt:0;tr.gait+=distance/Math.max(1,(24/(1.7*.73))*R.profiles[b.id].rate);tr.x=b.x;tr.y=b.y;tr.last=now;if(tr.state!==b.state){tr.state=b.state;tr.entered=now;tr.duration=Math.max(.1,b.t||.7)}const t=now-tr.entered,progress=clamp(t/tr.duration,0,1),motion=velocity>3&&(!['windup','channel','hold','area','recover','burst'].includes(b.state)||b.state==='recover'&&b.siraRepositionActive);tr.motion+=(Number(motion)-tr.motion)*(1-Math.exp(-dt*14));let s=R.state(tr.gait,'walk',b.id),x=s.bodyX;const wind=Math.sin(progress*Math.PI*.5),strike=Math.sin(Math.PI*clamp(t/(b.state==='area'?.16:.24),0,1));let lean=0,head=0,tail=0;
+if(b.state==='windup'){lean=-5*wind;head=.09*wind;tail=-.10*wind}
+if(b.state==='dash'){lean=(b.move==='pounce'?11:7)*strike;head=-.09*strike;tail=.10*strike}
+if(b.state==='area'){lean=((b.move==='slam'||b.move==='shockwave'||b.move==='shield_bash')?8:(b.move==='sweep'||b.move==='counter_sweep')?5:-4)*strike;head=((b.move==='sweep'||b.move==='counter_sweep')?.11:-.08)*strike;tail=((b.move==='sweep'||b.move==='counter_sweep')?.22:-.14)*strike}
+if(b.state==='burst'){let recoil=Math.sin(Math.PI*clamp((.22-b.t)/.22,0,1));lean=-5*recoil;head=-.12*recoil;tail=.12*recoil}
+if(b.state==='recover'&&(b.move==='fan_shot'||b.move==='shot'||b.move==='precision_shot'||b.move==='cross_shot')){head=-.12*Math.sin(Math.PI*clamp(t/.2,0,1));tail=.10*Math.sin(Math.PI*clamp(t/.2,0,1))}
+if(b.state==='backstep'){lean=-5*strike;head=.08*strike;tail=-.08*strike}
+if(b.state==='guard'||b.state==='tank_guard'){lean=-3;head=.05;tail=-.05}
+if(b.state==='channel'){lean=2*Math.sin(t*4);head=.08*Math.sin(t*6);tail=.10*Math.sin(t*4-.4)}
+const blend=1-Math.exp(-dt*20);tr.lean+=(lean-tr.lean)*blend;tr.head+=(head-tr.head)*blend;tr.tail+=(tail-tr.tail)*blend;s.bodyShift=tr.lean;s.headAngle+=tr.head;s.tailAngles=s.tailAngles.map((v,i)=>v+tr.tail*(.5+i*.35));
+for(let i=0;i<s.legs.length;i++){let l=s.legs[i],walkX=l.foot.x-(x+(l.front?51:-51)),offset=0,spread=0;
+if(b.state==='windup')offset=(l.front?-8:5)*wind;
+if(b.state==='dash')offset=(l.front?12:-9)*strike;
+if(b.state==='burst')offset=(l.front?-5:3)*Math.sin(Math.PI*clamp((.22-b.t)/.22,0,1));
+if(b.state==='area'){offset=((b.move==='slam'||b.move==='shockwave'||b.move==='shield_bash')?(l.front?14:-5):(b.move==='sweep'||b.move==='counter_sweep')?(l.front?12:-3):l.front?-3:10)*strike;spread=(b.move==='sweep'?3:2)*strike}
+if(b.state==='backstep')offset=(l.front?-8:7)*strike;
+if(b.state==='guard'||b.state==='tank_guard')offset=l.front?-7:4;
+if(b.state==='channel')offset=(l.front?3:-2)*Math.sin(t*6);
+tr.legOffsets[i]+=(offset-tr.legOffsets[i])*blend;tr.legSpread[i]+=(spread-tr.legSpread[i])*blend;
+l.hip={x:l.hip.x+tr.lean,y:l.hip.y};l.foot={x:x+(l.front?51:-51)+walkX*tr.motion+tr.legOffsets[i],y:l.side*(58-l.lift*tr.motion+tr.legSpread[i])};l.lift*=tr.motion;l.knee=R.solve(l.hip,l.foot,31,26,l.side*(l.front?-1:1));}
+const plantActive=['idle','position','flee','hold','guard','tank_guard','backstep'].includes(b.state)||(b.state==='recover'&&b.siraRepositionActive), scale=b.r/55*R.profiles[b.id].sx;
+if(plantActive){let base=s.legs.map(l=>({hip:{x:l.hip.x-x,y:l.hip.y},foot:{x:l.foot.x-x,y:l.foot.y}}));let feet=tr.plant.update(b,angle,scale,base,dt);for(let i=0;i<4;i++){let l=s.legs[i],p=feet[i];l.foot={x:x+p.local.x,y:p.local.y};let ddx=l.foot.x-l.hip.x,ddy=l.foot.y-l.hip.y,reach=Math.hypot(ddx,ddy);if(reach>56.5||reach<5.1){let safe=Math.max(5.1,Math.min(56.5,reach)),den=reach||1;l.foot.x=l.hip.x+(reach?ddx/den:1)*safe;l.foot.y=l.hip.y+(reach?ddy/den:0)*safe}l.lift=p.lift;l.stance=p.stance;let fx=l.foot.x-x,fy=l.foot.y,ca=Math.cos(angle),sa=Math.sin(angle);l.worldFoot={x:b.x+scale*(fx*ca-fy*sa),y:b.y+scale*(fx*sa+fy*ca)};l.forced=p.forced;l.knee=R.solve(l.hip,l.foot,31,26,l.side*(l.front?-1:1))}tr.plantedWorld=s.legs.map(l=>l.worldFoot);tr.exitOffsets=null}else{if(tr.plantActive&&tr.plantedWorld){let ca=Math.cos(angle),sa=Math.sin(angle);tr.exitOffsets=s.legs.map((l,i)=>{let wx=(tr.plantedWorld[i].x-b.x)/scale,wy=(tr.plantedWorld[i].y-b.y)/scale;return{x:wx*ca+wy*sa-(l.foot.x-x),y:-wx*sa+wy*ca-l.foot.y}});tr.plant.reset()}if(tr.exitOffsets){for(let i=0;i<4;i++){let l=s.legs[i],delta=tr.exitOffsets[i];delta.x*=1-blend;delta.y*=1-blend;l.foot.x+=delta.x;l.foot.y+=delta.y;let dx=l.foot.x-l.hip.x,dy=l.foot.y-l.hip.y,d=Math.hypot(dx,dy);if(d>56.5){l.foot.x=l.hip.x+dx*56.5/d;l.foot.y=l.hip.y+dy*56.5/d}l.knee=R.solve(l.hip,l.foot,31,26,l.side*(l.front?-1:1))}}}tr.plantActive=plantActive;
+return s}
+return{pose,draw(ctx,b,player,now,options={}){if(!R.profiles[b.id])return false;let angle=['windup','dash','area','burst'].includes(b.state)?Math.atan2(b.dy,b.dx):Math.atan2(player.y-b.y,player.x-b.x),s=pose(b,now,angle);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(angle);R.draw(ctx,s,{embedded:true,scale:b.r/55,bones:!!options.bones,hideContact:true});ctx.restore();return true}}}
+root.RuinboundCreatureArt={create};if(typeof module!=='undefined')module.exports=root.RuinboundCreatureArt;
+})(typeof globalThis!=='undefined'?globalThis:this);

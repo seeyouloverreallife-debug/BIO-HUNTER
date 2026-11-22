@@ -1,0 +1,35 @@
+{
+  "license": "CC0",
+  "origin": "Kenney RPG Audio (user supplied source ZIP)",
+  "url": "https://kenney.nl/assets/rpg-audio",
+  "files_used": [
+    "beltHandle1.ogg",
+    "beltHandle2.ogg",
+    "chop.ogg",
+    "cloth1.ogg",
+    "cloth2.ogg",
+    "cloth3.ogg",
+    "cloth4.ogg",
+    "clothBelt.ogg",
+    "creak1.ogg",
+    "creak2.ogg",
+    "creak3.ogg",
+    "drawKnife1.ogg",
+    "drawKnife2.ogg",
+    "drawKnife3.ogg",
+    "dropLeather.ogg",
+    "knifeSlice.ogg",
+    "knifeSlice2.ogg",
+    "metalClick.ogg",
+    "metalLatch.ogg",
+    "metalPot1.ogg",
+    "metalPot2.ogg",
+    "metalPot3.ogg"
+  ],
+  "sfx_with_recorded_foley": 81,
+  "sfx_without_recorded_foley": [
+    "surface__hit_stone__01",
+    "surface__hit_stone__02",
+    "surface__hit_stone__03"
+  ]
+}
