@@ -16793,7 +16793,7 @@ function sfx(n) {
 /* ================= DOM ================= */
 var canvas = document.getElementById('game'), ctx = canvas.getContext('2d', { alpha: false });
 var ov = document.getElementById('ov'), panelEl = document.getElementById('panel'), titleEl = document.getElementById('title');
-var GAME_VER = '18.10.621-eva-guardian', titleArm = 0;
+var GAME_VER = '18.10.622-armor-submenu', titleArm = 0;
 function brandArt(key) { return (window.BH_BRAND_ART || {})[key] || 'art/scene/' + key + '.webp'; }
 /* A menu image that fails to load (missing file in a partial install / cache) shows a neutral leaf badge instead of the browser's broken-image glyph. */
 (function () {
@@ -40346,7 +40346,7 @@ var TALK_DEF = {
   armorer: {
     greet: ['อ้อ มาพอดีเลยค่ะ ฉันเพิ่งเย็บตะเข็บนี้เสร็จ', 'ยืนนิ่ง ๆ แป๊บนะคะ ขอดูไหล่หน่อย', 'กลับมาแล้ว เกราะยังอยู่ครบทุกชิ้นไหมคะ'],
     ask: 'มาปรับเกราะ หรือมีเรื่องอื่นคะ',
-    opts: [{ t: 'ตัดเย็บเกราะ', s: 'ทำและเปลี่ยนชุดจากวัสดุที่ล่าได้', view: 'armor' }, { t: 'ดูชุดอุปกรณ์', s: 'จัดเซ็ตเกราะ อาวุธ และของพก', view: 'loadout' }],
+    opts: [{ t: 'ตัดเย็บเกราะ / เมนูร้าน', s: 'ทำและเปลี่ยนชุด · ดูสกิลชุด · จัดชุดบันทึก', view: 'armor' }, { t: 'เสริมแร่ชุดเกราะ', s: 'เสริมเกราะที่สวมอยู่ +1 ถึง +4 ด้วยแร่ ลดดาเมจเพิ่มถาวร', view: 'armup' }],
     chat: ['เกราะกันไม่ได้ทุกอย่างหรอกค่ะ แต่โดนน้อยลงสักครั้ง คนใส่ก็ได้กลับมาให้ฉันบ่น', 'ฉันชอบหนังที่ผ่านฝนมาแล้วค่ะ มันบอกได้ว่าสัตว์ตัวนั้นเคยใช้ชีวิตยังไง', 'อย่าใส่เกราะหนักจนหนีไม่ทันนะคะ ตัวเบาก็เป็นเกราะอย่างหนึ่ง', 'ลูกค้าบางคนขอลายสวยก่อนความทน… ฉันก็แอบเสริมด้านในให้ทุกครั้งแหละค่ะ']
   },
   doc: {
@@ -40449,7 +40449,7 @@ function talkBgHtml(id) {
   return '<div class="tk-bg" data-place="' + (pl || 'village') + '" aria-hidden="true">' + (u && u.src && !TALK_BG_FILE[id] ? '<i class="tk-bg-a" style="background-image:url(\'' + u.src + '\')"></i>' : '') +
     '<i class="tk-bg-b' + (TALK_BG_OK[id] ? ' on' : '') + '" data-bgid="' + id + '"' + (TALK_BG_OK[id] ? ' style="background-image:url(' + talkBgSrc(id) + ')"' : '') + '></i></div>';
 }/* ไอคอนหัวข้อของปุ่มธุระ (v18.10.293: ปุ่มเป็นการ์ดมีไอคอนใหญ่ ชื่อ คำอธิบาย และลูกศร — แทนไอคอนเล็กจาก CSS) */
-var TALK_ICO = { forge: '⚒', armor: '🛡', loadout: '🎒', lab: '⚗', guide: '📖', skills: '✦', set: '⚙', shop: '🛒', kitchen: '🍲', pen: '🐾', main: '⚑', board: '📜', bag: '🎒', worldmap: '🗺', garden: '🌿', eva: '✧' };
+var TALK_ICO = { forge: '⚒', armor: '🛡', armup: '💎', loadout: '🎒', lab: '⚗', guide: '📖', skills: '✦', set: '⚙', shop: '🛒', kitchen: '🍲', pen: '🐾', main: '⚑', board: '📜', bag: '🎒', worldmap: '🗺', garden: '🌿', eva: '✧' };
 function talkHtml(n, line, mood) {
   var d = TALK_DEF[n.id], i, h, pic, storm = !mood && stormStoryNpcNotice(n.id);
   TALK.id = n.id; TALK.mood = mood || '';
@@ -40466,7 +40466,14 @@ function talkHtml(n, line, mood) {
     '<span class="tk-ic" aria-hidden="true"></span><span class="tk-bt"><b>' +
     (storm.ready ? 'ส่งรายงานเควสสายฟ้า' : 'เควสรอง · เรื่องสายฟ้า') + '</b><small>' +
     navEscape(storm.chapter.title) + '</small></span><span class="tk-go" aria-hidden="true">›</span></button>';
-  for (i = 0; i < d.opts.length; i++) h += '<button class="tk-opt' + (d.opts.length === 1 ? ' solo' : '') + (i === d.opts.length - 1 && d.opts.length > 1 && d.opts.length % 2 === 1 ? ' wide' : '') + '" data-act="talkgo" data-view="' + d.opts[i].view + '" data-arg="' + n.id + ':' + d.opts[i].view + '"><span class="tk-ic" aria-hidden="true">' + (TALK_ICO[d.opts[i].view] || '✦') + '</span><span class="tk-bt"><b>' + d.opts[i].t + '</b></span><span class="tk-go" aria-hidden="true">›</span></button>';
+  for (i = 0; i < d.opts.length; i++) {
+    var optBadge = '';
+    if (d.opts[i].view === 'armup' && typeof armUpPlan === 'function') {
+      var arN = armUpPlan().readySlots.length;
+      if (arN > 0) optBadge = ' <small style="color:#ffe484;font-weight:700">· พร้อมเสริม ' + arN + ' ช่อง!</small>';
+    }
+    h += '<button class="tk-opt' + (d.opts.length === 1 ? ' solo' : '') + (i === d.opts.length - 1 && d.opts.length > 1 && d.opts.length % 2 === 1 ? ' wide' : '') + '" data-act="talkgo" data-view="' + d.opts[i].view + '" data-arg="' + n.id + ':' + d.opts[i].view + '"><span class="tk-ic" aria-hidden="true">' + (TALK_ICO[d.opts[i].view] || '✦') + '</span><span class="tk-bt"><b>' + d.opts[i].t + optBadge + '</b></span><span class="tk-go" aria-hidden="true">›</span></button>';
+  }
   h += '</div><div class="tk-more">'; /* v270: ปุ่มที่ทุกคนมีเหมือนกัน (ความสัมพันธ์ · คุยเล่น · ลา) ย่อเป็นแถวเล็กท้ายเมนู — ไม่แย่งที่ปุ่มธุระ */
   /* v276: ปุ่มประจำเป็นสัญลักษณ์ล้วน (♥ 💬 👋) — ชื่ออยู่ใน title/aria-label */
   if (bondKnown(n.id)) h += '<button class="tk-opt" data-act="bond" data-arg="open:' + n.id + '" title="ความสัมพันธ์ — คำขอส่วนตัวและเรื่องราวที่ได้ใช้เวลาด้วยกัน" aria-label="ความสัมพันธ์"><span class="tk-lb">สัมพันธ์</span></button>';
@@ -40504,6 +40511,11 @@ function talkChat(id) {
 function talkGo(arg) {
   var a = String(arg || '').split(':'); hubSay = null;
   if (a[1] === 'eva' && typeof evaOpen === 'function') { evaOpen(); return; }
+  if (a[1] === 'armup') {
+    if (typeof openArmorSub === 'function') openArmorSub('upgrade', '');
+    else openHub('armor', '');
+    return;
+  }
   openHubMenu(a[1] || 'main', '');
 }
 
@@ -55441,7 +55453,10 @@ function openHub(view, note, researched) {
   } else if (view === 'kitchen') {
     html += kitchenHtml();
   } else if (view === 'armor') {
-    html += armorHtml() + armUpHtml();
+    if (typeof SUBMENU !== 'undefined' && SUBMENU.armor && typeof armorMenuHtml === 'function') html += armorMenuHtml();
+    else if (typeof SUBMENU !== 'undefined' && SUBMENU.armorTab === 'upgrade' && typeof armUpPageHtml === 'function') html += armUpPageHtml();
+    else if (typeof SUBMENU !== 'undefined' && SUBMENU.armorTab === 'skills' && typeof armorSkillsPageHtml === 'function') html += armorSkillsPageHtml();
+    else html += armorHtml();
   } else if (view === 'shop') {
     html += storeMerchantHtml();
   } else if (view === 'skills') {
@@ -55959,9 +55974,8 @@ function remainingAfterOpen(view){
     else pane.prepend(back);
   }
   if(view==='armor'){
-    var extras=[].slice.call(panelEl.children).filter(function(el){return el!==root&&!el.matches('.hdr-row,.hub-ban,.ux-pager');}),reference=root.querySelector(':scope > .gear-reference');
-    if(reference)extras.unshift(reference);
-    var existingMore=panelEl.querySelector('.ux-gear-more');if(existingMore){extras.forEach(function(el){existingMore.querySelector('.res-sheet').appendChild(el);});existingMore.querySelector('summary').textContent='เสริมแร่ / สกิลชุด';root.appendChild(existingMore);}else if(extras.length){var more=document.createElement('details'),sheet=document.createElement('div');more.className='res-more ux-more ux-gear-more';more.innerHTML='<summary>เสริมแร่ / สกิลชุด</summary>';sheet.className='res-sheet';sheet.innerHTML='<button type="button" class="res-close" onclick="this.closest(\'details\').open=false">✕ ปิด</button>';extras.forEach(function(el){sheet.appendChild(el);});more.appendChild(sheet);(panelEl.querySelector('.hdr-row .gear-nav')||root).appendChild(more);}
+    var reference=root.querySelector(':scope > .gear-reference');
+    if(reference)reference.hidden=true;
     var orbit=root.querySelector('.gear-orbit');if(orbit){var slots=document.createElement('div');slots.className='ux-armor-slots';slots.setAttribute('aria-label','เลือกชิ้นเกราะ');[].slice.call(orbit.querySelectorAll('.gear-medal')).forEach(function(b){slots.appendChild(b);});detail.prepend(slots);orbit.remove();}
     if(!list.querySelector('.gear-listtools')){var tools=document.createElement('div');tools.className='gear-listtools';[].slice.call(root.querySelectorAll(':scope > .gear-filters,:scope > .gear-tiers')).forEach(function(el){tools.appendChild(el);});list.prepend(tools);}
     if(!list.querySelector('.gear-setrow')&&!list.querySelector('.ux-list-empty')){var empty=document.createElement('p');empty.className='ux-list-empty';empty.setAttribute('role','status');empty.textContent='ยังไม่มีเกราะในหมวดนี้ · เลือกทั้งหมดหรือเปลี่ยนตัวกรอง';list.appendChild(empty);}
@@ -56064,8 +56078,13 @@ function gearArmorCompare(eq, label) {
 }
 function gearNav(view) {
   var pages = [['forge','อาวุธ'],['armor','เกราะ'],['loadout','ชุดบันทึก']], h = '<nav class="gear-nav" aria-label="หมวดอุปกรณ์">';
+  if (view === 'armor' && typeof SUBMENU !== 'undefined' && SUBMENU.sec && SUBMENU.sec.armor) h += '<button type="button" class="tab sm-back" data-sm-back="armor">← เมนู</button>';
   if (view === 'armor' && GEAR_UI.fromQuest) h += '<button type="button" class="tab" data-qfollow="' + gearEsc(GEAR_UI.fromQuest) + '">← กลับเควส</button>';
   pages.forEach(function (p) { h += '<button type="button" class="tab' + (view === p[0] ? ' on' : '') + '" data-act="hub" data-arg="' + p[0] + '" aria-current="' + (view === p[0] ? 'page' : 'false') + '">' + p[1] + '</button>'; });
+  if (view === 'armor') {
+    var armRdy = (typeof armUpPlan === 'function' ? armUpPlan().readySlots.length : 0);
+    h += '<button type="button" class="tab' + (armRdy ? ' ready' : '') + '" data-armor-sub="upgrade" style="' + (armRdy ? 'border-color:#ffd866;color:#fff3ba' : '') + '">💎 เสริมแร่' + (armRdy ? ' (' + armRdy + ')' : '') + '</button>';
+  }
   return h + wishWorkshopButton('tab') + '<button type="button" class="tab gear-prep" data-act="prep">เตรียมออกล่า →</button></nav>';
 }
 function gearSummary() {
@@ -58628,10 +58647,19 @@ function armUpPlan() {
   });
   return { rows: rows, nextTotals: nextTotals, readySlots: readySlots, missing: missing };
 }
+function armUpTotalLv() {
+  var t = 0;
+  for (var i = 0; i < SLOTS.length; i++) t += armUpLv(SLOTS[i]);
+  return t;
+}
+function armUpStayOpen(note) {
+  if (typeof openArmorSub === 'function') { openArmorSub('upgrade', note); return; }
+  openHub('armor', note);
+}
 function armUpBatch() {
   if (!armUpAvail()) return false;
   var plan = armUpPlan();
-  if (!plan.readySlots.length) { openHub('armor', 'ยังไม่มีช่องเกราะที่พร้อมเสริมแร่'); return false; }
+  if (!plan.readySlots.length) { armUpStayOpen('ยังไม่มีช่องเกราะที่พร้อมเสริมแร่'); return false; }
   if (!S.armUp) S.armUp = {};
   var done = [];
   plan.readySlots.forEach(function (item) {
@@ -58643,22 +58671,22 @@ function armUpBatch() {
   if (typeof cardsDirty === 'function') cardsDirty();
   persist();
   sfx('heal');
-  openHub('armor', 'ช่างมีราเสริมแร่พร้อมกัน ' + done.length + ' ช่องแล้ว: ' + done.join(' · '));
+  armUpStayOpen('ช่างมีราเสริมแร่พร้อมกัน ' + done.length + ' ช่องแล้ว: ' + done.join(' · '));
   return true;
 }
 function armUpDo(slot) {
   if (slot === 'batch') { armUpBatch(); return; }
   var lv = armUpLv(slot), nx = ORE_UP[lv + 1], bl = bondLv('armorer');
   if (SLOTS.indexOf(slot) < 0 || !S.eq[slot]) return;
-  if (!armUpAvail()) { openHub('armor', 'ยังไม่ได้เรียนเทคนิคเสริมเกราะด้วยแร่ — สนิทกับช่างมีราถึงขั้น ' + ORE_UP[1].minBond + ' ก่อน'); return; }
-  if (lv >= ARM_UP_MAX || !nx) { openHub('armor', 'ชิ้นนี้เสริมแร่ถึงขั้นสูงสุดแล้ว'); return; }
-  if (bl < nx.minBond) { openHub('armor', 'เสริมถึง +' + (lv + 1) + ' ต้องสนิทกับช่างมีราถึงขั้น ' + nx.minBond); return; }
-  var recipeLock=recipeGate(nx);if(recipeLock){openHub('armor',recipeLock);return;}
+  if (!armUpAvail()) { armUpStayOpen('ยังไม่ได้เรียนเทคนิคเสริมเกราะด้วยแร่ — สนิทกับช่างมีราถึงขั้น ' + ORE_UP[1].minBond + ' ก่อน'); return; }
+  if (lv >= ARM_UP_MAX || !nx) { armUpStayOpen('ชิ้นนี้เสริมแร่ถึงขั้นสูงสุดแล้ว'); return; }
+  if (bl < nx.minBond) { armUpStayOpen('เสริมถึง +' + (lv + 1) + ' ต้องสนิทกับช่างมีราถึงขั้น ' + nx.minBond); return; }
+  var recipeLock=recipeGate(nx);if(recipeLock){armUpStayOpen(recipeLock);return;}
   var cost = { coin: nx.coin }; cost[nx.ore] = nx.n;
-  if (!canAfford(cost)) { openHub('armor', 'แร่หรือเหรียญไม่พอสำหรับเสริม +' + (lv + 1)); return; }
+  if (!canAfford(cost)) { armUpStayOpen('แร่หรือเหรียญไม่พอสำหรับเสริม +' + (lv + 1)); return; }
   S.mats[nx.ore] -= nx.n; S.mats.coin -= nx.coin;
   if (!S.armUp) S.armUp = {}; S.armUp[armUpKey(slot)] = lv + 1; persist(); sfx('heal');
-  openHub('armor', 'ช่างมีราเสริม' + SLOT_NAME[slot] + SETS[S.eq[slot]].name + 'ด้วย' + MATS[nx.ore] + ' เป็น +' + (lv + 1) + ' แล้ว (ลดดาเมจเพิ่ม ' + Math.round((lv + 1) * ARM_UP_DR * 1000) / 10 + '%)');
+  armUpStayOpen('ช่างมีราเสริม' + SLOT_NAME[slot] + SETS[S.eq[slot]].name + 'ด้วย' + MATS[nx.ore] + ' เป็น +' + (lv + 1) + ' แล้ว (ลดดาเมจเพิ่ม ' + Math.round((lv + 1) * ARM_UP_DR * 1000) / 10 + '%)');
 }
 function armUpHtml() {
   var h = '<div class="shop-nav"><h2 style="font-size:15px;margin-top:14px">เสริมเกราะด้วยแร่ · ช่างมีรา</h2><button type="button" data-act="bond" data-arg="open:armorer">♡ ความสัมพันธ์กับมีรา</button></div>', i, sl, lv, nx, set, ok, bl = bondLv('armorer'), c;
@@ -58684,6 +58712,91 @@ function armUpHtml() {
     c = { coin: nx.coin }; c[nx.ore] = nx.n; ok = bl >= nx.minBond && !recipeGate(nx) && canAfford(c);
     h += '<div class="item">' + uiImg('m_' + nx.ore, 44, 'flex:none;margin-right:8px') + '<div style="flex:1"><b>' + SLOT_NAME[sl] + SETS[set].name + ' +' + lv + '</b><div class="d">เสริมเป็น +' + (lv + 1) + ' · ' + costHave(c) + (recipeGate(nx)?' · '+recipeGate(nx):'') + (bl < nx.minBond ? ' · <span class="warn">ต้องสนิทกับมีราขั้น ' + nx.minBond + '</span>' : '') + '</div></div><div><button data-act="armup" data-arg="' + sl + '" class="' + (ok ? '' : 'dim') + '">เสริม +' + (lv + 1) + '</button></div></div>';
   }
+  return h;
+}
+/* v622: หน้าเสริมแร่ชุดเกราะเฉพาะ (เข้าจากเมนูย่อยช่างมีรา / ปุ่มในฉากคุย / แถบด้านบนหน้าเกราะ) */
+function armUpPageHtml() {
+  var totalLv = armUpTotalLv(), extraDr = Math.round(totalLv * ARM_UP_DR * 1000) / 10;
+  var plan = armUpPlan(), bl = bondLv('armorer'), i, sl, set, lv, nx, c, ok, pipStr;
+  var h = '<div class="armup-page" data-armup-page="1" style="display:flex;flex-direction:column;gap:6px">';
+  h += '<nav class="gear-nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px" aria-label="หมวดร้านเกราะ">' +
+    '<button type="button" class="tab sm-back" data-sm-back="armor">← เมนู</button>' +
+    '<button type="button" class="tab" data-armor-sub="craft">🛡 ตัดเย็บเกราะ</button>' +
+    '<button type="button" class="tab on" data-armor-sub="upgrade" aria-current="page">💎 เสริมแร่เกราะ</button>' +
+    '<button type="button" class="tab" data-armor-sub="skills">✨ สกิลชุด</button>' +
+    '<span style="margin-left:auto;font-size:11.5px;color:#9fe8c8;padding:3px 9px;border-radius:999px;background:rgba(20,52,38,.78);border:1px solid rgba(130,230,185,.35)">เสริมรวม <b>+' + totalLv + '/16</b> · ลดดาเมจเพิ่ม <b>+' + extraDr + '%</b></span>' +
+    '</nav>';
+  if (totalLv === 0) {
+    h += '<div class="armup-guide" data-armup-guide="1" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:10px;background:rgba(28,54,42,.86);border:1px solid rgba(255,216,102,.48)">' +
+      '<img src="art/visual/port_mira_explaining.webp" alt="ช่างมีรา" style="height:44px;width:auto;object-fit:contain;flex:none;border:none;background:none" />' +
+      '<div style="flex:1;min-width:0;font-size:11.5px;line-height:1.38;color:#eef8f1">' +
+        '<b style="color:#ffe484">💡 วิธีเสริมแร่เกราะ (+1 ถึง +4) — ช่างมีรา</b> · ' +
+        'เก็บแร่กลางป่า (<b style="color:#f4c48a">★1–2 ทองแดง</b> → <b style="color:#c8d8e6">★2–3 เหล็ก</b> → <b style="color:#bfe4ff">★3–4 เงิน</b> → <b style="color:#ffd866">★4 ผลึกดาว</b>) แล้วเสริมเกราะที่สวมอยู่เพื่อลดดาเมจถาวรสูงสุด +8%!' +
+      '</div></div>';
+  }
+  if (plan.rows.length) {
+    var missHtml = plan.missing.map(function (m) {
+      var route = m.key !== 'coin' && typeof wishMaterialRoute === 'function' ? wishMaterialRoute(m.key, curQuest(), true) : null;
+      var q = route && route.quest;
+      var jump = q ? ' <button type="button" class="armup-mine-btn" data-qfollow="' + gearEsc(q.id) + '">ไปขุด · ' + gearEsc(q.name) + '</button>' : '';
+      return '<li><span>' + gearEsc(m.label) + ' <b>ขาด ' + m.miss + '</b> <small>(มี ' + m.have + '/' + m.need + ')</small></span>' + jump + '</li>';
+    }).join('');
+    h += '<div class="armup-summary" data-armup-batch style="margin:0;padding:7px 11px"><div class="armup-sum-row"><span><b>แผนเสริมขั้นถัดไปทั้งชุด</b> · พร้อมเสริมตอนนี้ ' + plan.readySlots.length + '/' + plan.rows.length + ' ช่อง</span>' +
+      '<button type="button" class="big armup-batch-btn" data-act="armup" data-arg="batch"' + (plan.readySlots.length ? '' : ' disabled') + '>💎 เสริมแร่ที่พร้อมทั้งหมด (' + plan.readySlots.length + ' ช่อง)</button></div>' +
+      (missHtml ? '<ul class="armup-miss">' + missHtml + '</ul>' : '<small class="good">✓ แร่และเหรียญพอสำหรับเสริมขั้นถัดไปครบทุกช่องที่สวมอยู่</small>') + '</div>';
+  }
+  h += '<div class="armup-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">';
+  for (i = 0; i < SLOTS.length; i++) {
+    sl = SLOTS[i]; set = S.eq[sl];
+    if (!set || !SETS[set]) {
+      h += '<div class="item" style="display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(14,28,22,.78);border:1px solid rgba(140,180,155,.22)">' +
+        '<div style="flex:1"><b>' + SLOT_NAME[sl] + '</b><div class="d">ยังไม่ได้สวมเกราะช่องนี้</div></div>' +
+        '<button type="button" class="tab" data-armor-sub="craft">ไปตัดเย็บ →</button></div>';
+      continue;
+    }
+    lv = armUpLv(sl); nx = ORE_UP[lv + 1];
+    pipStr = '';
+    for (var pi = 1; pi <= ARM_UP_MAX; pi++) pipStr += '<span style="display:inline-block;width:12px;height:6px;border-radius:3px;margin-right:3px;background:' + (pi <= lv ? '#7ef0b5' : 'rgba(150,180,165,.22)') + '"></span>';
+    if (!nx) {
+      h += '<div class="item" style="display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(18,42,32,.86);border:1px solid rgba(126,240,181,.45)">' +
+        (typeof gearIcon === 'function' ? gearIcon('arm_' + set + '_' + sl, sl) : '') +
+        '<div style="flex:1;min-width:0"><b>' + SLOT_NAME[sl] + ' · ' + gearEsc(SETS[set].name) + ' <span style="color:#7ef0b5">+' + lv + '</span></b>' +
+        '<div style="margin:3px 0">' + pipStr + '</div>' +
+        '<div class="d good">✓ เสริมสูงสุดแล้ว · ลดดาเมจเพิ่ม +' + Math.round(lv * ARM_UP_DR * 1000) / 10 + '%</div></div></div>';
+      continue;
+    }
+    c = { coin: nx.coin }; c[nx.ore] = nx.n; ok = bl >= nx.minBond && !recipeGate(nx) && canAfford(c);
+    h += '<div class="item" style="display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:rgba(14,28,22,.86);border:1px solid ' + (ok ? 'rgba(255,216,102,.58)' : 'rgba(140,180,155,.24)') + '">' +
+      (typeof gearIcon === 'function' ? gearIcon('arm_' + set + '_' + sl, sl) : '') +
+      '<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>' + SLOT_NAME[sl] + ' · ' + gearEsc(SETS[set].name) + ' <span style="color:#ffe484">+' + lv + '</span></b><small style="color:#9ec4b0">→ +' + (lv + 1) + ' (+' + Math.round((lv + 1) * ARM_UP_DR * 1000) / 10 + '% DR)</small></div>' +
+      '<div style="margin:3px 0">' + pipStr + '</div>' +
+      '<div class="d" style="font-size:11.5px">' + costHave(c) +
+      (recipeGate(nx) ? ' · ' + recipeGate(nx) : '') + (bl < nx.minBond ? ' · <span class="warn">ต้องสนิทกับมีราขั้น ' + nx.minBond + '</span>' : '') + '</div></div>' +
+      '<button type="button" data-act="armup" data-arg="' + sl + '" class="' + (ok ? 'big' : 'dim') + '" style="flex:none;white-space:nowrap">เสริม +' + (lv + 1) + '</button></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+/* v622: หน้าเงื่อนไขโบนัสสกิลชุดเกราะ (เข้าจากเมนูย่อยช่างมีรา) */
+function armorSkillsPageHtml() {
+  var vis = typeof gearSetKeys === 'function' ? gearSetKeys() : [];
+  var activeTxt = typeof armorActiveText === 'function' ? armorActiveText(S.eq) : '';
+  var h = '<div class="armup-page arm-skills-page" data-armor-skills-page="1" style="display:flex;flex-direction:column;gap:8px">';
+  h += '<nav class="gear-nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px" aria-label="หมวดร้านเกราะ">' +
+    '<button type="button" class="tab sm-back" data-sm-back="armor">← เมนู</button>' +
+    '<button type="button" class="tab" data-armor-sub="craft">🛡 ตัดเย็บเกราะ</button>' +
+    '<button type="button" class="tab" data-armor-sub="upgrade">💎 เสริมแร่เกราะ</button>' +
+    '<button type="button" class="tab on" data-armor-sub="skills" aria-current="page">✨ สกิลชุด</button>' +
+    '</nav>';
+  h += '<div style="padding:9px 12px;border-radius:10px;background:rgba(20,46,36,.84);border:1px solid rgba(126,240,181,.38)"><b style="color:#9fe8c8">✨ สกิลชุดที่เปิดอยู่ตอนนี้</b><p style="margin:4px 0 0;font-size:12.5px;color:#e8f6ee">' + (activeTxt || 'ยังไม่มีสกิลชุดที่เปิดอยู่ · สวมเกราะชุดเดียวกัน 2 หรือ 4 ชิ้นเพื่อเปิดโบนัส') + '</p></div>';
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:7px">';
+  vis.forEach(function (key) {
+    var st = SETS[key], eqc = typeof eqCount === 'function' ? eqCount(key) : 0;
+    h += '<div style="padding:8px 10px;border-radius:9px;background:rgba(14,28,22,.82);border:1px solid ' + (eqc >= 2 ? 'rgba(126,240,181,.5)' : 'rgba(140,180,155,.2)') + '">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><b>' + gearEsc(st.name) + '</b>' + (eqc ? '<small style="color:#7ef0b5">สวม ' + eqc + '/4</small>' : '') + '</div>' +
+      '<p style="margin:3px 0 0;font-size:11.5px;color:#b8d0c2">' + gearEsc(st.bonus || '') + '</p></div>';
+  });
+  h += '</div></div>';
   return h;
 }
 /* หลังสร้าง/อัปเกรดเกราะสำเร็จ (ต่อจาก bondCraftRefund): นับเควสมีรา + สุ่มคืนวัตถุดิบ */
@@ -78359,11 +78472,12 @@ var NPC_LESSONS={
   {title:'พัฒนาเมื่อของพร้อม',copy:'ถ้ายังล็อก ให้ผ่านเงื่อนไขก่อน ถ้าขาดวัสดุ เปิดแหล่งที่มาหรือไปเคสที่หาได้ เมื่อครบแล้วกดปุ่มพัฒนาจริง บทสอนจะรอจนเจ้าทำสำเร็จ',go:'ไปดูปุ่มพัฒนา'},
   {title:'สวมอาวุธที่พัฒนาแล้ว',copy:'หลังทำเสร็จ เลือกสวมจากใบรับของหรือคลัง ตรวจเครื่องหมายสวมอยู่ก่อนออกล่า ข้าจะนับขั้นนี้เมื่อเจ้าถือชิ้นที่พัฒนาแล้วจริง ๆ',go:'ไปดูอาวุธชิ้นที่ทำ'}
  ]},
- armor:{npc:'armorer',view:'armor',title:'ทำเกราะกับมีรา',intro:'เราจะทำทีละชิ้นค่ะ เลือกช่อง อ่านค่า DEF และวัสดุ สร้าง แล้วตรวจว่าสวมอยู่จริง ไม่จำเป็นต้องทำครบชุดในคราวเดียว',steps:[
+ armor:{npc:'armorer',view:'armor',title:'ทำเกราะ & เสริมแร่กับมีรา',intro:'เราจะทำทีละชิ้นค่ะ เลือกช่อง อ่านค่า DEF และวัสดุ สร้าง สวมใช้ แล้วเรียนรู้วิธีเสริมแร่ +1 ถึง +4 เพื่อเพิ่มความทนทานให้ชุดเกราะค่ะ',steps:[
   {title:'เลือกชุดและช่องเกราะ',copy:'เกราะมีหัว ลำตัว แขน และขา เริ่มจากชุดที่หาได้ในดาวของเรา แล้วเลือกช่องที่ยังขาด ลองดูหนังกวางเป็นตัวอย่างได้ค่ะ',go:'ดูช่องเกราะตัวอย่าง'},
   {title:'อ่าน DEF วัสดุ และโบนัสชุด',copy:'เทียบค่า DEF กับของที่สวมอยู่ ดูจำนวนวัสดุที่มีและขาด โบนัสชุดต้องใส่จำนวนชิ้นตามที่ระบุ ไม่ใช่แค่มีเกราะเก็บในคลังนะคะ',go:'ชี้รายละเอียดเกราะ',ack:'เข้าใจวิธีเลือกแล้ว'},
   {title:'สร้างชิ้นที่เลือก',copy:'ของยังไม่ครบก็เปิดแหล่งวัตถุดิบไปเก็บก่อน เมื่อพร้อมกดสร้างชิ้นที่ต้องการด้วยตัวเอง ปุ่มที่ล็อกจะบอกสิ่งที่ยังขาดค่ะ',go:'ไปดูปุ่มสร้างเกราะ'},
-  {title:'สวมและตรวจช่องเกราะ',copy:'เลือกสวมจากใบรับของหรือปุ่มสวมในร้าน แล้วดูชื่อชุดในช่องนั้นอีกครั้ง สร้างสำเร็จกับสวมใช้อยู่เป็นคนละขั้นค่ะ',go:'ไปดูชิ้นที่สร้าง'}
+  {title:'สวมและตรวจช่องเกราะ',copy:'เลือกสวมจากใบรับของหรือปุ่มสวมในร้าน แล้วดูชื่อชุดในช่องนั้นอีกครั้ง สร้างสำเร็จกับสวมใช้อยู่เป็นคนละขั้นค่ะ',go:'ไปดูชิ้นที่สร้าง'},
+  {title:'เสริมแร่ชุดเกราะ (+1 ถึง +4)',copy:'เมื่อสวมเกราะแล้ว เปิดเมนูย่อย «💎 เสริมแร่ชุดเกราะ» เพื่อใช้แร่จากแผนที่ภาคสนาม (ทองแดง ★1–2 → เหล็ก ★2–3 → เงิน ★3–4 → ผลึกดาว ★4) เสริมแต่ละชิ้น +1 ถึง +4 ลดดาเมจเพิ่มสูงสุด +8% ค่ะ',go:'เปิดหน้าเสริมแร่เกราะ',ack:'เข้าใจวิธีเสริมแร่แล้ว'}
  ]},
  pet:{npc:'keeper',view:'pen',title:'ดูแลสัตว์กับป้าแก้ว',intro:'จับกลับมาได้คือเริ่มช่วยจ้ะ ยังไม่ใช่หายแล้ว ป้าจะพาดูอาการ วินิจฉัย ดูแลให้ถูก แล้วค่อยตัดสินใจว่าจะส่งเขาไปทางไหน',steps:[
   {title:'พาสัตว์กลับมาพักที่คอก',copy:'หลังจบเคส เลือกจับและคำนวณโดสให้เหมาะ เมื่อจับสำเร็จและคอกมีที่ว่าง เขาจะมาพักที่นี่ จากนั้นเลือกการ์ดของสัตว์ที่อยากดูแลจ้ะ',go:'ดูคอกหรือไปเคสจับสัตว์'},
@@ -78394,7 +78508,7 @@ function mentorClean(raw){
   if(raw.offered&&raw.offered[id]===true)out.offered[id]=true;
   var r=raw.records&&raw.records[id];if(!r||['active','paused','done'].indexOf(r.status)<0)return;
   var d=r.data||{},data={},flags={},before={weapons:{},armor:[]};
-  ['selected','read','cared','choice','husbandry','transacted'].forEach(function(k){if(r.flags&&r.flags[k]===true)flags[k]=true;});
+  ['selected','read','readOre','cared','choice','husbandry','transacted'].forEach(function(k){if(r.flags&&r.flags[k]===true)flags[k]=true;});
   if(WEAPON_KEYS.indexOf(d.w)>=0)data.w=d.w;if(wnodeDef(d.node)){data.node=d.node;data.w=wnodeDef(d.node).w;}
   if(Object.prototype.hasOwnProperty.call(INV_ITEMS,d.item)&&(id!=='brew'||Object.prototype.hasOwnProperty.call(BREW,d.item)))data.item=d.item;
   if(d.trade==='buy'||d.trade==='sell')data.trade=d.trade;if(Object.prototype.hasOwnProperty.call(SELL_PRICE,d.material))data.material=d.material;
@@ -78448,7 +78562,7 @@ function mentorModel(id,record){
 function mentorStepDone(id,r){
  var step=r.step,d=r.data,f=r.flags;
  if(id==='weapon')return step===0?!!f.selected:step===1?!!f.read:step===2?!!d.weaponMade:!!d.weaponMade&&(S.armory||[]).some(function(it){return it.id===d.weaponMade&&S.weapon===it.w&&S.armoryActive[it.w]===it.id;});
- if(id==='armor')return step===0?!!f.selected:step===1?!!f.read:step===2?!!d.armorMade:!!d.armorMade&&S.eq[d.armorMade.split('_')[2]]===d.armorMade.split('_')[1];
+ if(id==='armor')return step===0?!!f.selected:step===1?!!f.read:step===2?!!d.armorMade:step===3?!!d.armorMade&&S.eq[d.armorMade.split('_')[2]]===d.armorMade.split('_')[1]:(!!f.readOre||(typeof armUpTotalLv==='function'&&armUpTotalLv()>0));
  if(id==='pet'){var pt=mentorPet(r);return step===0?!!pt||!!d.healed:step===1?!!d.healed||!!(pt&&pt.dx):step===2?!!f.cared||!!d.healed:step===3?!!d.healed:step===4?!!f.choice:!!f.husbandry;}
  return step===0?!!f.selected:step===1?!!f.read:!!f.transacted;
 }
@@ -78500,7 +78614,7 @@ function mentorStatusHtml(id,r){
 }
 function mentorVisualHtml(id,index,intro){
  var art={weapon:'art/scene/scene_forge.webp',armor:'art/scene/scene_armor.webp',pet:'art/scene/scene_pen.webp',brew:'art/scene/scene_lab.webp',supplies:'art/scene/scene_shop.webp'}[id];
- var flow={weapon:['เลือกสาย','ดูวัสดุ','ตีฟอร์ม','สวมใช้'],armor:['เลือกช่อง','เช็ก DEF','สร้างเกราะ','สวมใช้'],pet:['จับเข้าคอก','วินิจฉัย','ดูแล/ให้ยา','ฟื้น 100%','คอกสะสม','ให้อาหาร'],brew:['เลือกสูตร','ตรวจวัสดุ','ผสมยา'],supplies:['แยกซื้อ/ขาย','ตรวจยอด','ทำรายการ']}[id]||[];
+ var flow={weapon:['เลือกสาย','ดูวัสดุ','ตีฟอร์ม','สวมใช้'],armor:['เลือกช่อง','เช็ก DEF','สร้างเกราะ','สวมใช้','เสริมแร่'],pet:['จับเข้าคอก','วินิจฉัย','ดูแล/ให้ยา','ฟื้น 100%','คอกสะสม','ให้อาหาร'],brew:['เลือกสูตร','ตรวจวัสดุ','ผสมยา'],supplies:['แยกซื้อ/ขาย','ตรวจยอด','ทำรายการ']}[id]||[];
  if(!art)return '';
  var pills=flow.map(function(lb,i){var on=!intro&&i===index,ok=!intro&&i<index;return '<span style="padding:2px 6px;border-radius:5px;font-size:10px;white-space:nowrap;'+(on?'background:rgba(255,216,102,.24);border:1px solid #ffd866;color:#fff2b0;font-weight:700':ok?'background:rgba(126,240,104,.16);border:1px solid rgba(126,240,104,.45);color:#b7f7c9':'background:rgba(20,34,27,.75);border:1px solid rgba(150,185,165,.28);color:#9eb8a8')+'">'+(i+1)+'. '+lb+(ok?' ✓':'')+'</span>';}).join('');
  return '<div class="mentor-visual" data-mentor-visual="1" style="display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:7px;border-radius:9px;background:rgba(12,26,20,.82);border:1px solid rgba(255,216,102,.32)"><img src="'+art+'" alt="" style="width:64px;height:42px;object-fit:cover;border-radius:6px;flex:0 0 auto;border:1px solid rgba(155,247,200,.35)" /><div style="display:flex;flex-wrap:wrap;gap:4px;min-width:0">'+pills+'</div></div>';
@@ -78531,11 +78645,17 @@ function mentorGo(id,index,review){
   if(r&&!review){r.data.w=m.w;r.data.node=m.node;r.flags.selected=true;}
   mentorHighlight(index>=2?['[data-wt-pane-op="'+(m.exists?'equip':'upgrade')+'"]','[data-wt-action="'+(m.exists?'equip':'upgrade')+'"]','.wt2-pact button','#weapon-tree-detail .wt-detail-actions button:last-child']:['#weapon-tree-detail .wt-comparison','.wt2-pane .wt2-mats','#weapon-tree-detail .wt-detail-body','[data-wt-pane]','[data-wt-node="'+m.node+'"]']);
  }else if(id==='armor'){
-  if(r&&r.data.armorMade){var a=r.data.armorMade.split('_');m.set=a[1];m.slot=a[2];}
-  GEAR_UI.set=m.set;GEAR_UI.slot=m.slot;GEAR_UI.filter='all';GEAR_UI.tier='all';openHub('armor');GEAR_UI.preview='piece';
-  var jump=panelEl.querySelector('[data-gear-inspect]');if(jump)jump.click();
-  if(r&&!review){r.data.set=m.set;r.data.slot=m.slot;r.flags.selected=true;}
-  mentorHighlight(index>=2?['[data-act="armor"][data-arg="'+m.slot+':'+m.set+'"]','[data-act="buy"][data-arg="arm_'+m.set+'_'+m.slot+'"]','#gear-inspect']:['.gear-materials','#gear-inspect','.gear-detail']);
+  if(index>=4){
+   if(typeof openArmorSub==='function')openArmorSub('upgrade'); else openHub('armor');
+   mentorHighlight(['[data-armup-batch] button','[data-act="armup"]','.armup-page']);
+  }else{
+   if(r&&r.data.armorMade){var a=r.data.armorMade.split('_');m.set=a[1];m.slot=a[2];}
+   GEAR_UI.set=m.set;GEAR_UI.slot=m.slot;GEAR_UI.filter='all';GEAR_UI.tier='all';GEAR_UI.preview='piece';
+   if(typeof openArmorSub==='function')openArmorSub('craft'); else openHub('armor');
+   var jump=panelEl.querySelector('[data-gear-inspect]');if(jump)jump.click();
+   if(r&&!review){r.data.set=m.set;r.data.slot=m.slot;r.flags.selected=true;}
+   mentorHighlight(index>=2?['[data-act="armor"][data-arg="'+m.slot+':'+m.set+'"]','[data-act="buy"][data-arg="arm_'+m.set+'_'+m.slot+'"]','#gear-inspect']:['.gear-materials','#gear-inspect','.gear-detail']);
+  }
  }else if(id==='pet'){
   if(m.pet){PEN_SEL=PEN_SELN=S.pen.indexOf(m.pet);PEN_TAB=m.pet.healed?'healed':'treat';}
   if(index>=4){openHub('kennel');mentorHighlight(index>=5?['.pt-care','[data-act="pencol"]','.ps-btns']:['.pt-act','.pen-main','.ps-btns']);}
@@ -78574,7 +78694,7 @@ function mentorMount(){
 var MENTOR_HUB=openHub;
 openHub=function(){var result=MENTOR_HUB.apply(this,arguments);mentorPulse();mentorMount();return result;};
 var MENTOR_TALK_HTML=talkHtml;
-talkHtml=function(n,line,mood){var html=MENTOR_TALK_HTML(n,line,mood),id=Object.keys(NPC_LESSONS).filter(function(k){return NPC_LESSONS[k].npc===n.id;})[0];if(id&&mood!=='chat')html=html.replace('</div><div class="tk-more">','<button type="button" class="tk-opt mentor-talk" data-mentor-open="'+id+'"><span class="tk-ic" aria-hidden="true">?</span><span class="tk-bt"><b>'+navEscape({weapon:'เรียนพัฒนาอาวุธ',armor:'เรียนสร้างเกราะ',pet:'เรียนดูแลสัตว์',brew:'เรียนผสมยา',supplies:'เรียนซื้อ–ขาย'}[id])+'</b></span><span class="tk-go" aria-hidden="true">›</span></button></div><div class="tk-more">');return html;};
+talkHtml=function(n,line,mood){var html=MENTOR_TALK_HTML(n,line,mood),id=Object.keys(NPC_LESSONS).filter(function(k){return NPC_LESSONS[k].npc===n.id;})[0];if(id&&mood!=='chat')html=html.replace('</div><div class="tk-more">','<button type="button" class="tk-opt mentor-talk" data-mentor-open="'+id+'"><span class="tk-ic" aria-hidden="true">?</span><span class="tk-bt"><b>'+navEscape({weapon:'เรียนพัฒนาอาวุธ',armor:'เรียนสร้าง & เสริมแร่เกราะ',pet:'เรียนดูแลสัตว์',brew:'เรียนผสมยา',supplies:'เรียนซื้อ–ขาย'}[id])+'</b></span><span class="tk-go" aria-hidden="true">›</span></button></div><div class="tk-more">');return html;};
 var MENTOR_NAV_BUSY=navBusy;
 navBusy=function(){return !!MENTOR_UI.dialog||MENTOR_NAV_BUSY();};
 var MENTOR_PEN_ACTION=ACTIONS.pen;
@@ -78611,7 +78731,7 @@ document.addEventListener('click',function(e){
  if(op==='go'){mentorGo(id,d.review?d.index:r?r.step:0,d.review);return;}
  if(op==='materials'){mentorFindMaterials(id);return;}
  if(op==='medicine'){var m=mentorModel(id,r);mentorClose();if(m.medKey)mentorSelectStore('lab','brew','brew:'+m.medKey);return;}
- if(op==='ack'&&r&&!d.review){if(id==='pet'){if(r.step===4)r.flags.choice=true;else if(r.step===5)r.flags.husbandry=true;}else r.flags.read=true;persist();mentorPulse();mentorRenderDialog();mentorMount();}
+ if(op==='ack'&&r&&!d.review){if(id==='pet'){if(r.step===4)r.flags.choice=true;else if(r.step===5)r.flags.husbandry=true;}else if(id==='armor'&&r.step===4)r.flags.readOre=true;else r.flags.read=true;persist();mentorPulse();mentorRenderDialog();mentorMount();}
 },true);
 document.addEventListener('keydown',function(e){var d=MENTOR_UI.dialog;if(!d)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();mentorClose();return;}if(e.key==='Tab'){var controls=[].slice.call(d.el.querySelectorAll('button:not(:disabled)')),first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}},true);
 document.addEventListener('click',function(e){
@@ -81043,18 +81163,22 @@ bagHtml = (function (base) { return function () {
    - เมนูขึ้นเฉพาะตอน "ผู้เล่นเดินเข้า/กดเมนูเข้า" (openHubMenu) · ลิงก์ตรงจากหน้าอื่น (openHub ธรรมดา) เข้าส่วนนั้นเลย
    - เปิดหน้าเดิมซ้ำ (ซื้อของ/กรอง/เลือก) คงสถานะเดิม
    - sec[x] = เข้าส่วนนั้นจากเมนู → แถวหัวหน้ารวมเป็นแถวเดียว (ปุ่ม ← เมนู) */
-var SUBMENU = { board: false, shop: false, lab: false, forge: false, sec: {}, next: '' };
+var SUBMENU = { board: false, shop: false, lab: false, forge: false, armor: false, armorTab: 'craft', sec: {}, next: '' };
 function openHubMenu(view, note) {
   SUBMENU.next = view === 'caravan' ? '' : view;
   try { return arguments.length > 1 ? openHub(view, note) : openHub(view); } finally { SUBMENU.next = ''; }
 }
 function submenuKey(view) { return view === 'caravan' ? 'shop' : view === 'prep' ? 'main' : (view || 'main'); }
-function submenuHas(v) { return v === 'board' || v === 'shop' || v === 'lab' || v === 'forge'; }
+function submenuHas(v) { return v === 'board' || v === 'shop' || v === 'lab' || v === 'forge' || v === 'armor'; }
+function openArmorSub(tab, note) {
+  SUBMENU.armor = false; SUBMENU.armorTab = tab || 'craft'; SUBMENU.sec.armor = true; SUBMENU.keepArmorTab = true;
+  try { return arguments.length > 1 ? openHub('armor', note) : openHub('armor'); } finally { SUBMENU.keepArmorTab = false; }
+}
 openHub = (function (base) { return function (view) {
   var v = submenuKey(view);
   if (submenuHas(v)) {
-    if (SUBMENU.next === v) { SUBMENU[v] = true; SUBMENU.sec[v] = false; } /* ผู้เล่นเลือกเข้าเอง = เริ่มที่เมนูเสมอ */
-    else if (!(mode === 'hub' && ov.style.display !== 'none' && panelEl.getAttribute('data-hub-view') === v)) { SUBMENU[v] = false; SUBMENU.sec[v] = false; }
+    if (SUBMENU.next === v) { SUBMENU[v] = true; SUBMENU.sec[v] = false; if (v === 'armor') SUBMENU.armorTab = 'craft'; } /* ผู้เล่นเลือกเข้าเอง = เริ่มที่เมนูเสมอ */
+    else if (!(mode === 'hub' && ov.style.display !== 'none' && panelEl.getAttribute('data-hub-view') === v)) { SUBMENU[v] = false; SUBMENU.sec[v] = false; if (v === 'armor' && !SUBMENU.keepArmorTab) SUBMENU.armorTab = 'craft'; }
   }
   return base.apply(this, arguments);
 }; })(openHub);
@@ -81064,6 +81188,8 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('button'); if (!b || b.disabled || mode !== 'hub' || !panelEl.contains(b)) return;
   var back = b.getAttribute('data-sm-back');
   if (back && submenuHas(back)) { e.preventDefault(); e.stopImmediatePropagation(); sfx('scan'); submenuOpen(back); return; }
+  var armSub = b.getAttribute('data-armor-sub');
+  if (armSub) { e.preventDefault(); e.stopImmediatePropagation(); sfx('scan'); openArmorSub(armSub); return; }
   var menu = b.closest('.sm-menu[data-sm]'); if (!menu) return;
   var v = menu.getAttribute('data-sm'); SUBMENU[v] = false; SUBMENU.sec[v] = true;
   if (v === 'board' && b.getAttribute('data-act') === 'btier') { QUEST_DESK.tab = 'hunt'; QUEST_DESK.detail = false; }
@@ -81159,6 +81285,26 @@ weaponTreeHeaderHtml = (function (base) { return function (k) {
   var w = WEAPONS[k] || {};
   return h.replace('<b class="wt2-head">อาวุธ</b>', '<button type="button" class="tab sm-back" data-sm-back="forge" aria-label="กลับไปเลือกชนิดอาวุธ">← ชนิด</button><b class="wt2-head">' + gearEsc(w.th || w.name || 'อาวุธ') + '</b>');
 }; })(weaponTreeHeaderHtml);
+/* ---------- ช่างมีรา (เกราะ): เมนูย่อยแยก ตัดเย็บ / เสริมแร่ / สกิลชุด (v622) ---------- */
+function armorMenuHtml() {
+  var plan = typeof armUpPlan === 'function' ? armUpPlan() : { rows: [], readySlots: [] };
+  var readyN = plan.readySlots ? plan.readySlots.length : 0;
+  var totalLv = typeof armUpTotalLv === 'function' ? armUpTotalLv() : 0;
+  var extraDr = Math.round(totalLv * (typeof ARM_UP_DR === 'number' ? ARM_UP_DR : 0.005) * 1000) / 10;
+  var eqN = 0, craftN = 0;
+  try {
+    SLOTS.forEach(function (sl) { if (S && S.eq && S.eq[sl]) eqN++; });
+    gearSetKeys().forEach(function (id) { if (gearSetState(id).craftable > 0) craftN++; });
+  } catch (e) {}
+  var h = '<section class="sm-menu sm-armor" data-sm="armor" aria-label="เมนูร้านเกราะช่างมีรา"><h3 class="sm-h">ร้านเกราะช่างมีรา · เลือกบริการ</h3><div class="sm-grid">';
+  h += smTile('data-armor-sub="craft"', '🛡 ตัดเย็บ / สวมชุดเกราะ', 'สวมอยู่ ' + eqN + '/4 ชิ้น · สร้างและเทียบค่าพลัง', 'sm-svc sm-armor-craft', craftN ? 'ผลิตได้ ' + craftN + ' ชุด' : '');
+  h += smTile('data-armor-sub="upgrade"', '💎 เสริมแร่ชุดเกราะ (+1–+4)', 'เสริมแล้วรวม +' + totalLv + '/16 · ลดดาเมจเพิ่ม ' + extraDr + '%', 'sm-svc sm-armor-up' + (readyN ? ' ready' : ''), readyN ? 'พร้อมเสริม ' + readyN + ' ช่อง!' : (totalLv === 0 ? 'แนะนำมือใหม่!' : ''));
+  h += smTile('data-armor-sub="skills"', '✨ โบนัสสกิลชุดเกราะ', 'ดูเงื่อนไขสกิล 2 / 4 ชิ้นของทุกชุดที่ปลดล็อก', 'sm-svc sm-armor-skills');
+  h += smTile('data-act="hub" data-arg="loadout"', '🎒 ชุดบันทึก (Loadouts)', 'สลับเซ็ตเกราะและอาวุธที่บันทึกไว้', 'sm-svc sm-loadout');
+  h += smTile('data-act="bond" data-arg="open:armorer"', '♡ ช่างมีรา', 'ความสัมพันธ์ · ลดดาเมจและโอกาสคืนวัสดุ', 'sm-bond');
+  h += '</div></section>';
+  return h;
+}
 /* กระดาน: เข้าจากเมนู = ซ่อนแถวหัวหน้า (ปุ่ม ← เมนู อยู่แถวแท็บแล้ว) */
 questDeskNav = (function (base) { return function () {
   var h = base.apply(this, arguments);
@@ -92320,8 +92466,8 @@ var NPC_VISITS_614 = [
     castLabel: 'บราน & มีรา',
     title: 'คมอาวุธ & เกราะที่ไว้ใจได้',
     milestoneBannerId: null,
-    reward: { coin: 100, ore: 2 },
-    endBtn: { label: '🛡 ไปร้านเกราะมีรา →', act: 'hub:armor' },
+    reward: { coin: 100, orecu: 4 },
+    endBtn: { label: '💎 ไปลองเสริมแร่ที่ร้านมีรา →', act: 'hub:armup' },
     isUnlocked: function () {
       var tier = typeof lcPlayerTier === 'function' ? lcPlayerTier() : 1;
       var wins = (typeof S !== 'undefined' && S && S.wins) || 0;
@@ -92358,10 +92504,10 @@ var NPC_VISITS_614 = [
         ports: { bran: 'art/visual/port_bran_wink.webp', mira: 'art/visual/port_mira_pouting.webp' },
         visual: {
           banner: 'art/scene/scene_armor.webp',
-          title: '🛡 เกณฑ์ DEF แนะนำต่อดาว & เสริมแร่ (+1 ถึง +4)',
-          chips: ['★2 DEF 20', '★3 DEF 32', '★4 DEF 40', '★5 DEF 54', 'ต่ำกว่าเกณฑ์ = โดนตีแรงขึ้น!']
+          title: '💎 เสริมแร่ชุดเกราะ (+1 ถึง +4) & เกณฑ์ DEF แนะนำ',
+          chips: ['💎 เมนูย่อย «เสริมแร่ชุดเกราะ» ที่ร้านมีรา', '★1–2 ทองแดง → เหล็ก → เงิน → ผลึกดาว', 'ลดดาเมจถาวรสูงสุด +8%']
         },
-        text: 'บรานก็เอาแต่สอนให้ฟันแรงอย่างเดียว! ฟังฉันบ้างนะผู้พิทักษ์ — ทุกครั้งที่ขึ้นดาวใหม่ ให้ดูเกณฑ์ «DEF แนะนำ» บนกระดานเสมอ ถ้า DEF ต่ำกว่าเกณฑ์ บอสจะตีเจ็บขึ้นเป็นพิเศษ แวะมาทำชุดหรือเสริมแร่ +1 ถึง +4 ที่ร้านฉันก่อนลุยดาวถัดไปล่ะ!',
+        text: 'บรานก็เอาแต่สอนให้ฟันแรงอย่างเดียว! ฟังฉันบ้างนะผู้พิทักษ์ — นอกจากทำชุดใหม่ตามดาวแล้ว อย่าลืมกดเมนูย่อย «💎 เสริมแร่ชุดเกราะ» ที่ร้านฉันด้วยนะ! เอาแร่ที่ขุดจากป่ามาเสริมเกราะที่สวมอยู่ได้ตั้งแต่ +1 ถึง +4 ลดดาเมจเพิ่มถาวรเลย — รอบนี้ฉันแจกแร่ทองแดง ×4 ให้ลองเสริมชิ้นแรกฟรี ๆ ด้วย!',
         choices: [
           {
             label: 'ถ้าอยากฟันแรงด้วย อึดด้วย เริ่มจากอันไหนก่อนดีครับ?',
@@ -92686,6 +92832,7 @@ function npcVisitComplete(v) {
   if (v.milestoneBannerId) cuts['lc_toast_' + v.milestoneBannerId] = true;
   if (first && v.reward) {
     if (v.reward.coin && S.mats) S.mats.coin = Math.min(99999, (S.mats.coin || 0) + v.reward.coin);
+    if (v.reward.orecu && S.mats) S.mats.orecu = Math.min(9999, (S.mats.orecu || 0) + v.reward.orecu);
     if (v.reward.ore && S.mats) S.mats.ore = Math.min(9999, (S.mats.ore || 0) + v.reward.ore);
     if (v.reward.dust) S.dust = Math.min(99999, (S.dust || 0) + v.reward.dust);
     if (typeof sfx === 'function') try { sfx('levelup'); } catch (e) {}
@@ -92745,6 +92892,7 @@ function npcVisitRender() {
   var giftParts = [];
   if (v.reward) {
     if (v.reward.coin) giftParts.push('+' + v.reward.coin + ' เหรียญ');
+    if (v.reward.orecu) giftParts.push('💎 แร่ทองแดง ×' + v.reward.orecu + ' (พอเสริม +1 ทันที!)');
     if (v.reward.ore) giftParts.push('แร่เสริมเกราะ ×' + v.reward.ore);
     if (v.reward.dust) giftParts.push('+' + v.reward.dust + ' ผลึกวิญญาณ');
   }
@@ -92874,7 +93022,10 @@ document.addEventListener('click', function (e) {
     var target = st.v.endBtn ? st.v.endBtn.act : '';
     npcVisitComplete(st.v);
     npcVisitClose();
-    if (target.indexOf('hub:') === 0 && typeof openHub === 'function') {
+    if (target === 'hub:armup' && typeof openHub === 'function') {
+      if (typeof openArmorSub === 'function') openArmorSub('upgrade');
+      else openHub('armor');
+    } else if (target.indexOf('hub:') === 0 && typeof openHub === 'function') {
       openHub(target.slice(4));
     } else if (target === 'blight_open') {
       if (typeof BLIGHT_BOARD_VIEW !== 'undefined') BLIGHT_BOARD_VIEW = true;
@@ -95890,6 +96041,8 @@ adviceList: adviceList,
 evaTalkNpc: evaTalkNpc,
 talkChat: talkChat,
 talkGo: talkGo,
+openTalk: openTalk,
+talkNpc: talkNpc,
 fieldScatterSigns: fieldScatterSigns,
 wmx: { xpAt: mstXpAt, lv: mstLv, bonus: mstBonus, dmg: mstDmg, award: mstAward, gain: mstGainOf, info: mstInfo, card: mstCardHtml, SIG: MST_SIG, MAX: MST_MAX, perks: mstPerkLines },
 fieldDecorClear: fieldDecorClear,

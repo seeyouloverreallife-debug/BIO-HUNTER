@@ -1,7 +1,7 @@
 // Offline play. Each deployment owns only the caches under its registration scope.
 importScripts('art/offline-packs.js');
 importScripts('art/weapon-form-icons.js');
-const VERSION = 'bh-18.10.621-eva-guardian';
+const VERSION = 'bh-18.10.622-armor-submenu';
 const CACHE_PREFIX = 'bio-hunter:' + self.registration.scope + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const INSTALL_CONCURRENCY = 8;
