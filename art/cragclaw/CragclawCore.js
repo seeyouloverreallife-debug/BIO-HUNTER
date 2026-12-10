@@ -65,13 +65,13 @@ function ageHazards(state,dt){
 function canUse(state,id){return !((id==='C02'||id==='C07')&&state.parts.crusher.broken) && !((id==='C01'||id==='C03')&&state.parts.pincer.broken);}
 function copyParts(state){var res={}; for(var id in state.parts){var p=state.parts[id];res[id]={id:id,hp:p.hp,maxHp:p.maxHp,broken:p.broken,zone:'flank',damageFraction:1-p.hp/p.maxHp,fractureStage:p.broken?3:(p.hp/p.maxHp<=0.34?2:(p.hp/p.maxHp<=0.67?1:0)),hitPulse:state.visualPulses[id]||0};}return res;}
 // Shared, deterministic claw articulation. The renderer reads exactly these joint angles and tip centers.
-function computeClawPose(state){
+function computeClawPose(state, time){
  var at=state.attack, kind=at?state.config.attacks[at.id].kind:null;
  var a=at?state.config.attacks[at.id]:null;
- var tele=a&&at.t<a.tele, act=a&&at.t>=a.tele&&at.t<a.tele+a.act;
- var recover=a&&at.t>=a.tele+a.act;
+ var elapsed=time===undefined?(at?at.t:0):time;
+ var tele=a&&elapsed<a.tele, act=a&&elapsed>=a.tele&&elapsed<a.tele+a.act;
  var t=0;
- if(a){t=tele?clamp(at.t/a.tele,0,1):(act?clamp((at.t-a.tele)/a.act,0,1):clamp((at.t-a.tele-a.act)/a.recover,0,1));}
+ if(a){t=tele?clamp(elapsed/a.tele,0,1):(act?clamp((elapsed-a.tele)/a.act,0,1):clamp((elapsed-a.tele-a.act)/a.recover,0,1));}
  var crusherAngle=-0.30,pincerAngle=0.30;
  function mix(start,end){return lerp(start,end,smoothstep(t));}
  if(kind==='snap')pincerAngle=tele?mix(0.30,0.94):(act?mix(0.94,-0.08):mix(-0.08,0.30));
@@ -93,12 +93,26 @@ function computeStaggerVisual(state){
 }
 function buildLocalHurtboxes(state){var z=state.config.zones, r=state.r, out=[]; for(var k in z){ var zh=z[k].hurtbox; var p=rot(zh.x*r, zh.y*r, state.dir); out.push({id:k,zone:k,x:state.x+p.x,y:state.y+p.y,r:zh.r*r*0.92}); } return out; }
 
-function computeTelegraphs(state,world){var tgs=[]; if(!state.attack) return tgs; var a=state.config.attacks[state.attack.id]; var teleEnd=a.tele; if(state.attack.t > teleEnd) return tgs; var prog=clamp(state.attack.t/teleEnd,0,1);
-  if(a.kind==='slam' || a.kind==='embed'){ var p=rot((state.r+34),0,state.dir); tgs.push({type:'circle',x:state.x+p.x,y:state.y+p.y,r:a.reach*0.55,progress:prog,color:'rgba(255,180,90,0.65)'}); }
-  else if(a.kind==='snap' || a.kind==='sweep'){ tgs.push({type:'arc',x:state.x,y:state.y,r:a.reach,start:state.dir-0.6,end:state.dir+0.6,progress:prog,color:'rgba(255,210,110,0.55)'}); }
-  else if(a.kind==='rush'){ tgs.push({type:'line',x1:state.x,y1:state.y,x2:state.attack.targetX,y2:state.attack.targetY,width:24,progress:prog,color:'rgba(255,120,80,0.55)'}); }
+var clawStrikes={snap:{part:'pincer',radius:22},sweep:{part:'pincer',radius:28},slam:{part:'crusher',radius:34},embed:{part:'crusher',radius:38}};
+var crystalStrikeRadius=22, aimLockAt=0.52;
+function computeTelegraphs(state){var tgs=[]; if(!state.attack) return tgs; var a=state.config.attacks[state.attack.id]; var teleEnd=a.tele; if(state.attack.t > teleEnd) return tgs; var prog=clamp(state.attack.t/teleEnd,0,1);
+  var claw=clawStrikes[a.kind];
+  if(claw){
+    var pulse=a.pulseWindows[0], start=computeClawPose(state,a.tele+pulse[0]*a.act)[claw.part].tip;
+    var end=computeClawPose(state,a.tele+pulse[1]*a.act)[claw.part].tip;
+    var middle=computeClawPose(state,a.tele+(pulse[0]+pulse[1])*.5*a.act)[claw.part].tip;
+    var color=prog>=aimLockAt?'rgba(255,165,83,.95)':'rgba(255,210,110,.65)';
+    // Two short segments follow the active claw's curved path.
+    tgs.push({type:'line',x1:start.x,y1:start.y,x2:middle.x,y2:middle.y,width:claw.radius*2+8,progress:prog,color:color});
+    tgs.push({type:'line',x1:middle.x,y1:middle.y,x2:end.x,y2:end.y,width:claw.radius*2+8,progress:prog,color:color});
+  }
+  else if(a.kind==='rush'){
+    var reach=state.config.defaults.sideRushSpeed*a.act;
+    var tip=rot(reach,0,state.attack.dir);
+    tgs.push({type:'line',x1:state.x,y1:state.y,x2:state.x+tip.x,y2:state.y+tip.y,width:2*(state.r+6),progress:prog,color:'rgba(255,120,80,0.65)'});
+  }
   else if(a.kind==='spin' || a.kind==='burst'){ tgs.push({type:'circle',x:state.x,y:state.y,r:a.reach,progress:prog,color:'rgba(255,150,120,0.45)'}); }
-  else if(a.kind==='crystal'){ for(var i=0;i<state.attack.crystals.length;i++){ var c=state.attack.crystals[i]; tgs.push({type:'spike',x:c.x,y:c.y,r:18,progress:prog,color:'rgba(110,240,255,0.55)'}); } }
+  else if(a.kind==='crystal'){ for(var i=0;i<state.attack.crystals.length;i++){ var c=state.attack.crystals[i]; tgs.push({type:'spike',x:c.x,y:c.y,r:crystalStrikeRadius,progress:prog,color:'rgba(110,240,255,0.55)'}); } }
   if(a.kind==='burst' && state.attack.fieldPoints){for(var j=0;j<state.attack.fieldPoints.length;j++){
     var spot=state.attack.fieldPoints[j];tgs.push({type:'spike',x:spot.x,y:spot.y,r:state.config.defaults.crystalFieldRadius,progress:prog,color:'rgba(98,240,255,0.55)'});
   }}
@@ -108,13 +122,11 @@ function computeTelegraphs(state,world){var tgs=[]; if(!state.attack) return tgs
 function addHitbox(out,id,x,y,r,damage,parry,tag){ out.push({id:id,x:x,y:y,r:r,damage:damage,parry:parry,tag:tag||id}); }
 
 function computeAttackHitboxes(state,world,dt){ var out=[]; if(!state.attack) return out; var a=state.config.attacks[state.attack.id]; var total=a.tele+a.act+a.recover; var local=state.attack.t; if(local<a.tele || local>a.tele+a.act) return out; var ap=(local-a.tele)/a.act; var pulses=a.pulseWindows||[[0,1]]; var active=false; for(var i=0;i<pulses.length;i++){ if(ap>=pulses[i][0] && ap<=pulses[i][1]){ active=true; break; } } if(!active) return out;
-  var reach=a.reach; if(a.kind==='snap'){ var tip=computeClawPose(state).pincer.tip; addHitbox(out,a.id,tip.x,tip.y,22,a.damage,true,'snap'); }
-  else if(a.kind==='slam'){ var tip=computeClawPose(state).crusher.tip; addHitbox(out,a.id,tip.x,tip.y,34,a.damage,true,'slam'); }
-  else if(a.kind==='sweep'){ var tip=computeClawPose(state).pincer.tip; addHitbox(out,a.id,tip.x,tip.y,28,a.damage,true,'sweep'); }
+  var reach=a.reach, claw=clawStrikes[a.kind];
+  if(claw){ var tip=computeClawPose(state)[claw.part].tip; addHitbox(out,a.id,tip.x,tip.y,claw.radius,a.damage,true,a.kind); }
   else if(a.kind==='rush'){ addHitbox(out,a.id,state.x,state.y,state.r+6,a.damage,true,'body'); }
   else if(a.kind==='spin'){ addHitbox(out,a.id,state.x,state.y,reach,a.damage,true,'spin'); }
-  else if(a.kind==='crystal'){ for(var j=0;j<state.attack.crystals.length;j++){ var c=state.attack.crystals[j]; addHitbox(out,a.id,c.x,c.y,22,a.damage,false,'crystal'); } }
-  else if(a.kind==='embed'){ var tip=computeClawPose(state).crusher.tip; addHitbox(out,a.id,tip.x,tip.y,38,a.damage,true,'embed'); }
+  else if(a.kind==='crystal'){ for(var j=0;j<state.attack.crystals.length;j++){ var c=state.attack.crystals[j]; addHitbox(out,a.id,c.x,c.y,crystalStrikeRadius,a.damage,false,'crystal'); } }
   else if(a.kind==='burst'){ addHitbox(out,a.id,state.x,state.y,reach,a.damage,false,'burst'); }
   return out;
 }
@@ -189,7 +201,7 @@ function impactRush(state,world,dt){
   }
   state.vx=vx;state.vy=vy;state.x=nx;state.y=ny;return false;
 }
-function stepAttack(state,dt,world){ var a=state.config.attacks[state.attack.id], atk=state.attack; atk.t += dt; if(atk.t<a.tele){ state.mode='tele'; if(a.kind==='rush'){ state.dir = atk.dir; } else { state.dir += normAng(angleTo(state.x,state.y,world.player.x,world.player.y)-state.dir)*Math.min(1,dt*state.turn*1.3); } return; }
+function stepAttack(state,dt,world){ var a=state.config.attacks[state.attack.id], atk=state.attack; atk.t += dt; if(atk.t<a.tele){ state.mode='tele'; if(a.kind==='rush'){ state.dir = atk.dir; } else if(!clawStrikes[a.kind]||atk.t<a.tele*aimLockAt){ state.dir += normAng(angleTo(state.x,state.y,world.player.x,world.player.y)-state.dir)*Math.min(1,dt*state.turn*1.3); } return; }
   if(atk.t<a.tele+a.act){ state.mode='act'; if(a.kind==='rush'){
       var dir=atk.dir, speed=state.config.defaults.sideRushSpeed; state.vx=Math.cos(dir)*speed; state.vy=Math.sin(dir)*speed; if(impactRush(state,world,dt)) return;
     } else { state.vx=state.vy=0; }
@@ -254,14 +266,22 @@ function snapshot(state,extra){ var attackState=null; if(state.attack){ var a=st
 function createInstance(opts){ opts=opts||{}; var cfg=opts.config||Config; var variant=(opts.variant&&cfg.variants[opts.variant])?opts.variant:'stone'; var v=cfg.variants[variant]; var rng=makeRng(opts.seed||1); var arena=cfg.defaults.arena;
   var state={config:cfg,variant:variant,rng:rng,x:arena.cx+100,y:arena.cy,dir:Math.PI,speed:v.speed,turn:v.turn,r:v.r,hp:v.baseHp,maxHp:v.baseHp,phase:1,mode:'idle',attack:null,stagger:0,staggerDuration:0,staggerElapsed:0,staggerSource:null,parts:{crusher:{hp:cfg.defaults.crusherClawHp,maxHp:cfg.defaults.crusherClawHp,broken:false},pincer:{hp:cfg.defaults.pincerClawHp,maxHp:cfg.defaults.pincerClawHp,broken:false}},shell:{hp:cfg.defaults.shellHp,maxHp:cfg.defaults.shellHp,broken:false},hazards:[],hazardSerial:0,pendingEvents:[],visualPulses:{crusher:0,pincer:0},locomotion:{strafeSign:rng.next()<0.5?-1:1,switchIn:cfg.defaults.strafeCycleSeconds,gaitPhase:0,distanceTravelled:0,sideMotion:0,speedFraction:0},cooldowns:{},attackCooldown:0.6,counterCooldown:0,lastWhiffSerial:null,vx:0,vy:0,animT:0,lastFrame:null,interruptCount:0};
   function step(dt,world){ world=world||{}; world.player=world.player||{x:arena.cx,y:arena.cy,r:14,vx:0,vy:0}; world.arena=world.arena||cfg.defaults.arena; world.obstacles=world.obstacles||[]; var remain=clamp(dt,0.0001,0.12); while(remain>0){ var sub=Math.min(remain,cfg.defaults.maxSubstep); remain-=sub; state.animT+=sub; for(var partKey in state.visualPulses)state.visualPulses[partKey]=Math.max(0,state.visualPulses[partKey]-sub);decayCooldowns(state,sub); ageHazards(state,sub); updatePhase(state); if(state.stagger>0){state.stagger=Math.max(0,state.stagger-sub);state.staggerElapsed+=sub;state.mode=state.stagger>0?'stagger':'idle';state.vx=state.vy=0;} else if(state.attack) stepAttack(state,sub,world); else {
-        if(cfg.defaults.aiEnabled){ if(!decideWhiffCounter(state,world)){stepMove(state,sub,world); if(state.attackCooldown<=0){ var choice=chooseAttack(state,world); if(choice){ setupAttack(state,choice,world); state.attackCooldown=cfg.defaults.startAttackCooldown; } } } }
+        if(world.holdAttack){state.mode='idle';state.vx=state.vy=0;}
+        else if(cfg.defaults.aiEnabled){ if(!decideWhiffCounter(state,world)){stepMove(state,sub,world); if(state.attackCooldown<=0){ var choice=chooseAttack(state,world); if(choice){ setupAttack(state,choice,world); state.attackCooldown=cfg.defaults.startAttackCooldown; } } } }
       }
     }
-    var attackHitboxes=computeAttackHitboxes(state,world,dt); var telegraphs=computeTelegraphs(state,world); var pose={bodyBob:(state.attack||state.stagger>0)?0:Math.sin(state.locomotion.gaitPhase*2)*0.022*state.locomotion.speedFraction,clawOpen:state.attack?(state.mode==='tele'?0.45:0.85):0.18,legCycle:state.locomotion.gaitPhase,shellTilt:state.mode==='recover'?0.08:(state.mode==='stagger'?0.14:0),lateral:state.mode==='chase'?state.locomotion.sideMotion:0,gaitWeight:state.mode==='chase'?state.locomotion.speedFraction:0,limp:state.parts.crusher.broken?0.30:(state.parts.pincer.broken?0.16:0)};
+    var attackHitboxes=computeAttackHitboxes(state,world,dt); var telegraphs=computeTelegraphs(state); var pose={bodyBob:(state.attack||state.stagger>0)?0:Math.sin(state.locomotion.gaitPhase*2)*0.022*state.locomotion.speedFraction,clawOpen:state.attack?(state.mode==='tele'?0.45:0.85):0.18,legCycle:state.locomotion.gaitPhase,shellTilt:state.mode==='recover'?0.08:(state.mode==='stagger'?0.14:0),lateral:state.mode==='chase'?state.locomotion.sideMotion:0,gaitWeight:state.mode==='chase'?state.locomotion.speedFraction:0,limp:state.parts.crusher.broken?0.30:(state.parts.pincer.broken?0.16:0)};
     state.lastFrame=snapshot(state,{attackHitboxes:attackHitboxes,telegraphs:telegraphs,pose:pose,events:state.pendingEvents.slice(),tNow:world.tNow||0});state.pendingEvents=[]; return state.lastFrame;
   }
   function beginAttack(id,world){ world=world||{player:{x:state.x+100,y:state.y,r:14},arena:cfg.defaults.arena,obstacles:[]}; return setupAttack(state,id,world); }
-  function interrupt(){ state.attack=null; state.stagger=0;state.staggerDuration=0;state.staggerElapsed=0;state.staggerSource=null;state.pendingEvents=[];state.vx=state.vy=0; state.mode='idle'; state.attackCooldown=Math.max(state.attackCooldown,0.35); state.interruptCount++; state.lastFrame=snapshot(state,{attackHitboxes:[],telegraphs:[],pose:{bodyBob:0,clawOpen:0.2,legCycle:0,shellTilt:0}}); return state.lastFrame; }
+  function interrupt(opening){
+    state.attack=null;state.stagger=Math.max(0,opening||0);state.staggerDuration=state.stagger;
+    state.staggerElapsed=0;state.staggerSource=state.stagger>0?'impact':null;
+    state.vx=state.vy=0;state.mode=state.stagger>0?'stagger':'idle';
+    state.attackCooldown=Math.max(state.attackCooldown,0.35);state.interruptCount++;
+    state.lastFrame=snapshot(state,{pose:{bodyBob:0,clawOpen:0.2,legCycle:0,shellTilt:0}});
+    return state.lastFrame;
+  }
   function getLastFrame(){ return state.lastFrame || snapshot(state,{attackHitboxes:[],telegraphs:[],pose:{bodyBob:0,clawOpen:0.2,legCycle:0,shellTilt:0}}); }
   function damagePart(id,amount){
     var part=state.parts[id];if(!part) return null;

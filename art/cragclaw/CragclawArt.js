@@ -9,7 +9,12 @@ function glow(ctx,x,y,r,color){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.add
 function drawTelegraphs(ctx,s){var ts=s.telegraphs||[];for(var i=0;i<ts.length;i++){(function(t){withSave(ctx,function(){
   ctx.strokeStyle=t.color||'rgba(247,203,111,.68)';ctx.fillStyle=t.color||'rgba(247,203,111,.3)';ctx.globalAlpha=.38+.5*clamp(t.progress||0,0,1);ctx.lineWidth=2;ctx.setLineDash([7,5]);
   if(t.type==='circle'){ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha*=.23;ctx.fill();}
-  else if(t.type==='line'){ctx.lineWidth=t.width||20;ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
+  else if(t.type==='line'){
+    var angle=Math.atan2(t.y2-t.y1,t.x2-t.x1),r=(t.width||20)/2;
+    ctx.beginPath();ctx.arc(t.x1,t.y1,r,angle+Math.PI/2,angle+Math.PI*1.5);
+    ctx.arc(t.x2,t.y2,r,angle-Math.PI/2,angle+Math.PI/2);ctx.closePath();ctx.stroke();
+    ctx.globalAlpha*=.24;ctx.fill();
+  }
   else if(t.type==='arc'){ctx.beginPath();ctx.arc(t.x,t.y,t.r,t.start,t.end);ctx.stroke();}
   else if(t.type==='spike'){ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(t.x,t.y-t.r*.8);ctx.lineTo(t.x+t.r*.7,t.y+t.r*.6);ctx.lineTo(t.x-t.r*.7,t.y+t.r*.6);ctx.closePath();ctx.fill();}
 });})(ts[i]);}}

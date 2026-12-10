@@ -267,7 +267,7 @@ const legs=[
  {id:'R2',hip:[985,835],knee:[1188,908],foot:[1272,1105]},
  {id:'R3',hip:[898,946],knee:[1047,1015],foot:[1079,1154]}
 ];
-return {width:1345,height:1169,origin:[660,710],pixelsPerUnit:6.2,body,middle,core,head:[[555,383],[572,320],[591,310],[613,332],[627,369],[705,358],[735,317],[755,310],[774,330],[776,360],[764,390],[705,430],[606,428]],headOrigin:[665,450],arms:armData,legs,version:'1.1.0',source:'assets/terraclaw-painted-v1.png'};
+return {width:1345,height:1169,origin:[660,710],pixelsPerUnit:6.2,body,middle,core,head:[[555,383],[572,320],[591,310],[613,332],[627,369],[705,358],[735,317],[755,310],[774,330],[776,360],[764,390],[705,430],[606,428]],headOrigin:[665,450],arms:armData,legs,version:'1.1.0',source:'assets/terraclaw-painted-v1.webp'};
 });
 
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./terraclaw.js'),require('./terraclaw_art.js'));else root.BIOHunter.TerraclawPainted=factory(root.BIOHunter.Terraclaw,root.BIOHunter.TerraclawArt);})(typeof globalThis!=='undefined'?globalThis:this,function(API,ART){
@@ -320,7 +320,7 @@ return {makeRenderer,layout:ART,version:'1.7.0'};
 const TAU=Math.PI*2,clamp=A.clamp,states=new WeakMap();let atlas=null;
 const TILES=['rubble','armorPlate','dust','impact','spike','clawArc','fracture','trail'];
 function setAtlas(image){if(!image||image.width<8||image.height<4||Math.abs(image.width/image.height-2)>.02)throw TypeError('Use the 4×2 Terraclaw VFX atlas');atlas=image;return info();}
-function info(){return {ready:!!atlas,width:atlas?.width||0,height:atlas?.height||0,columns:4,rows:2,tiles:TILES.slice(),source:'assets/terraclaw-fx-atlas-v2.png',maxBurstsPerBoss:8};}
+function info(){return {ready:!!atlas,width:atlas?.width||0,height:atlas?.height||0,columns:4,rows:2,tiles:TILES.slice(),source:'assets/terraclaw-fx-atlas-v2.webp',maxBurstsPerBoss:8};}
 function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
 function noise(i,s){let v=Math.imul(i+1,374761393)^s;v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967296;}
 function stamp(g,index,x,y,w,h=w,angle=0,alpha=1,crop){if(!atlas||alpha<=0||w<=0||h<=0)return;const cw=atlas.width/4,ch=atlas.height/2,c=crop||[.012,.012,.976,.976];g.save();g.globalAlpha*=clamp(alpha,0,1);g.translate(x,y);g.rotate(angle);g.drawImage(atlas,index%4*cw+c[0]*cw,Math.floor(index/4)*ch+c[1]*ch,c[2]*cw,c[3]*ch,-w/2,-h/2,w,h);g.restore();}

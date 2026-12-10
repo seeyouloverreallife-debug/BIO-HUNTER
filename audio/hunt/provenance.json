@@ -1,0 +1,58 @@
+{
+  "brush.wav": {
+    "source": "sound/main walk/01KK1FVKZ30YP8YXP67VCTZRGK.mp3",
+    "title": "Footsteps, Human, Boots, Brush Walk",
+    "credit": "Epidemic Sound",
+    "sourceSha256": "f8ec765177c0155a71a61db289f2242f37a069b867f8e65ca65bc70328311705",
+    "sliceStartSeconds": [
+      4.19,
+      11.56,
+      17.19
+    ],
+    "sliceLengthSeconds": 0.36
+  },
+  "stone.wav": {
+    "source": "sound/main walk/01KJCPM9727KZM663H1GE6KGFR.mp3",
+    "title": "Footsteps, Human, Rock, Walk",
+    "credit": "Epidemic Sound",
+    "sourceSha256": "9bc64066182a1ea5bb8ae38fda7a3728a03eb9ec9d2d5a132519b16368374868",
+    "sliceStartSeconds": [
+      1.84,
+      3.67,
+      5.61
+    ],
+    "sliceLengthSeconds": 0.36
+  },
+  "ice.wav": {
+    "source": "sound/main walk/01KK1FVKZMKKDTYP33TG6P7ME7.mp3",
+    "title": "Footsteps, Human, Shoes, Ice Walk",
+    "credit": "Epidemic Sound",
+    "sourceSha256": "78bb0d7bfc3768c3e37cb8338f094d8d056e0e27952842d38962d20bcfd05241",
+    "sliceStartSeconds": [
+      6.87,
+      10.61,
+      15.42
+    ],
+    "sliceLengthSeconds": 0.36
+  },
+  "ashfang_intro.wav": {
+    "source": "sound/roar/01KHV6Z5T17A6ZK3HGC2PZV6M8.mp3",
+    "title": "Creatures, Monster, Predator, Growl",
+    "credit": "Epidemic Sound",
+    "sourceSha256": "f655c58f15f55b8301039ce5068cf9deafc5f4e3deceda1e7ae05ba3d52d23a8",
+    "sliceStartSeconds": [
+      0
+    ],
+    "sliceLengthSeconds": 1.56
+  },
+  "umbralmaw_phase.wav": {
+    "source": "sound/roar/01KJAR18Z3TEPWW0ASA1Q5D0WF.mp3",
+    "title": "Creatures, Monster, Monster, Deep Voice, Roar",
+    "credit": "Epidemic Sound",
+    "sourceSha256": "283c366a34cbe0789610ba0f8abd77809ac4b729185b8b95de3268897c2e2849",
+    "sliceStartSeconds": [
+      0
+    ],
+    "sliceLengthSeconds": 1.48
+  }
+}

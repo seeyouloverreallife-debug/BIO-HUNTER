@@ -166,7 +166,7 @@ const module=undefined;
   const TUNING=Object.freeze({hp:3600,bodyRadius:53,floeHp:80,floeLife:20,floeRadius:27,maxFloes:4,
     snowLife:10,snowBoost:1.55,snowRadius:22,snowSpan:130,snowCells:6,maxSnowWalls:2,
     holeRadius:47,holeSlow:.70,tiltAt:50,divisor:.00036,decay:3,advantage:1.5,fuseAt:60,fuseBonus:15,
-    walk:[80,91,102],turn:[1.4,1.57,1.72],chain:[2,3,3],link:[.45,.38,.30],rest:[.9,.7,.5]});
+    walk:[104,116,128],turn:[1.4,1.57,1.72],chain:[2,3,3],link:[.45,.38,.30],rest:[.9,.7,.5]});
 
   function create(options={}){
     const config={hp:TUNING.hp,scale:1,intensity:1,huntAI:true,pressureAI:true,riposteAI:true,deathReason:'retreat',...options.config};

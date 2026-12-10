@@ -34,7 +34,7 @@ function makeAdapter(instance,options){
     var totalSteps=Math.ceil(duration/stepMax),sub=totalSteps?duration/totalSteps:0;
     for(var i=0;i<totalSteps;i++){
       var sx=px+vx*elapsed,sy=py+vy*elapsed,ex=px+vx*(elapsed+sub),ey=py+vy*(elapsed+sub);
-      var subWorld={player:{x:sx,y:sy,r:pr,vx:vx,vy:vy,action:p.action,actionSerial:p.actionSerial},arena:arena,obstacles:obstacles,tNow:(world.tNow||0)+elapsed};
+      var subWorld={player:{x:sx,y:sy,r:pr,vx:vx,vy:vy,action:p.action,actionSerial:p.actionSerial},arena:arena,obstacles:obstacles,holdAttack:world.holdAttack,tNow:(world.tNow||0)+elapsed};
       var frame=instance.step(sub,subWorld),id=attackKey(frame),t=frame.attack?frame.attack.t:0;
       if(frame.events&&frame.events.length)events.push.apply(events,frame.events);
       // Refresh attack identity after tele resets, including repeated use of same id.

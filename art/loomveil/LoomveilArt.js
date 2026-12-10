@@ -3,8 +3,8 @@
   var TAU=Math.PI*2, PI=Math.PI,texture=null,legTexture=null,ART={};
   if(typeof Image!=='undefined'){
     texture=new Image();
-    texture.src='art/loomveil/loomveil-body.png';
-    legTexture=new Image();legTexture.src='art/loomveil/loomveil-leg.png';
+    texture.src='art/loomveil/loomveil-body.webp';
+    legTexture=new Image();legTexture.src='art/loomveil/loomveil-leg.webp';
     /* BIO_HUNTER_LOOMVEIL_ART_V1: web strands/anchor + spiderling sheet (512x320, 64x64 cells) — not loaded yet = the code-drawn versions below */
     ['web_strand_silver','web_strand_gold','web_anchor','spiderling_sheet'].forEach(function(k){var im=new Image();im.src='art/loomveil/'+k+'.webp';ART[k]=im;});
   }

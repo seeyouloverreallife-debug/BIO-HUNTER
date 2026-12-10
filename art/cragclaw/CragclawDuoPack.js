@@ -21,7 +21,7 @@
       draw:function(ctx,frame,drawOpts){return art.draw(ctx,frame||instance.snapshot(),drawOpts||{});},
       drawQuestIcon:function(ctx,size){return art.drawQuestIcon(ctx,size,id==='cragclaw'?'stone':'apex');},
       snapshot:function(){return instance.snapshot();},
-      interrupt:function(){return instance.interrupt();},
+      interrupt:function(opening){return instance.interrupt(opening);},
       beginAttack:function(attackId,world){return adapter.beginAttack?adapter.beginAttack(attackId,world):instance.beginAttack(attackId,world);},
       damagePart:function(part,amount){return instance.damagePart(part,amount);},
       damageShell:function(amount){return instance.damageShell(amount);},

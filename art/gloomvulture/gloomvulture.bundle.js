@@ -919,12 +919,13 @@ return{VERSION:'1.0.0',makeRenderer,vertices,faces,jacobian};
       }
     }
   }
-  function draw(c,b,cues,image){
+  function draw(c,b,cues,image,showSource){
     c.save();
     const k=b.config.scale;
     for(const e of cues){
       const u=(b.time-e.time)/e.life;
       if(u<0||u>=1)continue;
+      if(!showSource&&['fuseEnd','fuseBroken','partBreak','elementSplit','miniReturn','miniDisperse'].includes(e.type))continue;
       const tone=e.side==='disease'?rot:e.side==='dark'?dark:colorOf(e.move),fade=1-u;
       if(e.type==='talonStrike'){
         const s=e.shape,lines=[.60,.76,.92];
@@ -975,20 +976,20 @@ return{VERSION:'1.0.0',makeRenderer,vertices,faces,jacobian};
         atlas(c,image,row,e,1.70*radius,u,.65*fade);
       }
     }
-    if(b.state==='windup'&&b.move==='carrionNight'){
+    if(showSource&&b.state==='windup'&&b.move==='carrionNight'){
       const u=b.elapsed/1.30,r=(88-54*u)*k;
       for(let i=0;i<26;i++){
         const a=i*2.39996+b.time*2.7,d=r+i%5*4*k,p={x:b.x+Math.cos(a)*d,y:b.y+Math.sin(a)*d};
         glow(c,p,4+i%3*2,i%2?rot:dark,.55+.34*u);
       }
     }
-    if(b.state==='windup'&&b.move==='sporeRetch'){
+    if(showSource&&b.state==='windup'&&b.move==='sporeRetch'){
       const charge=clamp(b.elapsed/Core.MOVES.sporeRetch.tele);
       const origin=b.getMouth();
       glow(c,origin,(9+19*charge)*k,rot,.27+.61*charge);
       flecks(c,origin,12,(10+6*charge)*k,b.time,rot,.64*charge);
     }
-    if(b.state==='windup'&&b.move==='rotRing'){
+    if(showSource&&b.state==='windup'&&b.move==='rotRing'){
       const charge=clamp(b.elapsed/Core.MOVES.rotRing.tele);
       glow(c,b,30*k,rot,.32+.45*charge);
       flecks(c,b,24,(48-18*charge)*k,b.time,rot,.44+.42*charge);
@@ -1083,7 +1084,7 @@ return{VERSION:'1.0.0',makeRenderer,vertices,faces,jacobian};
         }
         c.restore();
       },
-      drawEffects(c,b){if(!b.dead)VFX.draw(c,b,cues,atlas);},
+      drawEffects(c,b,showSource=true){if(!b.dead)VFX.draw(c,b,cues,atlas,showSource);},
       getStats(){return {mode,mesh:mesh?.getStats()||null,cues:cues.length,atlas:good(atlas),carcass:good(environment.carcass)};}
     };
   }
