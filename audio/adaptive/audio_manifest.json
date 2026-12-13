@@ -26,6 +26,20 @@
       "tension": "BH_night_grove_tension.ogg",
       "alert": "BH_night_grove_alert.ogg",
       "music": "BH_night_grove_MUSIC_LOOP.ogg"
+    },
+    "frozen_glacier": {
+      "bed": "BH_frozen_glacier_bed.ogg",
+      "fauna": "BH_frozen_glacier_fauna.ogg",
+      "tension": "BH_frozen_glacier_tension.ogg",
+      "alert": "BH_frozen_glacier_alert.ogg",
+      "music": "BH_frozen_glacier_MUSIC_LOOP.ogg"
+    },
+    "ash_volcano": {
+      "bed": "BH_ash_volcano_bed.ogg",
+      "fauna": "BH_ash_volcano_fauna.ogg",
+      "tension": "BH_ash_volcano_tension.ogg",
+      "alert": "BH_ash_volcano_alert.ogg",
+      "music": "BH_ash_volcano_MUSIC_LOOP.ogg"
     }
   },
   "spatial": {

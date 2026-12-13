@@ -1,10 +1,10 @@
 // Offline play. Each deployment owns only the caches under its registration scope.
 importScripts('art/offline-packs.js');
 importScripts('art/weapon-form-icons.js');
-const VERSION = 'bh-18.10.622-armor-submenu';
+const VERSION = 'bh-18.10.652-earlyvoices';
 const CACHE_PREFIX = 'bio-hunter:' + self.registration.scope + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
-const INSTALL_CONCURRENCY = 8;
+const INSTALL_CONCURRENCY = 3; /* v627: เดิม 8 แย่งเน็ตกับภาพบนจอ · ลงทะเบียนหลังหน้าโหลดปิด + เครื่องว่าง */
 const REUSABLE_MEDIA = /\.(?:webp|png|jpg|jpeg|ogg|mp3|wav|mp4)$/i;
 async function precacheResilient(cache, urls) {
   if (!cache || typeof cache.match !== 'function' || typeof cache.put !== 'function' || typeof caches.keys !== 'function') {
@@ -50,7 +50,8 @@ async function precacheResilient(cache, urls) {
   if (failure) throw failure;
 }
 const PACKAGE_KEYS = Object.keys(OFFLINE_PACKS);
-const OPTIONAL_ASSETS = new Set(PACKAGE_KEYS.flatMap(id => OFFLINE_PACKS[id].files));
+/* v627: ชุด extras ("ดาวน์โหลดทั้งเกม") เป็นส่วนเสริม ไฟล์ในนั้นยังต้องเข้าแคชหลักตามรายการเดิม ห้ามตัดออก */
+const OPTIONAL_ASSETS = new Set(PACKAGE_KEYS.filter(id => id !== 'extras').flatMap(id => OFFLINE_PACKS[id].files));
 const PACK_READY = new URL('__bh_region_ready__', self.registration.scope).href;
 const ACTIVE_DOWNLOADS = new Set();
 function packCacheName(id) { return CACHE_PREFIX + 'region:' + id + ':' + OFFLINE_PACKS[id].revision; }
@@ -195,7 +196,8 @@ async function saveRegion(id, port) {
     while (!failure && next < files.length) {
       const url = new URL(files[next++], self.registration.scope);
       try {
-        if (!await cache.match(url.href)) {
+        /* v627: ไฟล์ที่อยู่ในแคชหลักของเวอร์ชันนี้แล้ว (ชุด extras ทับกับ CORE) ไม่ต้องโหลด/เก็บซ้ำ */
+        if (!await cache.match(url.href) && !await caches.match(url.href, { cacheName: CACHE_NAME })) {
           const response = await fetch(url, { cache: 'no-cache' });
           if (!response.ok || response.status === 206) throw new Error('Asset unavailable');
           await cache.put(url.href, response);
