@@ -40,6 +40,24 @@
       "tension": "BH_ash_volcano_tension.ogg",
       "alert": "BH_ash_volcano_alert.ogg",
       "music": "BH_ash_volcano_MUSIC_LOOP.ogg"
+    },
+    "storm_highlands": {
+      "bed": "BH_storm_highlands_bed.ogg",
+      "fauna": "BH_storm_highlands_fauna.ogg",
+      "tension": "BH_storm_highlands_tension.ogg",
+      "alert": "BH_storm_highlands_alert.ogg",
+      "music": "BH_storm_highlands_MUSIC_LOOP.ogg"
+    },
+    "prism_wilds": {
+      "bed": "BH_prism_wilds_bed.ogg",
+      "fauna": "BH_prism_wilds_fauna.ogg",
+      "tension": "BH_prism_wilds_tension.ogg",
+      "alert": "BH_prism_wilds_alert.ogg",
+      "music": "BH_prism_wilds_MUSIC_LOOP.ogg"
+    },
+    "stag_meadow": {
+      "bed": "BH_stag_meadow_bed.ogg",
+      "fauna": "BH_stag_meadow_fauna.ogg"
     }
   },
   "spatial": {

@@ -1,7 +1,7 @@
 // Offline play. Each deployment owns only the caches under its registration scope.
 importScripts('art/offline-packs.js');
 importScripts('art/weapon-form-icons.js');
-const VERSION = 'bh-18.10.652-earlyvoices';
+const VERSION = 'bh-18.10.696-cove-sail';
 const CACHE_PREFIX = 'bio-hunter:' + self.registration.scope + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const INSTALL_CONCURRENCY = 3; /* v627: เดิม 8 แย่งเน็ตกับภาพบนจอ · ลงทะเบียนหลังหน้าโหลดปิด + เครื่องว่าง */
@@ -98,6 +98,10 @@ SHOP_SCENE_ASSETS.push('art/scene/pim_bond_02_01.jpg', 'art/scene/pim_bond_03_01
 const KEEPER_SCENE_ASSETS = ['art/scene/story_cure1.webp', 'art/scene/kaew_bond_02_01.jpg', 'art/scene/kaew_bond_03_01.jpg', 'art/scene/kaew_bond_03_02.jpg', 'art/scene/kaew_bond_04_01.jpg', 'art/scene/kaew_bond_05_01.jpg', 'art/scene/kaew_bond_05_02.jpg', 'art/scene/kaew_bond_05_03.jpg', 'art/scene/kaew_bond_05_04.jpg', 'art/scene/kaew_bond_05_05.jpg', 'art/scene/kaew_bond_05_06.jpg'];
 KEEPER_SCENE_ASSETS.push('art/scene/kaew_bond_04_wide_01.jpg', 'art/scene/kaew_bond_04_wide_02.jpg', 'art/scene/kaew_bond_04_wide_03.jpg', 'art/scene/kaew_bond_04_new_04.jpg', 'art/scene/kaew_bond_04_new_05.jpg', 'art/scene/kaew_bond_04_new_06.jpg', 'art/scene/kaew_bond_04_new_07.jpg', 'art/scene/kaew_bond_04_new_08.jpg', 'art/scene/kaew_bond_03_fill_01.jpg', 'art/scene/kaew_bond_03_fill_02.jpg', 'art/scene/kaew_extra_01.jpg', 'art/scene/kaew_extra_02.jpg', 'art/scene/kaew_extra_03.jpg', 'art/scene/kaew_extra_04.jpg', 'art/scene/kaew_extra_05.jpg');
 const RELATION_SCENE_ASSETS = ["art/scene/eva_extra_01.jpg", "art/scene/noi_extra_01.jpg", "art/scene/noi_extra_02.jpg", "art/scene/bond_extra_workshop.jpg", "art/scene/pim_extra_01.jpg", "art/scene/pim_extra_02.jpg", "art/scene/ren_extra_01.jpg", "art/scene/cook_extra_01.jpg", "art/scene/cook_bond_04_02.jpg", "art/scene/cook_bond_03_02.jpg", "art/scene/noi_bond_04_02.jpg", "art/scene/noi_bond_04_03.jpg", "art/scene/noi_bond_04_04.jpg"];
+RELATION_SCENE_ASSETS.push(
+  ...KEEPER_SCENE_ASSETS.filter(src => src.startsWith('art/scene/kaew_extra_')),
+  ...['pim', 'bran', 'noi', 'eva', 'mira', 'cook', 'ren', 'kaew'].map(name => 'art/scene/' + name + '_extra_open.jpg')
+);
 const COMBAT_RUNTIMES = ["art/art.js", "art/ui.js", "art/visual.lazy.js", "art/mossplate.js", "art/naka-runtime.js", "art/naka-attack-v34.js", "art/naka-ground-v35.js", "art/naka-wrap-v37.js", "art/naka-pursuit-v38.js", "art/naka-motion-v39.js", "art/naka-reapproach-v40.js", "art/naka-continuous-v41.js", "art/naka-arsenal-v42.js", "art/naka-riposte-v43.js", "art/naka-hunt-v44.js", "art/naka-guard-v47.js", "art/naka-tactics-v48.js", "art/naka-pressure-v49.js", "art/naka-followthrough-v50.js", "art/naka-art.js", "art/ratpack.js", "art/cragclaw/CragclawConfig.js", "art/cragclaw/CragclawCore.js", "art/cragclaw/CragclawArt.js", "art/cragclaw/CragclawCombat.js", "art/cragclaw/ApexCragclawConfig.js", "art/cragclaw/ApexCragclawCore.js", "art/cragclaw/ApexCragclawArt.js", "art/cragclaw/ApexCragclawCombat.js", "art/cragclaw/CragclawDuoPack.js", "art/loomveil/LoomveilCore.js", "art/loomveil/LoomveilArt.js", "art/loomveil/LoomveilArena.js", "art/loomveil/LoomveilSFX.js", "art/kilnback/KilnbackCore.js", "art/kilnback/KilnbackArt.js", "art/kilnback/KilnbackArena.js", "art/kilnback/KilnbackSFX.js", "art/kilnback/KilnbackEncounter.js", "art/moth-rig/moth-rig.js", "art/moth-rig/game-adapter.js", "art/ruinbound/pack-mind.js", "art/ruinbound/ruinbound-core.js", "art/ruinbound/code-rig.js", "art/ruinbound/foot-plant.js", "art/ruinbound/ruinbound-creature-art.js", "art/ruinbound/threat-view.js", "art/veilwing/veilwing-sim.js", "art/frost/bear-rig.js", "art/frost/bear-skin.js", "art/frost/frost-sovereign.js", "art/frost/ice-status.js", "art/frost/frost-renderer.js", "art/brambleback/brambleback.bundle.js", "art/mirefang/mirefang.bundle.js", "art/terraclaw/terraclaw.bundle.js", "art/thicketfox/thicketfox.bundle.js", "art/hollowantler/hollowantler.bundle.js", "art/stormtalon/stormtalon.bundle.js", "art/emberscale/emberscale.bundle.js", "art/umbralmaw/umbralmaw.bundle.js", "art/solmane/solmane.bundle.js", "art/solmane/solmane_audio.js", "art/venrana/venrana.bundle.js", "art/rimegale/rimegale.bundle.js", "art/lumibloom/lumibloom.bundle.js", "art/gloomvulture/gloomvulture.bundle.js", "art/duskflitter/duskflitter.bundle.js", "art/frostotter/frostotter.bundle.js", "art/mirewhisker/mirewhisker.bundle.js", "art/tundrahorn/tundrahorn.bundle.js", "art/floetusk/floetusk.bundle.js", "art/woodspirit/woodspirit.bundle.js", "art/aurscarab/aurscarab.bundle.js", "art/aurscarab/aurscarab_audio.js", "art/diseaselord/diseaselord.bundle.js"];
 const PRISMARCH_ASSETS = ['art/scene/intro_prismarch.webp', 'art/scene/result_prismarch.webp', 'art/visual/boss_prismarch.webp', 'art/visual/ico_prismarch.webp', 'art/visual/prismarch_battle.webp', 'art/visual/prismarch_crystal.webp', 'art/scene/prismarch_hall.webp', 'art/scene/prismarch_wilds.webp', 'art/scene/scene_lab.webp',
   'art/visual/m_prplate.webp', 'art/visual/m_prshard.webp', 'art/visual/m_prring.webp', 'art/visual/m_prcore.webp', 'art/visual/m_prcrown.webp',
@@ -141,6 +145,13 @@ const PAINTED_ART_542 = [
 );
 const ARENA_HAZARD_ART = ['mire', 'sap', 'thorn', 'shard', 'ember'].flatMap(type =>
   (type === 'sap' ? ['a', 'b'] : ['a', 'b', 'c']).map(variant => 'art/visual/haz_' + type + '_' + variant + '.webp'));
+const ARENA_PROP_ART = ['prop_hunt_lure_pillar', 'prop_hunt_cleansing_spring', 'prop_hunt_elemental_vent',
+  'prop_blight_root_anchor', 'prop_blight_root_pustule', 'prop_root_abyss_body', 'ico_blight_root_abyss']
+  .map(key => 'art/visual/' + key + '.webp');
+const ROOT_ABYSS_ASSETS = ['art/root-abyss/arena.webp', 'art/scene/intro_root_abyss.webp']
+  .concat(['creak', 'lash', 'slam', 'eruption'].map(cue => 'audio/boss_sfx/root_abyss/' + cue + '.ogg'),
+    ['head', 'chest', 'arms', 'legs'].map(slot => 'art/visual/arm_root_abyss_' + slot + '.webp'),
+    'art/visual/m_abyssbark.webp', 'art/visual/m_abyssheart.webp');
 const BOSS_GROUND_ART = [
   'gb_web_mat_a', 'gb_web_mat_b', 'gb_web_pool', 'gb_resin_pool_a', 'gb_resin_pool_b',
   'gb_naka_snare_a', 'gb_naka_snare_b', 'gb_naka_geyser', 'gb_hare_hole_a', 'gb_hare_hole_b',
@@ -150,10 +161,17 @@ const BOSS_GROUND_ART = [
 ].map(key => 'art/visual/' + key + '.webp');
 self.addEventListener('install', e => {
   const commonScenes = ['loading_pim', 'loading_village', 'loading_armory', 'loading_kitchen', 'loading_eva', 'loading_keeper',
+    'event_beach_day', 'event_beach_dusk', 'map_warm_cove', 'cove_eva_skip', 'cove_noi_pool', 'cove_noi_reef', 'cove_noi_grass', 'cove_pim_bar',
+    'cove_grill', 'cove_grill_food', 'cove_grill_plate',
+    'cove_race', 'cove_racers', 'cove_lanterns', 'cove_sand', 'cove_castle', 'cove_lagoon', 'cove_sail', 'cove_islands',
     'result_capture', 'result_eliminate', 'result_treat_full', 'result_treat_fail', 'result_defeat'].map(name => 'art/scene/' + name + '.webp');
-  const shared = CORE.concat(DISEASELORD_ASSETS, PRISMARCH_ASSETS, HUNT_RECORDING_ASSETS, PAINTED_ART_542, ARENA_HAZARD_ART, BOSS_GROUND_ART, 'art/weapon-form-icons.js', Object.values(BH_WEAPON_FORM_ICONS)).filter(url => url !== './' && !OPTIONAL_ASSETS.has(url));
+  const shared = CORE.concat(DISEASELORD_ASSETS, PRISMARCH_ASSETS, HUNT_RECORDING_ASSETS, PAINTED_ART_542, ARENA_HAZARD_ART, ARENA_PROP_ART, ROOT_ABYSS_ASSETS, BOSS_GROUND_ART, 'art/weapon-form-icons.js', Object.values(BH_WEAPON_FORM_ICONS)).filter(url => url !== './' && !OPTIONAL_ASSETS.has(url));
   const required = [...new Set(shared.concat(COMBAT_RUNTIMES, RELATION_SCENE_ASSETS, LESSON_IMAGES, SEAL_JOURNAL_IMAGES, ELEMENT_GUIDE_IMAGES, ROTHORN_SHADE_AUDIO, ROTHORN_SHADE_WEAPONS, commonScenes, OFFLINE_PEN_ASSETS, OFFLINE_HUD_ASSETS, INVENTORY_ART, ACHIEVEMENT_IMAGES,
       'art/scene/emblem_bio_hunter.webp', 'art/scene/emblem_mark.webp',
+      'audio/ambience/warm_cove_surf.ogg',
+      ...['boat', 'net', 'picnic', 'shells'].map(name => 'art/visual/prop_warm_cove_' + name + '.webp'),
+      ...['ren', 'eva', 'noi', 'kaew', 'mira', 'bran', 'pim', 'cook', 'mali', 'dao', 'ta', 'kid']
+        .map(name => 'art/visual/prop_warm_cove_npc_' + name + '.webp'),
       'art/visual/port_mali.webp',
       'art/visual/npc_dao.webp', 'art/scene/scene_dao_arrival.webp', ...['greeting', 'presenting', 'thinking', 'laughing', 'wink', 'surprised', 'concerned', 'pouting'].map(e => 'art/visual/port_dao_' + e + '.webp'), /* v565 ดาวเหนือ */
       ...['1_1','1_2','1_3','2_1','2_2','2_3','3_1','3_2','3_3','4_1','4_2','4_3','5_1','5_2','5_3','ex_1','ex_2'].map(k => 'art/scene/dao_bond_' + k + '.webp'), /* v567 ฉากสัมพันธ์ดาวเหนือ 17 ภาพ */
